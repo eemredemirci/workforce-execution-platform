@@ -1,0 +1,46 @@
+# Kişisel / harici belgeler (repo dışı)
+Akkuyu_Kriter_ve_Konumlandirma.md
+Akkuyu_Teklif_Aksiyon_Rehberi.md
+CV_Emre_Demirci_Guncel.md
+ICN_Case_Study.docx
+WBS_V3.xlsx
+
+# Office geçici kilit dosyaları
+~$*
+*.tmp
+
+# Ortam ve gizli yapılandırma
+.env
+.env.*
+!.env.example
+*.user.toml
+
+# BMAD skill kopyaları (kaynak: _bmad/; yeniden kurulabilir)
+.agent/
+.agents/
+.claude/
+
+# Derleme / paket
+node_modules/
+bin/
+obj/
+dist/
+build/
+*.pyc
+__pycache__/
+.venv/
+venv/
+
+# IDE / OS
+.vs/
+.idea/
+*.suo
+*.user
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Test / log çıktıları
+*.log
+coverage/
+TestResults/
