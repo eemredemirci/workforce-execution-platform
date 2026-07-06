@@ -1,0 +1,41 @@
+﻿@page "/Onaylar/FazlaMesai"
+@model Workforce.Web.Pages.Onaylar.FazlaMesaiModel
+@using Workforce.Web.Demo
+@{
+    Layout = "_AppShellLayout";
+    ViewData["Title"] = "Fazla Mesai Onayları";
+}
+<partial name="Stitch/_PageHeader" />
+
+<div class="bg-surface-container-lowest rounded-lg border border-outline-variant shadow-sm overflow-hidden">
+    <div class="table-container">
+        <table class="w-full text-left">
+            <thead class="sticky-header bg-surface-container-low border-b border-outline-variant">
+                <tr class="font-label-md text-on-surface-variant">
+                    <th class="py-md px-lg">Tarih</th>
+                    <th class="py-md px-lg">Usta Başı</th>
+                    <th class="py-md px-lg">İş Kalemi</th>
+                    <th class="py-md px-lg text-right">Süre</th>
+                    <th class="py-md px-lg">Durum</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant/50 font-body-md">
+                <tr class="hover:bg-primary-fixed/20">
+                    <td class="py-md px-lg">05/07/2026</td>
+                    <td class="py-md px-lg">@DemoData.Mehmet.Name</td>
+                    <td class="py-md px-lg">Demir Donatı İşçiliği</td>
+                    <td class="py-md px-lg text-right font-medium">2 saat</td>
+                    <td class="py-md px-lg">@{ ViewData["Status"] = StitchStatus.Pending; ViewData["ShowDot"] = true; }<partial name="Stitch/_StatusBadge" /></td>
+                </tr>
+                <tr class="hover:bg-primary-fixed/20">
+                    <td class="py-md px-lg">04/07/2026</td>
+                    <td class="py-md px-lg">@DemoData.Mehmet.Name</td>
+                    <td class="py-md px-lg">Kalıp Kurulumu</td>
+                    <td class="py-md px-lg text-right font-medium">1.5 saat</td>
+                    <td class="py-md px-lg">@{ ViewData["Status"] = StitchStatus.Pending; ViewData["ShowDot"] = true; }<partial name="Stitch/_StatusBadge" /></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="p-md border-t border-outline-variant text-body-sm text-on-surface-variant">2 kayıt onay bekliyor</div>
+</div>

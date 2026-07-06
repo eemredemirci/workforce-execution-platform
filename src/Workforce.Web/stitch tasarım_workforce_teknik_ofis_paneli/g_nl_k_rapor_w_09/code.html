@@ -1,0 +1,459 @@
+<!DOCTYPE html><html class="light" lang="tr"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Workforce Platform - Günlük Operasyon Raporu</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;family=Roboto:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "text-on-dark": "#ECF0F1",
+                        "surface-variant": "#e2e2e5",
+                        "surface-bright": "#f9f9fc",
+                        "tertiary-fixed": "#ffddb2",
+                        "secondary": "#944a00",
+                        "tertiary": "#4a2f00",
+                        "status-in-progress": "#8E44AD",
+                        "on-error": "#ffffff",
+                        "secondary-container": "#fc8f34",
+                        "on-primary-fixed-variant": "#154b6d",
+                        "outline": "#72787f",
+                        "inverse-primary": "#9dcbf4",
+                        "surface-container-highest": "#e2e2e5",
+                        "status-rejected": "#C0392B",
+                        "offline-banner-bg": "#FEF9E7",
+                        "inverse-surface": "#2e3133",
+                        "primary-fixed": "#cce5ff",
+                        "error": "#ba1a1a",
+                        "surface-tint": "#326286",
+                        "on-primary-fixed": "#001e31",
+                        "on-surface": "#1a1c1e",
+                        "on-error-container": "#93000a",
+                        "on-background": "#1a1c1e",
+                        "status-approved": "#27AE60",
+                        "primary": "#003857",
+                        "on-primary-container": "#92c0e9",
+                        "tertiary-fixed-dim": "#f1be76",
+                        "outline-variant": "#c1c7cf",
+                        "on-surface-variant": "#41474e",
+                        "bg-sidebar": "#1A252F",
+                        "primary-fixed-dim": "#9dcbf4",
+                        "offline-banner-text": "#B7950B",
+                        "secondary-fixed-dim": "#ffb783",
+                        "bg-app": "#F4F6F8",
+                        "primary-container": "#1b4f72",
+                        "on-tertiary-fixed-variant": "#624000",
+                        "kpi-manday": "#16A085",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-container": "#e4b36c",
+                        "tertiary-container": "#674404",
+                        "on-secondary-fixed": "#301400",
+                        "status-draft": "#95A5A6",
+                        "on-secondary-fixed-variant": "#713700",
+                        "surface-container": "#edeef1",
+                        "surface-container-lowest": "#ffffff",
+                        "status-published": "#2E86C1",
+                        "on-tertiary-fixed": "#291800",
+                        "background": "#f9f9fc",
+                        "on-secondary-container": "#663100",
+                        "surface-container-low": "#f3f3f7",
+                        "inverse-on-surface": "#f0f0f4",
+                        "surface": "#f9f9fc",
+                        "on-primary": "#ffffff",
+                        "surface-container-high": "#e7e8eb",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed": "#ffdcc5",
+                        "surface-dim": "#d9dadd",
+                        "on-tertiary": "#ffffff",
+                        "kpi-plan": "#2980B9",
+                        "kpi-efficiency": "#8E44AD",
+                        "kpi-overtime": "#E67E22"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "huge": "48px",
+                        "xl": "24px",
+                        "sm": "8px",
+                        "lg": "16px",
+                        "base": "4px",
+                        "xs": "4px",
+                        "xxl": "32px",
+                        "md": "12px"
+                    },
+                    "fontFamily": {
+                        "mobile-body": ["Roboto"],
+                        "headline-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "mobile-headline": ["Roboto"],
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "mobile-body": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "headline-md": ["22px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "mobile-headline": ["24px", { "lineHeight": "32px", "fontWeight": "500" }],
+                        "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+                        "body-md": ["14px", { "lineHeight": "21px", "fontWeight": "400" }],
+                        "label-md": ["13px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "headline-lg": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-bg-app text-on-surface font-body-md min-h-screen overflow-x-hidden selection:bg-primary-container selection:text-text-on-dark flex">
+<!-- TopAppBar -->
+<header class="fixed top-0 right-0 left-[240px] z-30 flex justify-between items-center px-lg h-16 bg-surface-container-lowest shadow-sm hidden md:flex">
+<div class="flex items-center gap-sm">
+<!-- Breadcrumb or Search area context -->
+</div>
+<div class="flex items-center gap-lg">
+<div class="flex items-center gap-xs">
+<button aria-label="notifications" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button aria-label="settings" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+<div class="h-8 w-px bg-outline-variant/30"></div>
+<div class="flex items-center gap-sm">
+<div class="text-right">
+<div class="font-label-md text-label-md text-on-surface">Ahmet Yılmaz</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Saha Amiri</div>
+</div>
+<img alt="Kullanıcı Profili" class="w-10 h-10 rounded-full object-cover border-2 border-surface-container-high" data-alt="A professional headshot portrait of a confident male construction site manager in his 40s. He is wearing a clean, modern white hard hat and a high-visibility safety vest over a neat button-down shirt. The background is slightly blurred but suggests a busy, well-lit modern construction site. High quality, realistic corporate photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3R9HrJC1QvSekHFmIlsozbuy85QprRfwZl8Ry7FpGYx6lz7IulOTeDmhLJk1gPc1fAHTRzvZ85_rhfbI0jjibONiKIo9jaNE5Vg4uK1s5Eyrgggz-rarPS337Pp58G4eKU_lgy6eVjXwunvYRf_2YcsKAk9d6MUI2eVlg4yi88LeKyo7yeJfWYGINwdAZeI2cc-M10yxlS_ep5G36JfKPt4WJM0lyZ0ZFnkFtZirfe35H_9iSC7UnkQ">
+<button class="ml-sm px-sm py-xs text-primary font-label-md hover:bg-surface-container-low rounded transition-colors flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">logout</span>
+                    Çıkış Yap
+                </button>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<nav class="fixed top-0 left-0 h-full w-[240px] z-40 flex flex-col bg-bg-sidebar hidden md:flex border-r border-bg-sidebar shadow-lg">
+<div class="h-16 flex items-center px-lg mb-sm bg-bg-sidebar/95 border-b border-white/5 backdrop-blur-sm">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded bg-secondary-container flex items-center justify-center text-text-on-dark font-bold text-lg shadow-sm">
+                    W
+                </div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm font-bold text-text-on-dark truncate">Workforce Platform</span>
+<span class="font-body-sm text-body-sm text-text-on-dark/60 truncate">Kurumsal Yönetim</span>
+</div>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto py-sm custom-scrollbar px-sm">
+<ul class="space-y-1">
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-md text-text-on-dark/70 hover:text-text-on-dark hover:bg-primary-container/10 transition-all duration-200 group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:scale-110 transition-transform">database</span>
+<span class="font-label-md text-label-md">Tanım Verileri</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-md text-text-on-dark/70 hover:text-text-on-dark hover:bg-primary-container/10 transition-all duration-200 group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:scale-110 transition-transform">calendar_month</span>
+<span class="font-label-md text-label-md">Aylık Plan</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-md text-text-on-dark/70 hover:text-text-on-dark hover:bg-primary-container/10 transition-all duration-200 group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:scale-110 transition-transform">event_note</span>
+<span class="font-label-md text-label-md">Günlük Planlar</span>
+</a>
+</li>
+<!-- Aktif Menü Öğesi -->
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-md text-secondary-container font-bold border-l-4 border-secondary-container bg-primary-container/20 hover:bg-primary-container/30 transition-all duration-200 shadow-sm relative overflow-hidden" href="#">
+<div class="absolute inset-0 bg-gradient-to-r from-secondary-container/10 to-transparent pointer-events-none"></div>
+<span class="material-symbols-outlined text-[20px] relative z-10" style="font-variation-settings: 'FILL' 1;">assignment</span>
+<span class="font-label-md text-label-md relative z-10">Günlük Raporlar</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-md text-text-on-dark/70 hover:text-text-on-dark hover:bg-primary-container/10 transition-all duration-200 group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:scale-110 transition-transform">group</span>
+<span class="font-label-md text-label-md">Kullanıcı Yönetimi</span>
+</a>
+</li>
+</ul>
+<div class="mt-xl pt-lg border-t border-white/10">
+<span class="px-md font-body-sm text-[11px] uppercase tracking-wider text-text-on-dark/50 mb-sm block">İşlemler</span>
+<button class="w-full mt-xs px-md py-sm bg-secondary-container text-text-on-dark font-label-md rounded flex items-center justify-center gap-sm hover:bg-secondary transition-colors shadow-sm hover:shadow active:scale-95 duration-100">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                    Yeni Kayıt Ekle
+                </button>
+</div>
+</div>
+<div class="p-md border-t border-white/10 bg-bg-sidebar/50">
+<a class="flex items-center gap-md px-md py-sm rounded-md text-text-on-dark/70 hover:text-text-on-dark hover:bg-primary-container/10 transition-all duration-200 group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:scale-110 transition-transform">person_check</span>
+<span class="font-label-md text-label-md">Aktif Kullanıcı</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 ml-0 md:ml-[240px] mt-0 md:mt-16 p-lg md:p-xl transition-all duration-300 min-h-[calc(100vh-64px)] w-full max-w-[1280px] mx-auto flex flex-col gap-xl">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-md">
+<div>
+<div class="flex items-center gap-sm text-on-surface-variant mb-xs">
+<span class="font-label-md text-label-md">W-09</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="font-label-md text-label-md">Şantiye A</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="font-label-md text-label-md text-primary font-medium">14 Ekim 2023</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface flex items-center gap-sm">
+                    Günlük Operasyon Raporu
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-surface-container-high text-on-surface-variant mt-1 border border-outline-variant/30">Taslak</span>
+</h1>
+</div>
+<div class="flex gap-sm w-full md:w-auto">
+<button class="flex-1 md:flex-none px-lg py-2 border border-outline bg-surface-container-lowest text-on-surface font-label-md rounded shadow-sm hover:bg-surface-container-low transition-colors flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">print</span>
+                    Yazdır
+                </button>
+<button class="flex-1 md:flex-none px-lg py-2 bg-primary text-on-primary font-label-md rounded shadow-sm hover:bg-on-primary-fixed-variant transition-colors flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">send</span>
+                    Onaya Gönder
+                </button>
+</div>
+</div>
+<!-- KPI Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md">
+<!-- KPI 1: Plan/Gerçekleşen Sapma -->
+<div class="bg-surface-container-lowest rounded-lg shadow-sm border border-outline-variant/30 p-lg relative overflow-hidden group hover:shadow-md transition-shadow">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-kpi-plan"></div>
+<div class="flex justify-between items-start">
+<div>
+<p class="font-label-md text-on-surface-variant uppercase tracking-wider text-[11px] mb-sm">Plan/Gerçekleşen Sapma</p>
+<div class="flex items-baseline gap-sm">
+<h3 class="font-headline-lg text-[32px] font-bold text-on-surface">-2</h3>
+<span class="font-body-md text-on-surface-variant font-medium">m²</span>
+</div>
+</div>
+<div class="w-10 h-10 rounded-full bg-kpi-plan/10 flex items-center justify-center text-kpi-plan group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">trending_down</span>
+</div>
+</div>
+<div class="mt-md pt-sm border-t border-outline-variant/20 flex items-center justify-between text-[11px]">
+<span class="text-on-surface-variant">Hedefin gerisinde</span>
+<span class="font-medium text-error flex items-center gap-[2px]">
+<span class="material-symbols-outlined text-[12px]">arrow_downward</span> 1.5%
+                    </span>
+</div>
+</div>
+<!-- KPI 2: Verimlilik -->
+<div class="bg-surface-container-lowest rounded-lg shadow-sm border border-outline-variant/30 p-lg relative overflow-hidden group hover:shadow-md transition-shadow">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-kpi-efficiency"></div>
+<div class="flex justify-between items-start">
+<div>
+<p class="font-label-md text-on-surface-variant uppercase tracking-wider text-[11px] mb-sm">Verimlilik</p>
+<div class="flex items-baseline gap-sm">
+<h3 class="font-headline-lg text-[32px] font-bold text-on-surface">%96</h3>
+</div>
+</div>
+<div class="w-10 h-10 rounded-full bg-kpi-efficiency/10 flex items-center justify-center text-kpi-efficiency group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">speed</span>
+</div>
+</div>
+<div class="mt-md pt-sm border-t border-outline-variant/20 flex items-center justify-between text-[11px]">
+<span class="text-on-surface-variant">Genel Performans</span>
+<span class="font-medium text-kpi-efficiency">Beklenen seviyede</span>
+</div>
+</div>
+<!-- KPI 3: Adam-Gün -->
+<div class="bg-surface-container-lowest rounded-lg shadow-sm border border-outline-variant/30 p-lg relative overflow-hidden group hover:shadow-md transition-shadow">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-kpi-manday"></div>
+<div class="flex justify-between items-start">
+<div>
+<p class="font-label-md text-on-surface-variant uppercase tracking-wider text-[11px] mb-sm">Adam-Gün (Gerçek / Plan)</p>
+<div class="flex items-baseline gap-xs">
+<h3 class="font-headline-lg text-[32px] font-bold text-on-surface">12.5</h3>
+<span class="font-headline-sm text-on-surface-variant font-normal">/ 14</span>
+</div>
+</div>
+<div class="w-10 h-10 rounded-full bg-kpi-manday/10 flex items-center justify-center text-kpi-manday group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">engineering</span>
+</div>
+</div>
+<div class="mt-md pt-sm border-t border-outline-variant/20 flex items-center justify-between text-[11px]">
+<span class="text-on-surface-variant">Net Sapma</span>
+<span class="font-bold px-2 py-0.5 rounded-full bg-kpi-manday/10 text-kpi-manday">-1.5 AG</span>
+</div>
+</div>
+<!-- KPI 4: Fazla Mesai -->
+<div class="bg-surface-container-lowest rounded-lg shadow-sm border border-outline-variant/30 p-lg relative overflow-hidden group hover:shadow-md transition-shadow">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-kpi-overtime"></div>
+<div class="flex justify-between items-start">
+<div>
+<p class="font-label-md text-on-surface-variant uppercase tracking-wider text-[11px] mb-sm">Fazla Mesai</p>
+<div class="flex items-baseline gap-sm">
+<h3 class="font-headline-lg text-[32px] font-bold text-on-surface">5</h3>
+<span class="font-body-md text-on-surface-variant font-medium">saat</span>
+</div>
+</div>
+<div class="w-10 h-10 rounded-full bg-kpi-overtime/10 flex items-center justify-center text-kpi-overtime group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">more_time</span>
+</div>
+</div>
+<div class="mt-md pt-sm border-t border-outline-variant/20 flex items-center justify-between text-[11px]">
+<span class="text-on-surface-variant">Onay Bekleyen</span>
+<span class="font-medium text-kpi-overtime flex items-center gap-[2px]">
+<span class="material-symbols-outlined text-[12px]">pending_actions</span> 2 saat
+                    </span>
+</div>
+</div>
+</div>
+<!-- Detail Table -->
+<div class="bg-surface-container-lowest rounded-lg shadow-sm border border-outline-variant/30 flex flex-col flex-1 overflow-hidden">
+<div class="px-lg py-md border-b border-outline-variant/30 bg-surface-container flex justify-between items-center sticky top-0 z-10">
+<h2 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">list_alt</span>
+                    Detaylı Operasyon Verileri
+                </h2>
+<div class="flex gap-sm">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline-variant text-[18px]">search</span>
+<input class="pl-[32px] pr-sm py-1.5 bg-surface-container-lowest border border-outline-variant rounded text-[13px] w-[200px] focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-all placeholder:text-outline-variant text-on-surface" placeholder="İş Kalemi Ara..." type="text">
+</div>
+<button aria-label="Filtrele" class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant/50">
+<th class="px-lg py-sm font-label-md text-label-md text-on-surface-variant uppercase tracking-wider whitespace-nowrap bg-surface-container-low sticky top-0">İş Kalemi</th>
+<th class="px-lg py-sm font-label-md text-label-md text-on-surface-variant uppercase tracking-wider whitespace-nowrap bg-surface-container-low sticky top-0">Lokasyon</th>
+<th class="px-lg py-sm font-label-md text-label-md text-on-surface-variant uppercase tracking-wider whitespace-nowrap text-right bg-surface-container-low sticky top-0">Planlanan Miktar</th>
+<th class="px-lg py-sm font-label-md text-label-md text-on-surface-variant uppercase tracking-wider whitespace-nowrap text-right bg-surface-container-low sticky top-0 border-r border-outline-variant/20">Gerçekleşen Miktar</th>
+<th class="px-lg py-sm font-label-md text-label-md text-on-surface-variant uppercase tracking-wider whitespace-nowrap text-right bg-surface-container-low sticky top-0">Plan. Adam-Gün</th>
+<th class="px-lg py-sm font-label-md text-label-md text-on-surface-variant uppercase tracking-wider whitespace-nowrap text-right bg-surface-container-low sticky top-0 border-r border-outline-variant/20">Gerçek. Adam-Gün</th>
+<th class="px-lg py-sm font-label-md text-label-md text-on-surface-variant uppercase tracking-wider whitespace-nowrap text-center bg-surface-container-low sticky top-0">Sapma / KPI</th>
+</tr>
+</thead>
+<tbody class="font-body-sm text-body-sm text-on-surface divide-y divide-outline-variant/20">
+<!-- Row 1 -->
+<tr class="hover:bg-primary-fixed/30 transition-colors group">
+<td class="px-lg py-sm">
+<div class="font-medium text-on-surface">Demir Donatı İşçiliği</div>
+<div class="text-[11px] text-on-surface-variant mt-[2px]">İmalat - Temel</div>
+</td>
+<td class="px-lg py-sm text-on-surface-variant">Blok A - Kat -1</td>
+<td class="px-lg py-sm text-right font-medium">120 ton</td>
+<td class="px-lg py-sm text-right border-r border-outline-variant/20 font-bold text-primary">115 ton</td>
+<td class="px-lg py-sm text-right">4.0</td>
+<td class="px-lg py-sm text-right border-r border-outline-variant/20 font-bold">3.5</td>
+<td class="px-lg py-sm">
+<div class="flex items-center justify-center gap-xs">
+<span class="px-2 py-0.5 rounded text-[11px] font-medium bg-error-container text-on-error-container border border-error/20 w-[60px] text-center">-5 ton</span>
+<span class="w-2 h-2 rounded-full bg-kpi-efficiency" title="Verimli"></span>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-primary-fixed/30 transition-colors group">
+<td class="px-lg py-sm">
+<div class="font-medium text-on-surface">Kalıp Kurulumu</div>
+<div class="text-[11px] text-on-surface-variant mt-[2px]">İmalat - Kolon/Perde</div>
+</td>
+<td class="px-lg py-sm text-on-surface-variant">Blok B - Zemin</td>
+<td class="px-lg py-sm text-right font-medium">450 m²</td>
+<td class="px-lg py-sm text-right border-r border-outline-variant/20 font-bold text-primary">450 m²</td>
+<td class="px-lg py-sm text-right">6.0</td>
+<td class="px-lg py-sm text-right border-r border-outline-variant/20 font-bold">6.0</td>
+<td class="px-lg py-sm">
+<div class="flex items-center justify-center gap-xs">
+<span class="px-2 py-0.5 rounded text-[11px] font-medium bg-surface-container-high text-on-surface-variant border border-outline-variant/30 w-[60px] text-center">0 m²</span>
+<span class="w-2 h-2 rounded-full bg-status-approved" title="Tam Uyum"></span>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-primary-fixed/30 transition-colors group bg-surface-bright">
+<td class="px-lg py-sm">
+<div class="font-medium text-on-surface">Beton Dökümü</div>
+<div class="text-[11px] text-on-surface-variant mt-[2px]">İmalat - Döşeme</div>
+</td>
+<td class="px-lg py-sm text-on-surface-variant">Blok C - Kat 1</td>
+<td class="px-lg py-sm text-right font-medium">320 m³</td>
+<td class="px-lg py-sm text-right border-r border-outline-variant/20 font-bold text-primary">325 m³</td>
+<td class="px-lg py-sm text-right">2.0</td>
+<td class="px-lg py-sm text-right border-r border-outline-variant/20 font-bold">1.5</td>
+<td class="px-lg py-sm">
+<div class="flex items-center justify-center gap-xs">
+<span class="px-2 py-0.5 rounded text-[11px] font-medium bg-kpi-manday/10 text-kpi-manday border border-kpi-manday/20 w-[60px] text-center">+5 m³</span>
+<span class="w-2 h-2 rounded-full bg-kpi-efficiency" title="Yüksek Verim"></span>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-primary-fixed/30 transition-colors group">
+<td class="px-lg py-sm">
+<div class="font-medium text-on-surface">Duvar Örümü (Tuğla)</div>
+<div class="text-[11px] text-on-surface-variant mt-[2px]">İnce İşler - Dış Cephe</div>
+</td>
+<td class="px-lg py-sm text-on-surface-variant">Blok A - Kat 3</td>
+<td class="px-lg py-sm text-right font-medium">150 m²</td>
+<td class="px-lg py-sm text-right border-r border-outline-variant/20 font-bold text-primary">148 m²</td>
+<td class="px-lg py-sm text-right">2.0</td>
+<td class="px-lg py-sm text-right border-r border-outline-variant/20 font-bold">1.5</td>
+<td class="px-lg py-sm">
+<div class="flex items-center justify-center gap-xs">
+<span class="px-2 py-0.5 rounded text-[11px] font-medium bg-error-container text-on-error-container border border-error/20 w-[60px] text-center">-2 m²</span>
+<span class="w-2 h-2 rounded-full bg-kpi-plan" title="Plan Sapması"></span>
+</div>
+</td>
+</tr>
+<!-- Toplam Satırı (Sticky Footer benzeri) -->
+<tr class="bg-surface-container-high border-t-2 border-outline font-bold">
+<td class="px-lg py-sm text-right font-label-md text-on-surface" colspan="2">GÜNLÜK TOPLAM:</td>
+<td class="px-lg py-sm text-right text-on-surface-variant">-</td>
+<td class="px-lg py-sm text-right border-r border-outline-variant/20 text-on-surface-variant">-</td>
+<td class="px-lg py-sm text-right text-on-surface">14.0 AG</td>
+<td class="px-lg py-sm text-right border-r border-outline-variant/20 text-on-surface">12.5 AG</td>
+<td class="px-lg py-sm text-center text-kpi-manday">-1.5 AG Fark</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination / Footer area -->
+<div class="px-lg py-sm border-t border-outline-variant/30 bg-surface-container-lowest flex justify-between items-center text-[12px] text-on-surface-variant">
+<span>Toplam 4 iş kalemi listeleniyor.</span>
+<div class="flex items-center gap-sm">
+<button class="w-6 h-6 flex items-center justify-center rounded border border-outline-variant hover:bg-surface-container disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-[16px]">chevron_left</span>
+</button>
+<span class="font-medium">1 / 1</span>
+<button class="w-6 h-6 flex items-center justify-center rounded border border-outline-variant hover:bg-surface-container disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</body></html>

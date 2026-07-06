@@ -1,0 +1,83 @@
+﻿@page "/Admin/Kullanicilar"
+@model Workforce.Web.Pages.Admin.Kullanicilar.IndexModel
+@using Workforce.Web.Demo
+@{
+    Layout = "_AppShellLayout";
+    ViewData["Title"] = "Kullanıcılar";
+}
+<partial name="Stitch/_PageHeader" />
+@if (ViewData["ShowNewUserButton"] as bool? == true)
+{
+    <div class="flex justify-end -mt-lg mb-xl">
+        <a class="bg-secondary-container text-on-secondary-container font-label-md h-10 px-lg rounded flex items-center gap-sm hover:opacity-90" asp-page="/Admin/Kullanicilar/Olustur">
+            <span class="material-symbols-outlined text-[20px]">add</span>Yeni Kullanıcı
+        </a>
+    </div>
+}
+
+<div class="bg-surface-container-lowest rounded-lg shadow-sm border border-outline-variant mb-lg p-md flex items-end gap-lg flex-wrap">
+    <div class="flex-1 min-w-[200px] max-w-xs">
+        <label class="block font-label-md text-on-surface-variant mb-xs">Rol</label>
+        <select class="w-full h-10 px-sm border border-outline-variant rounded bg-surface-bright font-body-md focus:ring-2 focus:ring-primary outline-none">
+            <option>Tümü</option>
+            <option>Teknik Ofis</option>
+            <option>Usta Başı</option>
+            <option>Saha Şefi</option>
+            <option>Proje Müdürü</option>
+            <option>Admin</option>
+        </select>
+    </div>
+    <div class="font-body-sm text-on-surface-variant pb-2">@DemoData.UserRows.Count kayıt</div>
+</div>
+
+<div class="bg-surface-container-lowest rounded-lg shadow-sm border border-outline-variant overflow-hidden">
+    <div class="table-container">
+        <table class="w-full text-left border-collapse">
+            <thead class="sticky-header bg-surface-container-low border-b border-outline-variant">
+                <tr class="font-label-md text-on-surface-variant">
+                    <th class="py-md px-lg">Kullanıcı</th>
+                    <th class="py-md px-lg">Rol</th>
+                    <th class="py-md px-lg">Durum</th>
+                    <th class="py-md px-lg">Son Giriş</th>
+                    <th class="py-md px-lg text-right">İşlemler</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant/50">
+                @foreach (var row in DemoData.UserRows)
+                {
+                    <tr class="hover:bg-primary-fixed-dim/10 transition-colors group">
+                        <td class="py-md px-lg">
+                            <div class="flex items-center gap-md">
+                                <partial name="Stitch/_Avatar" model="@row.User.Initials" view-data='new ViewDataDictionary(ViewData) { { "AvatarSize", "sm" } }' />
+                                <div>
+                                    <span class="font-medium text-on-surface">@row.User.Name</span>
+                                    <div class="text-body-sm text-on-surface-variant">@row.User.Username</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="py-md px-lg text-on-surface-variant">@row.User.Role</td>
+                        <td class="py-md px-lg">
+                            @{ ViewData["Status"] = row.Status; ViewData.Remove("StatusLabel"); ViewData["ShowDot"] = false; }
+                            <partial name="Stitch/_StatusBadge" />
+                        </td>
+                        <td class="py-md px-lg text-on-surface-variant text-body-sm">Bugün</td>
+                        <td class="py-md px-lg text-right">
+                            <div class="flex items-center justify-end gap-sm opacity-0 group-hover:opacity-100 transition-opacity">
+                                <a class="p-xs text-on-surface-variant hover:text-primary" asp-page="/Admin/Kullanicilar/Olustur" title="Düzenle">
+                                    <span class="material-symbols-outlined text-[20px]">edit</span>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <div class="border-t border-surface-variant p-sm px-lg flex items-center justify-between text-body-sm text-on-surface-variant">
+        <span>Sayfa 1 / 1</span>
+        <div class="flex gap-xs">
+            <button class="p-xs opacity-50" disabled type="button"><span class="material-symbols-outlined">chevron_left</span></button>
+            <button class="p-xs opacity-50" disabled type="button"><span class="material-symbols-outlined">chevron_right</span></button>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,264 @@
+<!DOCTYPE html><html lang="tr"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>İş Kırılımı (TOW)</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;family=Roboto:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-container": "#92c0e9",
+                        "on-surface-variant": "#41474e",
+                        "on-secondary-container": "#663100",
+                        "on-tertiary-fixed": "#291800",
+                        "on-primary-fixed-variant": "#154b6d",
+                        "outline": "#72787f",
+                        "surface-variant": "#e2e2e5",
+                        "on-background": "#1a1c1e",
+                        "secondary-fixed": "#ffdcc5",
+                        "offline-banner-bg": "#FEF9E7",
+                        "primary": "#003857",
+                        "text-on-dark": "#ECF0F1",
+                        "surface-bright": "#f9f9fc",
+                        "kpi-manday": "#16A085",
+                        "background": "#f9f9fc",
+                        "on-secondary": "#ffffff",
+                        "surface-container-highest": "#e2e2e5",
+                        "inverse-on-surface": "#f0f0f4",
+                        "status-approved": "#27AE60",
+                        "error-container": "#ffdad6",
+                        "surface": "#f9f9fc",
+                        "status-draft": "#95A5A6",
+                        "surface-container-high": "#e7e8eb",
+                        "status-in-progress": "#8E44AD",
+                        "offline-banner-text": "#B7950B",
+                        "primary-fixed": "#cce5ff",
+                        "on-error-container": "#93000a",
+                        "surface-container-lowest": "#ffffff",
+                        "bg-sidebar": "#1A252F",
+                        "tertiary": "#4a2f00",
+                        "bg-app": "#F4F6F8",
+                        "tertiary-fixed": "#ffddb2",
+                        "surface-container-low": "#f3f3f7",
+                        "surface-tint": "#326286",
+                        "status-rejected": "#C0392B",
+                        "status-published": "#2E86C1",
+                        "on-tertiary-container": "#e4b36c",
+                        "on-tertiary": "#ffffff",
+                        "surface-dim": "#d9dadd",
+                        "inverse-primary": "#9dcbf4",
+                        "surface-container": "#edeef1",
+                        "secondary": "#944a00",
+                        "on-secondary-fixed-variant": "#713700",
+                        "secondary-fixed-dim": "#ffb783",
+                        "primary-container": "#1b4f72",
+                        "inverse-surface": "#2e3133",
+                        "error": "#ba1a1a",
+                        "outline-variant": "#c1c7cf",
+                        "on-secondary-fixed": "#301400",
+                        "tertiary-fixed-dim": "#f1be76",
+                        "on-tertiary-fixed-variant": "#624000",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#fc8f34",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed": "#001e31",
+                        "primary-fixed-dim": "#9dcbf4",
+                        "on-surface": "#1a1c1e",
+                        "tertiary-container": "#674404"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "24px",
+                        "base": "4px",
+                        "sm": "8px",
+                        "xxl": "32px",
+                        "xs": "4px",
+                        "md": "12px",
+                        "lg": "16px",
+                        "huge": "48px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "mobile-body": ["Roboto"],
+                        "headline-sm": ["Inter"],
+                        "mobile-headline": ["Roboto"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["22px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "label-md": ["13px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "headline-lg": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+                        "body-md": ["14px", { "lineHeight": "21px", "fontWeight": "400" }],
+                        "mobile-body": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "mobile-headline": ["24px", { "lineHeight": "32px", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md antialiased min-h-screen">
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 h-full w-[240px] bg-bg-sidebar flex flex-col py-lg z-20">
+<div class="px-lg mb-xl">
+<h1 class="font-headline-lg text-headline-lg text-on-primary font-black">Workforce</h1>
+<p class="font-body-sm text-body-sm text-text-on-dark opacity-80 mt-xs">Teknik Ofis</p>
+</div>
+<ul class="flex-1 flex flex-col gap-xs mt-sm">
+<!-- Active Tab: Tanım Verileri -->
+<li>
+<a class="flex items-center gap-md px-lg py-md transition-colors duration-200 ease-in-out text-secondary-container font-bold border-r-4 border-secondary-container bg-primary-container/20" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="settings_input_component">settings_input_component</span>
+<span class="font-body-md text-body-md">Tanım Verileri</span>
+</a>
+</li>
+<!-- Inactive Tabs -->
+<li>
+<a class="flex items-center gap-md px-lg py-md transition-colors duration-200 ease-in-out text-text-on-dark opacity-80 hover:bg-primary-container/10 hover:text-on-primary-fixed-variant" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="calendar_month">calendar_month</span>
+<span class="font-body-md text-body-md">Aylık Plan</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-lg py-md transition-colors duration-200 ease-in-out text-text-on-dark opacity-80 hover:bg-primary-container/10 hover:text-on-primary-fixed-variant" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="event_note">event_note</span>
+<span class="font-body-md text-body-md">Günlük Planlar</span>
+</a>
+</li>
+</ul>
+<div class="mt-auto px-lg pt-md border-t border-outline/20">
+<a class="flex items-center gap-md py-sm transition-colors duration-200 ease-in-out text-text-on-dark opacity-80 hover:bg-primary-container/10 hover:text-on-primary-fixed-variant" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="person">person</span>
+<span class="font-body-sm text-body-sm truncate">Ayşe Demir — Teknik Ofis</span>
+</a>
+</div>
+</nav>
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 h-[56px] w-[calc(100%-240px)] bg-surface-container-lowest border-b border-outline-variant shadow-sm flex justify-end items-center px-xl gap-md z-10">
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-all active:opacity-80">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-all active:opacity-80">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+<button class="px-md py-sm rounded bg-surface-container hover:bg-surface-container-highest text-primary font-label-md text-label-md transition-all active:opacity-80">
+            Çıkış
+        </button>
+</header>
+<!-- Main Content Area -->
+<main class="ml-[240px] pt-[56px] p-xl">
+<div class="max-w-[1280px] mx-auto flex flex-col gap-lg">
+<!-- Header Section -->
+<div class="flex flex-col gap-md">
+<h1 class="font-headline-lg text-headline-lg text-primary tracking-tight">İş Kırılımı (TOW)</h1>
+<!-- Info Banner -->
+<div class="flex items-start gap-md bg-primary-fixed p-md rounded border border-primary-fixed-dim shadow-sm">
+<span class="material-symbols-outlined text-primary mt-[2px] icon-fill" data-icon="info">info</span>
+<p class="font-body-md text-body-md text-on-primary-fixed pt-[2px]">Değişiklik yalnızca içe aktarma ile yapılır</p>
+</div>
+</div>
+<!-- Toolbar & Search -->
+<div class="flex items-center justify-between bg-surface-container-lowest p-md rounded border border-outline-variant shadow-sm">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-outline-variant text-[20px]" data-icon="search">search</span>
+<input class="w-full h-10 pl-[40px] pr-md rounded bg-surface border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary font-body-sm text-body-sm text-on-surface placeholder:text-outline" placeholder="İş Kırılımı Ara..." type="text">
+</div>
+<div class="flex gap-sm">
+<button class="h-10 px-md flex items-center gap-sm bg-surface-container hover:bg-surface-container-highest border border-outline-variant rounded text-on-surface-variant font-label-md text-label-md transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="filter_list">filter_list</span>
+                        Filtrele
+                    </button>
+<button class="h-10 px-md flex items-center gap-sm bg-secondary hover:bg-secondary-container border border-transparent rounded text-on-secondary font-label-md text-label-md transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="upload_file">upload_file</span>
+                        İçe Aktar
+                    </button>
+</div>
+</div>
+<!-- Hierarchical Tree View (Bento/Card Style Hybrid) -->
+<div class="bg-surface-container-lowest rounded border border-outline-variant shadow-sm overflow-hidden flex flex-col">
+<!-- Table Header -->
+<div class="flex items-center px-lg py-sm bg-surface-container border-b border-outline-variant font-label-md text-label-md text-on-surface-variant">
+<div class="flex-1">Kırılım Kodu / Tanımı</div>
+<div class="w-[120px] text-right">Durum</div>
+</div>
+<!-- Tree Content -->
+<div class="flex flex-col">
+<!-- Level 1 -->
+<div class="group flex flex-col border-b border-surface-variant last:border-0">
+<div class="flex items-center px-lg py-md hover:bg-surface-container-low transition-colors cursor-pointer bg-surface">
+<span class="material-symbols-outlined text-outline mr-sm transition-transform group-open:rotate-90" data-icon="chevron_right">chevron_right</span>
+<span class="material-symbols-outlined text-primary mr-sm" data-icon="folder_open">folder_open</span>
+<div class="flex-1 flex items-center gap-md">
+<span class="font-label-md text-label-md text-primary bg-primary-fixed px-xs py-[2px] rounded">TOW-02</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Betonarme</span>
+</div>
+<div class="w-[120px] flex justify-end">
+<span class="inline-flex items-center px-sm py-[2px] rounded-full bg-status-published/10 text-status-published font-body-sm text-body-sm">Aktif</span>
+</div>
+</div>
+<!-- Level 2 -->
+<div class="flex flex-col border-l-2 border-outline-variant/30 ml-[36px] mt-xs mb-xs">
+<div class="group flex flex-col">
+<div class="flex items-center pl-sm pr-lg py-sm hover:bg-surface-container-low transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-outline mr-sm transition-transform group-open:rotate-90" data-icon="chevron_right">chevron_right</span>
+<span class="material-symbols-outlined text-on-surface-variant mr-sm text-[20px]" data-icon="folder">folder</span>
+<div class="flex-1 flex items-center gap-md">
+<span class="font-label-md text-label-md text-on-surface-variant bg-surface-variant px-xs py-[2px] rounded">STOW-15</span>
+<span class="font-body-md text-body-md font-medium text-on-surface">Döşeme</span>
+</div>
+</div>
+<!-- Level 3 -->
+<div class="flex flex-col border-l-2 border-outline-variant/20 ml-[32px] mt-xs mb-md gap-xs">
+<div class="flex items-center justify-between pl-md pr-lg py-sm hover:bg-surface-container-lowest transition-colors bg-surface-bright rounded mr-md">
+<div class="flex items-center gap-md flex-1">
+<span class="material-symbols-outlined text-outline text-[18px]" data-icon="segment">segment</span>
+<span class="font-label-md text-label-md text-on-surface-variant">SSTOW-03</span>
+<span class="font-body-md text-body-md text-on-surface">Seramik</span>
+<!-- Locked Detail Field -->
+<div class="ml-auto mr-md flex items-center gap-xs bg-surface-container-high px-sm py-xs rounded border border-outline/20">
+<span class="material-symbols-outlined text-[14px] text-outline" data-icon="lock">lock</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant select-none">Detay: ZZZ-042</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Example Level 1 (Collapsed) -->
+<div class="flex items-center px-lg py-md hover:bg-surface-container-low transition-colors cursor-pointer border-b border-surface-variant last:border-0 bg-surface">
+<span class="material-symbols-outlined text-outline mr-sm" data-icon="chevron_right">chevron_right</span>
+<span class="material-symbols-outlined text-primary mr-sm" data-icon="folder">folder</span>
+<div class="flex-1 flex items-center gap-md">
+<span class="font-label-md text-label-md text-primary bg-primary-fixed px-xs py-[2px] rounded">TOW-03</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Çelik Konstrüksiyon</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

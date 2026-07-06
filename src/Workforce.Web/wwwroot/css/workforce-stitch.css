@@ -1,0 +1,128 @@
+:root {
+    /* Brand */
+    --color-primary: #1B4F72;
+    --color-primary-hover: #154360;
+    --color-primary-subtle: #EBF5FB;
+    --color-accent: #E67E22;
+    --color-accent-hover: #CA6F1E;
+
+    /* Surfaces */
+    --color-bg-app: #F4F6F8;
+    --color-bg-surface: #FFFFFF;
+    --color-bg-elevated: #FFFFFF;
+    --color-bg-sidebar: #1A252F;
+
+    /* Text */
+    --color-text-primary: #1C2833;
+    --color-text-secondary: #5D6D7E;
+    --color-text-muted: #95A5A6;
+    --color-text-on-dark: #ECF0F1;
+    --color-text-on-primary: #FFFFFF;
+
+    /* Borders */
+    --color-border: #D5DBDB;
+    --color-border-strong: #BDC3C7;
+    --divider: #EAECEE;
+
+    /* Status */
+    --status-draft: #95A5A6;
+    --status-published: #2E86C1;
+    --status-in-progress: #8E44AD;
+    --status-pending: #E67E22;
+    --status-approved: #27AE60;
+    --status-rejected: #C0392B;
+
+    /* Feedback */
+    --color-success: #27AE60;
+    --color-warning: #F39C12;
+    --color-error: #C0392B;
+    --color-info: #3498DB;
+
+    /* KPI */
+    --kpi-plan: #2E86C1;
+    --kpi-efficiency: #8E44AD;
+    --kpi-manday: #16A085;
+    --kpi-overtime: #E67E22;
+
+    /* Typography */
+    --text-h1: 28px;
+    --text-h2: 22px;
+    --text-h3: 18px;
+    --text-body: 14px;
+    --text-small: 12px;
+    --text-label: 13px;
+
+    /* Spacing */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --space-6: 32px;
+    --space-8: 48px;
+
+    /* Radius */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-full: 9999px;
+
+    /* Shadow */
+    --shadow-sm: 0 1px 2px rgba(28, 40, 51, 0.06);
+    --shadow-md: 0 4px 12px rgba(28, 40, 51, 0.10);
+    --shadow-lg: 0 8px 24px rgba(28, 40, 51, 0.14);
+
+    /* Shell */
+    --sidebar-width: 240px;
+    --topbar-height: 56px;
+    --content-max-width: 1280px;
+}
+
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+.icon-fill {
+    font-variation-settings: 'FILL' 1;
+}
+
+.table-container {
+    max-height: calc(100vh - 280px);
+    overflow: auto;
+}
+
+.table-container::-webkit-scrollbar {
+    height: 8px;
+    width: 8px;
+}
+
+.table-container::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.table-container::-webkit-scrollbar-thumb {
+    background: #c1c7cf;
+    border-radius: 4px;
+}
+
+.table-container::-webkit-scrollbar-thumb:hover {
+    background: #72787f;
+}
+
+.sticky-header th {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.app-shell-canvas {
+    margin-left: var(--sidebar-width);
+    margin-top: var(--topbar-height);
+    min-height: calc(100vh - var(--topbar-height));
+    max-width: var(--content-max-width);
+    padding: var(--space-5);
+}
+
+[data-demo-modal-overlay].hidden {
+    display: none;
+}

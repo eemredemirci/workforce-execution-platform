@@ -1,0 +1,81 @@
+﻿@page "/Planlar/Gunluk"
+@model Workforce.Web.Pages.Planlar.GunlukModel
+@using Workforce.Web.Demo
+@{
+    Layout = "_AppShellLayout";
+    ViewData["Title"] = "Günlük Planlar";
+}
+<partial name="Stitch/_PageHeader" />
+<div class="flex justify-end -mt-lg mb-xl">
+    <a class="bg-secondary-container text-on-secondary flex items-center gap-sm px-lg h-10 rounded shadow-sm hover:opacity-90 transition-all font-label-md" asp-page="/Planlar/Gunluk/Duzenle">
+        <span class="material-symbols-outlined text-[20px]">add</span>
+        <span class="font-bold">Yeni Günlük Plan</span>
+    </a>
+</div>
+
+<div class="bg-surface-container-lowest p-md rounded-lg shadow-sm border border-outline-variant mb-lg flex items-end gap-lg flex-wrap">
+    <div class="flex-1 max-w-[300px] min-w-[200px]">
+        <label class="block font-label-md text-on-surface-variant mb-xs">Tarih Aralığı</label>
+        <div class="relative">
+            <span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-outline">calendar_today</span>
+            <input class="w-full h-10 pl-xxl pr-sm border border-outline-variant rounded bg-surface-bright font-body-md focus:ring-2 focus:ring-primary outline-none" placeholder="GG/AA/YYYY - GG/AA/YYYY" type="text" value="01/07/2026 - 06/07/2026" />
+        </div>
+    </div>
+    <div class="flex-1 max-w-[200px] min-w-[160px]">
+        <label class="block font-label-md text-on-surface-variant mb-xs">Durum</label>
+        <select class="w-full h-10 px-sm border border-outline-variant rounded bg-surface-bright font-body-md focus:ring-2 focus:ring-primary outline-none">
+            <option value="">Tümü</option>
+            <option value="draft">Taslak</option>
+            <option value="published">Yayınlandı</option>
+            <option value="approved">Onaylandı</option>
+        </select>
+    </div>
+</div>
+
+<div class="bg-surface-container-lowest rounded-lg shadow-sm border border-outline-variant overflow-hidden">
+    <div class="table-container">
+        <table class="w-full text-left border-collapse">
+            <thead class="sticky-header bg-surface-container-low border-b border-outline-variant">
+                <tr class="font-label-md text-label-md text-on-surface-variant">
+                    <th class="py-md px-lg">Tarih</th>
+                    <th class="py-md px-lg">Proje</th>
+                    <th class="py-md px-lg">Durum</th>
+                    <th class="py-md px-lg">Satır</th>
+                    <th class="py-md px-lg">Oluşturan</th>
+                    <th class="py-md px-lg w-12"></th>
+                </tr>
+            </thead>
+            <tbody class="font-body-md text-body-md divide-y divide-outline-variant/50">
+                @foreach (var row in Model.Rows)
+                {
+                    <tr class="hover:bg-primary-fixed/20 transition-colors group" data-demo-row-link="/Planlar/Gunluk/Duzenle">
+                        <td class="py-md px-lg font-medium text-on-surface">@row.Date</td>
+                        <td class="py-md px-lg text-primary font-medium">@row.Project</td>
+                        <td class="py-md px-lg">
+                            @{ ViewData["Status"] = row.Status; ViewData["StatusLabel"] = row.StatusLabel; ViewData["ShowDot"] = false; }
+                            <partial name="Stitch/_StatusBadge" />
+                        </td>
+                        <td class="py-md px-lg text-on-surface-variant">@row.LineCount satır</td>
+                        <td class="py-md px-lg">
+                            <div class="flex items-center gap-sm">
+                                <partial name="Stitch/_Avatar" model="@DemoData.Ayse.Initials" view-data='new ViewDataDictionary(ViewData) { { "AvatarSize", "sm" } }' />
+                                <span class="font-body-sm text-on-surface-variant">@DemoData.Ayse.Name</span>
+                            </div>
+                        </td>
+                        <td class="py-md px-lg text-right text-on-surface-variant group-hover:text-primary">
+                            <span class="material-symbols-outlined text-[20px]">chevron_right</span>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <div class="bg-surface-container-lowest border-t border-outline-variant p-sm px-lg flex items-center justify-between text-body-sm text-on-surface-variant">
+        <div>Toplam @Model.Rows.Count kayıt gösteriliyor</div>
+        <div class="flex items-center gap-md">
+            <button class="w-8 h-8 rounded flex items-center justify-center opacity-50" disabled type="button"><span class="material-symbols-outlined">chevron_left</span></button>
+            <span class="font-label-md">1 / 1</span>
+            <button class="w-8 h-8 rounded flex items-center justify-center opacity-50" disabled type="button"><span class="material-symbols-outlined">chevron_right</span></button>
+        </div>
+    </div>
+</div>

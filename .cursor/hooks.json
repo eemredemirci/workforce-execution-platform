@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "hooks": {
+    "postToolUse": [
+      {
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .cursor/hooks/story-post-edit.ps1",
+        "matcher": "Write|StrReplace"
+      }
+    ]
+  }
+}

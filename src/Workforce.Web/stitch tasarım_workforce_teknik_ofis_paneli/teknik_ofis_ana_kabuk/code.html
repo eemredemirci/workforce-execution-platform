@@ -1,0 +1,169 @@
+<!DOCTYPE html><html lang="tr"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Workforce Execution Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;family=Roboto:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#d9dadd",
+                        "surface-bright": "#f9f9fc",
+                        "on-primary": "#ffffff",
+                        "surface-container-high": "#e7e8eb",
+                        "bg-sidebar": "#1A252F",
+                        "bg-app": "#F4F6F8",
+                        "tertiary-fixed-dim": "#f1be76",
+                        "tertiary-fixed": "#ffddb2",
+                        "surface-container-highest": "#e2e2e5",
+                        "surface": "#f9f9fc",
+                        "kpi-manday": "#16A085",
+                        "on-primary-container": "#92c0e9",
+                        "outline": "#72787f",
+                        "on-primary-fixed-variant": "#154b6d",
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#fc8f34",
+                        "error": "#ba1a1a",
+                        "secondary-fixed": "#ffdcc5",
+                        "outline-variant": "#c1c7cf",
+                        "primary-container": "#1b4f72",
+                        "on-tertiary-fixed": "#291800",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-container": "#674404",
+                        "on-tertiary-fixed-variant": "#624000",
+                        "surface-tint": "#326286",
+                        "status-in-progress": "#8E44AD",
+                        "on-error": "#ffffff",
+                        "on-background": "#1a1c1e",
+                        "primary-fixed-dim": "#9dcbf4",
+                        "secondary": "#944a00",
+                        "inverse-primary": "#9dcbf4",
+                        "surface-variant": "#e2e2e5",
+                        "status-published": "#2E86C1",
+                        "surface-container": "#edeef1",
+                        "offline-banner-bg": "#FEF9E7",
+                        "surface-container-lowest": "#ffffff",
+                        "status-rejected": "#C0392B",
+                        "error-container": "#ffdad6",
+                        "text-on-dark": "#ECF0F1",
+                        "on-secondary-container": "#663100",
+                        "on-surface-variant": "#41474e",
+                        "surface-container-low": "#f3f3f7",
+                        "background": "#f9f9fc",
+                        "inverse-on-surface": "#f0f0f4",
+                        "primary-fixed": "#cce5ff",
+                        "on-primary-fixed": "#001e31",
+                        "tertiary": "#4a2f00",
+                        "primary": "#003857",
+                        "status-approved": "#27AE60",
+                        "on-secondary-fixed-variant": "#713700",
+                        "on-surface": "#1a1c1e",
+                        "offline-banner-text": "#B7950B",
+                        "on-error-container": "#93000a",
+                        "status-draft": "#95A5A6",
+                        "secondary-fixed-dim": "#ffb783",
+                        "inverse-surface": "#2e3133",
+                        "on-secondary-fixed": "#301400",
+                        "on-tertiary-container": "#e4b36c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xxl": "32px",
+                        "xl": "24px",
+                        "md": "12px",
+                        "xs": "4px",
+                        "base": "4px",
+                        "sm": "8px",
+                        "lg": "16px",
+                        "huge": "48px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Inter"],
+                        "mobile-headline": ["Roboto"],
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "mobile-body": ["Roboto"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "mobile-headline": ["24px", {"lineHeight": "32px", "fontWeight": "500"}],
+                        "headline-md": ["22px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "21px", "fontWeight": "400"}],
+                        "body-sm": ["12px", {"lineHeight": "18px", "fontWeight": "400"}],
+                        "headline-lg": ["28px", {"lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-md": ["13px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "mobile-body": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-bg-app text-on-surface font-body-md text-body-md h-screen w-screen overflow-hidden flex">
+<aside class="fixed left-0 top-0 h-full w-[240px] bg-bg-sidebar flex flex-col py-lg z-20">
+<div class="px-xl mb-xxl flex flex-col gap-xs">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary-container" data-icon="construction">construction</span>
+<span class="font-headline-lg text-headline-lg text-on-primary font-black tracking-tight">Workforce</span>
+</div>
+<span class="font-label-md text-label-md text-secondary-container opacity-80 uppercase tracking-wider pl-xl">Teknik Ofis</span>
+</div>
+<nav class="flex flex-col flex-1 gap-xs px-sm">
+<a class="flex items-center gap-md px-lg py-md rounded-DEFAULT text-secondary-container font-bold border-r-4 border-secondary-container bg-primary-container/20 transition-colors duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="settings_input_component" style="font-variation-settings: 'FILL' 1;">settings_input_component</span>
+<span class="font-label-md text-label-md">Tanım Verileri</span>
+</a>
+<a class="flex items-center gap-md px-lg py-md rounded-DEFAULT text-text-on-dark opacity-80 hover:bg-primary-container/10 hover:text-on-primary-fixed-variant transition-colors duration-200 ease-in-out border-r-4 border-transparent" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+<span class="font-label-md text-label-md">Aylık Plan</span>
+</a>
+<a class="flex items-center gap-md px-lg py-md rounded-DEFAULT text-text-on-dark opacity-80 hover:bg-primary-container/10 hover:text-on-primary-fixed-variant transition-colors duration-200 ease-in-out border-r-4 border-transparent" href="#">
+<span class="material-symbols-outlined" data-icon="event_note">event_note</span>
+<span class="font-label-md text-label-md">Günlük Planlar</span>
+</a>
+</nav>
+<div class="mt-auto px-lg pt-lg border-t border-outline/20">
+<div class="flex items-center gap-md px-md py-sm text-text-on-dark opacity-80">
+<span class="material-symbols-outlined bg-surface-tint/30 p-xs rounded-full" data-icon="person">person</span>
+<span class="font-body-sm text-body-sm truncate">Ayşe Demir — Teknik Ofis</span>
+</div>
+</div>
+</aside>
+<div class="ml-[240px] flex flex-col flex-1 h-full w-[calc(100%-240px)] relative">
+<header class="fixed top-0 right-0 h-[56px] w-[calc(100%-240px)] bg-surface-container-lowest border-b border-outline-variant shadow-sm flex justify-between items-center px-xl gap-md z-10">
+<div class="flex-1 flex items-center">
+<h1 class="font-headline-md text-headline-md text-on-surface-variant">Sayfa Başlığı</h1>
+</div>
+<div class="flex items-center gap-md justify-end">
+<button class="p-sm text-on-surface-variant hover:bg-surface-container rounded-full transition-all active:opacity-80 flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-sm text-on-surface-variant hover:bg-surface-container rounded-full transition-all active:opacity-80 flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+<div class="w-px h-6 bg-outline-variant mx-xs"></div>
+<button class="font-label-md text-label-md text-error hover:bg-error-container/20 px-lg py-sm rounded-DEFAULT transition-all active:opacity-80">
+                    Çıkış
+                </button>
+</div>
+</header>
+<main class="flex-1 mt-[56px] p-xxl overflow-y-auto">
+<div class="w-full h-full min-h-[400px] border-2 border-dashed border-outline-variant/50 rounded-lg flex items-center justify-center bg-surface-container-lowest/50">
+<p class="font-headline-sm text-headline-sm text-on-surface-variant opacity-60">İçerik Alanı</p>
+</div>
+</main>
+</div>
+</body></html>

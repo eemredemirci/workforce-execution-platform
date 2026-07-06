@@ -30,6 +30,18 @@ __pycache__/
 .venv/
 venv/
 
+# Android / Gradle (Workforce.Mobile)
+.gradle/
+local.properties
+.cxx/
+*.apk
+*.aab
+*.keystore
+!debug.keystore
+
+# Teslim zip kaynağı (src ile yinelenir; yerelde paketlenir)
+teslim/
+
 # IDE / OS
 .vs/
 .idea/

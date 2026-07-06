@@ -1,0 +1,64 @@
+﻿@page "/Planlar/Gunluk/Duzenle"
+@model Workforce.Web.Pages.Planlar.Gunluk.DuzenleModel
+@using Workforce.Web.Demo
+@{
+    Layout = "_AppShellLayout";
+    ViewData["Title"] = "Günlük Plan Düzenleme";
+}
+<partial name="Stitch/_PageHeader" />
+<partial name="Stitch/_ConfirmDialog" />
+
+<div class="bg-surface-container-lowest rounded-lg border border-outline-variant shadow-sm overflow-hidden mb-lg">
+    <div class="p-lg border-b border-outline-variant grid grid-cols-1 md:grid-cols-4 gap-lg">
+        <div>
+            <label class="font-label-md text-on-surface-variant block mb-xs">Tarih</label>
+            <input class="w-full h-10 px-md border border-outline-variant rounded bg-surface-bright font-body-md" type="text" value="06/07/2026" readonly />
+        </div>
+        <div>
+            <label class="font-label-md text-on-surface-variant block mb-xs">Proje</label>
+            <input class="w-full h-10 px-md border border-outline-variant rounded bg-surface-container-low font-body-md text-on-surface-variant" type="text" value="@DemoData.ProjectCode" readonly />
+        </div>
+        <div>
+            <label class="font-label-md text-on-surface-variant block mb-xs">Durum</label>
+            @{ ViewData["Status"] = StitchStatus.Draft; ViewData.Remove("StatusLabel"); }
+            <div class="h-10 flex items-center"><partial name="Stitch/_StatusBadge" /></div>
+        </div>
+        <div class="flex items-end">
+            <a class="text-primary font-label-md hover:underline" asp-page="/Planlar/Gunluk">← Listeye dön</a>
+        </div>
+    </div>
+    <div class="table-container">
+        <table class="w-full text-left">
+            <thead class="sticky-header bg-surface-container-low border-b border-outline-variant">
+                <tr class="font-label-md text-on-surface-variant">
+                    <th class="py-md px-lg">İş Kalemi</th>
+                    <th class="py-md px-lg">Detay Kodu</th>
+                    <th class="py-md px-lg text-right">Miktar</th>
+                    <th class="py-md px-lg">Usta Başı</th>
+                </tr>
+            </thead>
+            <tbody class="font-body-md divide-y divide-outline-variant/30">
+                <tr class="hover:bg-primary-fixed/10">
+                    <td class="py-md px-lg">Demir Donatı İşçiliği</td>
+                    <td class="py-md px-lg"><span class="inline-flex items-center gap-xs text-on-surface-variant bg-surface-container-low px-sm py-xs rounded"><span class="material-symbols-outlined text-[16px]">lock</span>IML-TEM-DMR-001</span></td>
+                    <td class="py-md px-lg text-right">50 m²</td>
+                    <td class="py-md px-lg">@DemoData.Mehmet.Name</td>
+                </tr>
+                <tr class="hover:bg-primary-fixed/10">
+                    <td class="py-md px-lg">Kalıp Kurulumu</td>
+                    <td class="py-md px-lg"><span class="inline-flex items-center gap-xs text-on-surface-variant bg-surface-container-low px-sm py-xs rounded"><span class="material-symbols-outlined text-[16px]">lock</span>IML-KLP-001</span></td>
+                    <td class="py-md px-lg text-right">120 m²</td>
+                    <td class="py-md px-lg">@DemoData.Mehmet.Name</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="flex justify-end gap-md">
+    <a class="h-10 px-lg rounded border border-outline font-label-md flex items-center text-on-surface-variant hover:bg-surface-variant" asp-page="/Planlar/Gunluk">İptal</a>
+    <button type="button" class="h-10 px-lg rounded bg-secondary-container text-on-primary font-label-md hover:opacity-90 flex items-center gap-sm" data-demo-modal-open="publish-modal">
+        <span class="material-symbols-outlined text-[18px]">publish</span>
+        Yayınla
+    </button>
+</div>

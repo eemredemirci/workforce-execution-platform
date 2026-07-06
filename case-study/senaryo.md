@@ -75,21 +75,15 @@ Hazırlayacağınız çözümün, minimum uygulanabilir ürün (MVP) yaklaşım�
 | Deployment     |            |                |             |
 
 
-
-
 ## Mail'deki Sorular ve Cevaplar
-
-
 
 ### 1. ZZZ / Detay alanı
 
 Günlük plan ve gerçekleşen kayıtlarındaki ZZZ alanı için hangisi geçerlidir?
 
-- **C)** Diğer (kısaca belirtiniz) Wot, SToW ve SStoW birbiri ile ilişkili, SSToW ile ZZZ Detay map,li İlk WoT Seçilmeli sonra ilişkili STowW lar gelmeli, StoW seçildikten sonra yinme ilişkili SSToW lar gelmeli, SSToW da seçildikten sonra inactive olarak ZZZ Detay kodu gözükebilir
+- **C)** Diğer (kısaca belirtiniz) ToW, SToW ve SStoW birbiri ile ilişkili, SSToW ile ZZZ Detay map,li İlk ToW Seçilmeli sonra ilişkili SToW lar gelmeli, StoW seçildikten sonra yinme ilişkili SSToW lar gelmeli, SSToW da seçildikten sonra inactive olarak ZZZ Detay kodu gözükebilir
 
 ---
-
-
 
 ### 2. Comment alanı
 
@@ -98,8 +92,6 @@ Günlük plan ve gerçekleşen kayıtlarındaki ZZZ alanı için hangisi geçerl
 - **E)** Diğer (kısaca belirtiniz) Obstacle 1 Obstacle 2 Obstacle 3 Obastacle 4 Obstacle 5 olarak çoktan seçmeli olabilir
 
 ---
-
-
 
 ### 3. Personel ataması
 
@@ -111,8 +103,6 @@ Usta Başı’nın personel ataması nasıl yapılmalıdır?
 
 ---
 
-
-
 ### 4. Aylık üretim planı ile Daily Plan ilişkisi
 
 Aylık üretim planı ile Daily Plan ilişkisi hangisidir?
@@ -120,8 +110,6 @@ Aylık üretim planı ile Daily Plan ilişkisi hangisidir?
 - **B)** Aylık plan harici sistem veya Excel; burada referans veya import; dış kaynaktan upload edilerek ayrı bir master ekran olabilir, aylık planda detay olmaz (WoT, SToW, SSToW vb) sadece ilgili proje ve ayın günlük hedefleri olur
 
 ---
-
-
 
 ### 5. Daily Plan – Fact – Report ilişkisi
 
@@ -131,8 +119,6 @@ Aylık üretim planı ile Daily Plan ilişkisi hangisidir?
 
 ---
 
-
-
 ### 6. Fact Quantity özel değerler
 
 Fact Quantity alanında -1 veya 0 gibi değerler ne anlama gelir?
@@ -141,8 +127,6 @@ Fact Quantity alanında -1 veya 0 gibi değerler ne anlama gelir?
 
 ---
 
-
-
 ### 7. Excel Sütun1–Sütun24 alanları
 
 WBS_V3.xlsx içindeki Sütun1–Sütun24 (ve Sütun19–21) alanları için hangisi geçerlidir?
@@ -150,8 +134,6 @@ WBS_V3.xlsx içindeki Sütun1–Sütun24 (ve Sütun19–21) alanları için hang
 - **B)** Excel artığıdır; modele dahil edilmeyecek
 
 ---
-
-
 
 ### 8. Fazla Mesayi (T0 notu):
 
@@ -162,8 +144,6 @@ WBS_V3.xlsx içindeki Sütun1–Sütun24 (ve Sütun19–21) alanları için hang
 Sorularınıza vereceğiniz yanıtlarla birlikte aşağıdaki anlayışımız için **ön onayınızı** rica ederiz. Eksik veya farklı gördüğünüz noktayı yazmanız yeterlidir.
 
 ---
-
-
 
 ### Modüller
 
@@ -178,8 +158,6 @@ Sorularınıza vereceğiniz yanıtlarla birlikte aşağıdaki anlayışımız i�
 9. Offline çalışma (mobil, tasarım açıklaması)
 
 ---
-
-
 
 ### İşleyiş
 

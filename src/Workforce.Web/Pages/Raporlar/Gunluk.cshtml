@@ -1,0 +1,66 @@
+﻿@page "/Raporlar/Gunluk"
+@model Workforce.Web.Pages.Raporlar.GunlukModel
+@using Workforce.Web.Demo
+@{
+    Layout = "_AppShellLayout";
+    ViewData["Title"] = "Günlük Operasyon Raporu";
+}
+<partial name="Stitch/_PageHeader" />
+
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-lg mb-xl">
+    <div class="bg-surface-container-lowest rounded-lg border border-outline-variant p-lg shadow-sm border-l-4 border-l-status-published">
+        <p class="font-label-md text-on-surface-variant uppercase text-[11px]">Plan Tamamlanma</p>
+        <h3 class="text-[32px] font-bold text-on-surface mt-sm">94%</h3>
+    </div>
+    <div class="bg-surface-container-lowest rounded-lg border border-outline-variant p-lg shadow-sm border-l-4 border-l-status-in-progress">
+        <p class="font-label-md text-on-surface-variant uppercase text-[11px]">Verimlilik</p>
+        <h3 class="text-[32px] font-bold text-on-surface mt-sm">%88</h3>
+    </div>
+    <div class="bg-surface-container-lowest rounded-lg border border-outline-variant p-lg shadow-sm border-l-4 border-l-kpi-manday">
+        <p class="font-label-md text-on-surface-variant uppercase text-[11px]">Adam-Gün</p>
+        <h3 class="text-[32px] font-bold text-on-surface mt-sm">31 <span class="text-base font-normal text-on-surface-variant">/ 32.5</span></h3>
+    </div>
+    <div class="bg-surface-container-lowest rounded-lg border border-outline-variant p-lg shadow-sm border-l-4 border-l-secondary-container">
+        <p class="font-label-md text-on-surface-variant uppercase text-[11px]">Fazla Mesai</p>
+        <h3 class="text-[32px] font-bold text-on-surface mt-sm">5 <span class="text-base font-normal text-on-surface-variant">saat</span></h3>
+    </div>
+</div>
+
+<div class="bg-surface-container-lowest rounded-lg border border-outline-variant shadow-sm overflow-hidden">
+    <div class="px-lg py-md border-b border-outline-variant bg-surface-container flex justify-between items-center">
+        <h2 class="font-headline-sm text-on-surface flex items-center gap-sm">
+            <span class="material-symbols-outlined text-primary">list_alt</span>
+            Detaylı Operasyon Verileri
+        </h2>
+    </div>
+    <div class="table-container">
+        <table class="w-full text-left text-body-sm">
+            <thead class="sticky-header bg-surface-container-low">
+                <tr class="font-label-md text-on-surface-variant border-b border-outline-variant">
+                    <th class="px-lg py-sm">İş Kalemi</th>
+                    <th class="px-lg py-sm">Lokasyon</th>
+                    <th class="px-lg py-sm text-right">Plan</th>
+                    <th class="px-lg py-sm text-right">Gerçekleşen</th>
+                    <th class="px-lg py-sm text-center">Sapma</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant/20">
+                <tr class="hover:bg-primary-fixed/30">
+                    <td class="px-lg py-sm font-medium">Demir Donatı İşçiliği</td>
+                    <td class="px-lg py-sm text-on-surface-variant">Blok A - Kat -1</td>
+                    <td class="px-lg py-sm text-right">120 ton</td>
+                    <td class="px-lg py-sm text-right font-bold text-primary">115 ton</td>
+                    <td class="px-lg py-sm text-center"><span class="px-2 py-0.5 rounded text-[11px] bg-error-container text-on-error-container">-5 ton</span></td>
+                </tr>
+                <tr class="hover:bg-primary-fixed/30">
+                    <td class="px-lg py-sm font-medium">Kalıp Kurulumu</td>
+                    <td class="px-lg py-sm text-on-surface-variant">Blok B - Zemin</td>
+                    <td class="px-lg py-sm text-right">450 m²</td>
+                    <td class="px-lg py-sm text-right font-bold text-primary">450 m²</td>
+                    <td class="px-lg py-sm text-center"><span class="px-2 py-0.5 rounded text-[11px] bg-surface-container-high text-on-surface-variant">0 m²</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="p-md border-t border-outline-variant text-body-sm text-on-surface-variant">@DemoData.ProjectCode — @DemoData.RegionCode</div>
+</div>

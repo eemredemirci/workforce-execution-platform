@@ -1,0 +1,10 @@
+{
+  "plugins": {
+    "sonatype-cursor-plugin": {
+      "enabled": true
+    },
+    "sonarqube": {
+      "enabled": true
+    }
+  }
+}

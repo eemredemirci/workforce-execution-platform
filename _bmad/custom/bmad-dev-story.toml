@@ -1,0 +1,26 @@
+# Team overrides for bmad-dev-story — merges with skill defaults (arrays append).
+# See _bmad/scripts/resolve_customization.py
+
+[workflow]
+
+activation_steps_prepend = [
+  "Windows: skill `python3 resolve_customization.py` basarisiz olursa: powershell -NoProfile -ExecutionPolicy Bypass -File \"{project-root}/src/scripts/resolve-bmad-customization.ps1\" -Skill \"{skill-root}\" -Key workflow",
+]
+
+persistent_facts = [
+  "Story'yi review işaretlemeden önce Verification komutlarını terminalde çalıştır; çıktıyı Dev Agent Record → ### Smoke Evidence altına yapıştır.",
+  "Story'deki **Test politikası:** satırına uy: `yok` ise red-green atla; nedenini Completion Notes'ta belgele.",
+  "Implementasyonda story'deki stack/Aspire notlarına uy; sapma varsa Completion Notes + Open questions; kör Context7 sorgusu şart değil ama belirsiz API'de Context7 kullan.",
+  "code-review bu sohbette değil: implementasyon bittikten sonra kullanıcıya ayrı chat + mümkünse farklı model ile `bmad-code-review` öner.",
+  "Multitask Mode / arka plan subagent ile story kapatma — kanıt üretmez; senkron terminal ve script çıktısı esas.",
+  "Local dev önkoşulları story'de yoksa varsayma; blocked bırak veya story'ye ekle.",
+  "AppHost/Program.cs container adı, port, şifre, volume değiştirme — kullanıcı onayı olmadan yapma; mevcut sözleşme: docs/project-context.md Local dev.",
+  "EF migration öncesi: AppHost ayaktaysa `aspire-dev.ps1 -Action PrintConnection` ile ConnectionStrings__workforce set et; rastgele postgres-xxxxxx container oluşturma.",
+  "Build, smoke veya EF migration öncesi `aspire-dev.ps1 -Action Preflight` çalıştır; çıktıdaki Oneri satırına uy. API 5115 UP ise ikinci dotnet run başlatma; MSB3027/DLL kilidi için Stop → build → Start.",
+  "Eski Aspire container artıkları varsa `aspire-dev.ps1 -Action CleanOrphans` öner; yeni compose/docker-compose ekleme.",
+  "file:{project-root}/docs/project-context.md",
+  "file:{project-root}/docs/story-delivery-loop.md",
+  "file:{project-root}/docs/ai-cozum-altyapisi.md",
+]
+
+on_complete = "Sırayla çalıştır: (1) powershell -NoProfile -ExecutionPolicy Bypass -File \"{project-root}/src/scripts/run-story-gates.ps1\" -StoryFile \"<story_path>\" -Gate dev-complete. Başarısızsa Status review değil blocked; çıktıyı Smoke Evidence veya Completion Notes'a ekle. Kullanıcıya yeni chat'te bmad-code-review hatırlat."

@@ -1,0 +1,22 @@
+# Team overrides for bmad-code-review — merges with skill defaults (arrays append).
+# See _bmad/scripts/resolve_customization.py
+
+[workflow]
+
+activation_steps_prepend = [
+  "Windows: skill `python3 resolve_customization.py` basarisiz olursa: powershell -NoProfile -ExecutionPolicy Bypass -File \"{project-root}/src/scripts/resolve-bmad-customization.ps1\" -Skill \"{skill-root}\" -Key workflow",
+]
+
+persistent_facts = [
+  "Bu review, implementasyonu yapan agent ile AYNI sohbet olmamalı; mümkünse farklı model.",
+  "Dev Agent Record → ### Smoke Evidence: Verification komutlarının gerçek terminal çıktısı olmalı.",
+  "Story'de Verification var ama Smoke Evidence yoksa veya uyuşmuyorsa bulgu: blocked öner.",
+  "validate-story.ps1 -Gate review çalıştır; yapısal eksik varsa done önerme.",
+  "Smoke doğrularken `aspire-dev.ps1 -Action Preflight` ile API/process durumunu kontrol et; çalışan Api varken alternatif porta ikinci instance açma veya DLL kopyalama deneme.",
+  "Sprint-status: done ancak smoke + review triage tamamlandıktan sonra.",
+  "file:{project-root}/docs/project-context.md",
+  "file:{project-root}/docs/story-delivery-loop.md",
+  "file:{project-root}/docs/ai-cozum-altyapisi.md",
+]
+
+on_complete = "Review bittiğinde: powershell -NoProfile -ExecutionPolicy Bypass -File \"{project-root}/src/scripts/run-story-gates.ps1\" -StoryFile \"<story_path>\" -Gate review. Başarısızsa done yerine blocked bırak."

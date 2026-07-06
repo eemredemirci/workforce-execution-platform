@@ -1,0 +1,474 @@
+<!DOCTYPE html><html class="light" lang="tr"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Yeni Kullanıcı Oluştur - Workforce Platform</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Roboto:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "offline-banner-text": "#B7950B",
+                      "kpi-manday": "#16A085",
+                      "secondary-fixed": "#ffdcc5",
+                      "tertiary-fixed": "#ffddb2",
+                      "primary-container": "#1b4f72",
+                      "on-tertiary-container": "#e4b36c",
+                      "on-error": "#ffffff",
+                      "on-secondary": "#ffffff",
+                      "surface-container-high": "#e7e8eb",
+                      "on-surface": "#1a1c1e",
+                      "on-background": "#1a1c1e",
+                      "on-secondary-container": "#663100",
+                      "surface-bright": "#f9f9fc",
+                      "status-published": "#2E86C1",
+                      "surface": "#f9f9fc",
+                      "surface-tint": "#326286",
+                      "bg-sidebar": "#1A252F",
+                      "surface-container-lowest": "#ffffff",
+                      "outline": "#72787f",
+                      "on-tertiary-fixed": "#291800",
+                      "status-rejected": "#C0392B",
+                      "inverse-surface": "#2e3133",
+                      "bg-app": "#F4F6F8",
+                      "on-tertiary-fixed-variant": "#624000",
+                      "inverse-on-surface": "#f0f0f4",
+                      "tertiary-container": "#674404",
+                      "surface-container-highest": "#e2e2e5",
+                      "secondary": "#944a00",
+                      "outline-variant": "#c1c7cf",
+                      "error": "#ba1a1a",
+                      "offline-banner-bg": "#FEF9E7",
+                      "status-approved": "#27AE60",
+                      "status-in-progress": "#8E44AD",
+                      "secondary-container": "#fc8f34",
+                      "on-tertiary": "#ffffff",
+                      "on-primary": "#ffffff",
+                      "primary-fixed": "#cce5ff",
+                      "background": "#f9f9fc",
+                      "surface-container-low": "#f3f3f7",
+                      "surface-dim": "#d9dadd",
+                      "on-primary-fixed-variant": "#154b6d",
+                      "primary": "#003857",
+                      "on-secondary-fixed": "#301400",
+                      "surface-container": "#edeef1",
+                      "on-secondary-fixed-variant": "#713700",
+                      "status-draft": "#95A5A6",
+                      "tertiary": "#4a2f00",
+                      "on-primary-container": "#92c0e9",
+                      "secondary-fixed-dim": "#ffb783",
+                      "primary-fixed-dim": "#9dcbf4",
+                      "text-on-dark": "#ECF0F1",
+                      "on-surface-variant": "#41474e",
+                      "surface-variant": "#e2e2e5",
+                      "error-container": "#ffdad6",
+                      "on-primary-fixed": "#001e31",
+                      "inverse-primary": "#9dcbf4",
+                      "on-error-container": "#93000a",
+                      "tertiary-fixed-dim": "#f1be76"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xs": "4px",
+                      "md": "12px",
+                      "xxl": "32px",
+                      "lg": "16px",
+                      "xl": "24px",
+                      "sm": "8px",
+                      "huge": "48px",
+                      "base": "4px"
+              },
+              "fontFamily": {
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "mobile-body": [
+                              "Roboto"
+                      ],
+                      "label-md": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "mobile-headline": [
+                              "Roboto"
+                      ],
+                      "headline-sm": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "body-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "21px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "mobile-body": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-md": [
+                              "13px",
+                              {
+                                      "lineHeight": "16px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-md": [
+                              "22px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "mobile-headline": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-sm": [
+                              "18px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg": [
+                              "28px",
+                              {
+                                      "lineHeight": "34px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "18px",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+          font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+          font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* Custom Scrollbar for side nav */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-bg-app font-body-md text-on-surface antialiased overflow-hidden">
+<!-- Global Layout Shell -->
+<div class="flex h-screen w-full">
+<!-- SideNavBar -->
+<nav aria-label="Sidebar" class="hidden md:flex fixed top-0 left-0 h-full w-[240px] z-40 flex-col bg-bg-sidebar dark:bg-bg-sidebar docked left-0 h-full w-[240px] flex-col">
+<!-- Brand -->
+<div class="h-16 flex items-center px-lg border-b border-surface-container-lowest/10">
+<div class="flex items-center gap-md">
+<div class="w-8 h-8 rounded bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined fill text-secondary-container text-[20px]" data-icon="business">business</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm font-bold text-text-on-dark truncate w-[160px]">Workforce Platform</span>
+<span class="font-body-sm text-body-sm text-text-on-dark/70">Kurumsal Yönetim</span>
+</div>
+</div>
+</div>
+<!-- CTA -->
+<div class="p-lg">
+<button class="w-full h-10 bg-secondary-container hover:bg-secondary-container/90 text-on-secondary-container font-label-md text-label-md rounded flex items-center justify-center gap-sm transition-colors opacity-90 scale-98 transition-all shadow-sm">
+<span class="material-symbols-outlined text-[18px]" data-icon="add">add</span>
+                    Yeni Kayıt Ekle
+                </button>
+</div>
+<!-- Navigation Links -->
+<div class="flex-1 overflow-y-auto custom-scrollbar px-sm py-sm flex flex-col gap-xs">
+<a class="flex items-center gap-md px-md py-sm rounded-md text-text-on-dark/70 hover:text-text-on-dark transition-colors hover:bg-primary-container/10 transition-all duration-200 group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-secondary-container transition-colors" data-icon="database">database</span>
+<span class="font-label-md text-label-md">Tanım Verileri</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-md text-text-on-dark/70 hover:text-text-on-dark transition-colors hover:bg-primary-container/10 transition-all duration-200 group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-secondary-container transition-colors" data-icon="calendar_month">calendar_month</span>
+<span class="font-label-md text-label-md">Aylık Plan</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-md text-text-on-dark/70 hover:text-text-on-dark transition-colors hover:bg-primary-container/10 transition-all duration-200 group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-secondary-container transition-colors" data-icon="event_note">event_note</span>
+<span class="font-label-md text-label-md">Günlük Planlar</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-md text-secondary-container font-bold border-r-4 border-secondary-container bg-primary-container/20 group" href="#">
+<span class="material-symbols-outlined text-[20px] text-secondary-container fill" data-icon="group" data-weight="fill">group</span>
+<span class="font-label-md text-label-md">Kullanıcı Yönetimi</span>
+</a>
+</div>
+<!-- Footer Section -->
+<div class="mt-auto border-t border-surface-container-lowest/10 p-sm">
+<a class="flex items-center gap-md px-md py-sm rounded-md text-text-on-dark/70 hover:text-text-on-dark transition-colors hover:bg-primary-container/10 transition-all duration-200 group" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="person_check">person_check</span>
+<span class="font-label-md text-label-md">Aktif Kullanıcı</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col md:ml-[240px] w-full min-h-screen overflow-hidden bg-bg-app relative">
+<!-- TopAppBar -->
+<header class="fixed top-0 right-0 left-[240px] z-30 flex justify-between items-center px-lg h-16 bg-surface-container-lowest dark:bg-surface-dim shadow-sm docked top-0 right-0 w-[calc(100%-240px)] h-16 bg-surface-container-lowest shadow-sm">
+<!-- Search (Left) -->
+<div class="flex-1 max-w-md">
+<div class="relative flex items-center w-full h-10 rounded-full bg-surface-container-low px-md focus-within:ring-2 focus-within:ring-primary focus-within:bg-surface-container-lowest transition-all">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px] mr-sm" data-icon="search">search</span>
+<input class="w-full bg-transparent border-none focus:ring-0 text-body-md font-body-md text-on-surface placeholder-on-surface-variant/70 p-0 h-full" placeholder="Ara..." type="text">
+</div>
+</div>
+<!-- Actions & Profile -->
+<div class="flex items-center gap-md ml-auto">
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-colors hover:bg-surface-container-low transition-colors Click: scale-95 duration-100">
+<span class="material-symbols-outlined text-[24px]" data-icon="notifications">notifications</span>
+</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-colors hover:bg-surface-container-low transition-colors Click: scale-95 duration-100">
+<span class="material-symbols-outlined text-[24px]" data-icon="settings">settings</span>
+</button>
+<div class="w-px h-6 bg-outline-variant mx-sm"></div>
+<div class="flex items-center gap-sm cursor-pointer group hover:bg-surface-container-low transition-colors hover:bg-surface-container-low transition-colors Click: scale-95 duration-100 rounded-full pr-md p-xs">
+<div class="w-8 h-8 rounded-full bg-primary-container/20 flex items-center justify-center overflow-hidden border border-outline-variant">
+<img alt="Kullanıcı Profili" class="w-full h-full object-cover" data-alt="Professional corporate headshot of a Turkish man in his late 30s, wearing a crisp white shirt, clean lighting, neutral grey background, high resolution, sharp focus, modern industrial B2B software context." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgXadumw9cSR-JOBTlqrCB_3a5So6aOXFbetlDuIKbvAH_MW3meHNImDnY8P9MGds9pX_H2QPFlgfYiLqCGIQov2Q1ZCGDSTgGyEB_Eb5kovuowObgmTS4N8kYV33zVMkPWG6-ci77Vfbo5wpnZpemiUxAMk1tKf48D2tWGbqgRRBTMaBn3TzcpvV-3FiUQXCLuUZQRkgKf6QDJexfXcqXWDVV4jPsc69LlxLCOmwUlSmTfLRieNGKMw">
+</div>
+<span class="font-label-md text-label-md text-primary dark:text-primary-fixed hidden lg:block">Çıkış Yap</span>
+</div>
+</div>
+</header>
+<!-- Scrollable Canvas -->
+<main class="flex-1 overflow-y-auto pt-20 pb-24 px-md md:px-xl xl:px-xxl w-full mx-auto max-w-5xl">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-md mb-xl">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Yeni Kullanıcı Oluştur</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-xs">Sisteme yeni bir kullanıcı ekleyin ve rol/lokasyon atamalarını gerçekleştirin.</p>
+</div>
+<div class="flex items-center gap-sm text-body-sm text-on-surface-variant font-body-sm">
+<span class="material-symbols-outlined text-[16px]" data-icon="info">info</span>
+<span>Zorunlu alanlar <span class="text-error">*</span> ile işaretlenmiştir.</span>
+</div>
+</div>
+<!-- Form Card Container -->
+<div class="bg-surface-container-lowest rounded-lg border border-outline-variant/30 shadow-sm overflow-hidden">
+<form class="divide-y divide-outline-variant/20">
+<!-- Section: Temel Bilgiler -->
+<div class="p-xl grid grid-cols-1 lg:grid-cols-12 gap-xl">
+<div class="lg:col-span-4">
+<h2 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary text-[20px]" data-icon="person">person</span>
+                                    Temel Bilgiler
+                                </h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-sm">Kullanıcının sisteme giriş yaparken kullanacağı temel kimlik bilgileri.</p>
+</div>
+<div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-xl">
+<!-- Kullanıcı Adı -->
+<div class="flex flex-col gap-xs md:col-span-2">
+<label class="font-label-md text-label-md text-on-surface flex items-center gap-xs" for="username">
+                                        Kullanıcı Adı <span class="text-error">*</span>
+</label>
+<input class="h-10 rounded border-outline-variant bg-surface px-md font-body-md text-body-md text-on-surface focus:ring-2 focus:ring-primary focus:border-primary transition-shadow w-full" id="username" name="username" placeholder="Örn: ahmet.yilmaz" type="text">
+</div>
+<!-- Ad Soyad -->
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface flex items-center gap-xs" for="fullname">
+                                        Ad Soyad <span class="text-error">*</span>
+</label>
+<input class="h-10 rounded border-outline-variant bg-surface px-md font-body-md text-body-md text-on-surface focus:ring-2 focus:ring-primary focus:border-primary transition-shadow w-full" id="fullname" name="fullname" placeholder="Örn: Ahmet Yılmaz" type="text">
+</div>
+<!-- E-posta -->
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface flex items-center justify-between" for="email">
+<span>E-posta</span>
+<span class="text-on-surface-variant/70 font-body-sm text-[11px] uppercase tracking-wide">Opsiyonel</span>
+</label>
+<input class="h-10 rounded border-outline-variant bg-surface px-md font-body-md text-body-md text-on-surface focus:ring-2 focus:ring-primary focus:border-primary transition-shadow w-full" id="email" name="email" placeholder="Örn: ahmet@sirket.com" type="email">
+</div>
+<!-- Şifre -->
+<div class="flex flex-col gap-xs md:col-span-2">
+<label class="font-label-md text-label-md text-on-surface flex items-center gap-xs" for="password">
+                                        Şifre <span class="text-error">*</span>
+</label>
+<div class="relative">
+<input class="h-10 rounded border-outline-variant bg-surface px-md pr-10 font-body-md text-body-md text-on-surface focus:ring-2 focus:ring-primary focus:border-primary transition-shadow w-full" id="password" name="password" placeholder="••••••••" type="password">
+<button class="absolute right-2 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-on-surface p-1 rounded-full focus:outline-none focus:ring-2 focus:ring-primary/50" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="visibility">visibility</span>
+</button>
+</div>
+<p class="font-body-sm text-[12px] text-on-surface-variant mt-1">En az 8 karakter, 1 büyük harf ve 1 rakam içermelidir.</p>
+</div>
+</div>
+</div>
+<!-- Section: Yetkilendirme & Rol -->
+<div class="p-xl grid grid-cols-1 lg:grid-cols-12 gap-xl bg-surface-container-lowest">
+<div class="lg:col-span-4">
+<h2 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary text-[20px]" data-icon="badge">badge</span>
+                                    Yetkilendirme
+                                </h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-sm">Kullanıcının sistemdeki rolünü ve erişebileceği lokasyonları belirleyin.</p>
+</div>
+<div class="lg:col-span-8 space-y-xl">
+<!-- Rol Seçimi -->
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface flex items-center gap-xs" for="role">
+                                        Rol <span class="text-error">*</span>
+</label>
+<div class="relative">
+<select class="h-10 rounded border-outline-variant bg-surface px-md pr-10 font-body-md text-body-md text-on-surface focus:ring-2 focus:ring-primary focus:border-primary transition-shadow w-full appearance-none" id="role" name="role" onchange="toggleRoleFields(this.value)">
+<option disabled="" value="">Seçiniz...</option>
+<option value="teknik_ofis">Teknik Ofis</option>
+<option selected="" value="usta_basi">Usta Başı</option>
+<option value="saha_sefi">Saha Şefi</option>
+<option value="proje_muduru">Proje Müdürü</option>
+<option value="admin">Admin</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none" data-icon="arrow_drop_down">arrow_drop_down</span>
+</div>
+</div>
+<!-- Dynamic Field: Usta Başı (Multi-select mock) -->
+<div class="flex flex-col gap-xs p-md bg-surface-container-low rounded border border-outline-variant/30" id="field_usta_basi">
+<label class="font-label-md text-label-md text-on-surface flex items-center gap-xs">
+                                        Sorumlu Lokasyonlar <span class="text-error">*</span>
+</label>
+<div class="text-body-sm font-body-sm text-on-surface-variant mb-xs">Usta başının veri girebileceği lokasyonları seçin.</div>
+<div class="flex flex-wrap gap-sm mt-xs">
+<!-- Selected Badge -->
+<div class="inline-flex items-center gap-xs bg-primary-container text-on-primary-container px-sm py-[2px] rounded-full border border-primary-container/20">
+<span class="font-label-md text-[12px]">KKK-A01</span>
+<button class="hover:text-white rounded-full p-[2px] focus:outline-none focus:ring-1 focus:ring-white/50" type="button">
+<span class="material-symbols-outlined text-[14px]" data-icon="close">close</span>
+</button>
+</div>
+<!-- Selected Badge -->
+<div class="inline-flex items-center gap-xs bg-primary-container text-on-primary-container px-sm py-[2px] rounded-full border border-primary-container/20">
+<span class="font-label-md text-[12px]">KKK-A02</span>
+<button class="hover:text-white rounded-full p-[2px] focus:outline-none focus:ring-1 focus:ring-white/50" type="button">
+<span class="material-symbols-outlined text-[14px]" data-icon="close">close</span>
+</button>
+</div>
+<!-- Add Button/Input trigger mock -->
+<button class="inline-flex items-center gap-xs bg-surface border border-outline-variant border-dashed text-on-surface-variant hover:text-on-surface hover:border-outline px-sm py-[2px] rounded-full transition-colors font-label-md text-[12px]" type="button">
+<span class="material-symbols-outlined text-[14px]" data-icon="add">add</span>
+                                            Lokasyon Ekle
+                                        </button>
+</div>
+</div>
+<!-- Dynamic Field: Teknik Ofis / Saha Şefi (Hidden by default in this mock state, but structured) -->
+<div class="hidden flex-col gap-xs p-md bg-surface-container-low rounded border border-outline-variant/30" id="field_ekip_bolgesi">
+<label class="font-label-md text-label-md text-on-surface flex items-center gap-xs" for="ekip_bolgesi">
+                                        Ekip Bölgesi <span class="text-error">*</span>
+</label>
+<div class="relative">
+<select class="h-10 rounded border-outline-variant bg-surface px-md pr-10 font-body-md text-body-md text-on-surface focus:ring-2 focus:ring-primary focus:border-primary w-full appearance-none" id="ekip_bolgesi" name="ekip_bolgesi">
+<option value="">Bölge Seçin...</option>
+<option value="kuzey">Kuzey Kampüsü</option>
+<option value="guney">Güney Şantiyesi</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none" data-icon="arrow_drop_down">arrow_drop_down</span>
+</div>
+</div>
+<!-- Dynamic Field: Proje Müdürü (Hidden by default) -->
+<div class="hidden flex-col gap-xs p-md bg-surface-container-low rounded border border-outline-variant/30" id="field_atanan_projeler">
+<label class="font-label-md text-label-md text-on-surface flex items-center gap-xs" for="atanan_projeler">
+                                        Atanan Projeler <span class="text-error">*</span>
+</label>
+<div class="relative">
+<select class="h-10 rounded border-outline-variant bg-surface px-md pr-10 font-body-md text-body-md text-on-surface focus:ring-2 focus:ring-primary focus:border-primary w-full appearance-none" id="atanan_projeler" name="atanan_projeler">
+<option value="">Proje Seçin...</option>
+<option value="p1">Metro Hattı İnşaatı</option>
+<option value="p2">Toplu Konut Projesi</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none" data-icon="arrow_drop_down">arrow_drop_down</span>
+</div>
+</div>
+</div>
+</div>
+</form>
+<!-- Form Actions Footer -->
+<div class="bg-surface-container-low p-xl border-t border-outline-variant/30 flex items-center justify-end gap-md">
+<button class="h-10 px-xl rounded font-label-md text-label-md text-on-surface-variant border border-outline-variant hover:bg-surface-container-highest transition-colors focus:ring-2 focus:ring-outline-variant/50 focus:outline-none" type="button">
+                            İptal
+                        </button>
+<button class="h-10 px-xl rounded font-label-md text-label-md bg-secondary-container text-on-secondary-container hover:bg-secondary-container/90 transition-colors focus:ring-2 focus:ring-secondary-container/50 focus:outline-none shadow-sm flex items-center gap-xs" type="submit">
+<span class="material-symbols-outlined text-[18px]" data-icon="save">save</span>
+                            Kaydet
+                        </button>
+</div>
+</div>
+</main>
+</div>
+</div>
+<!-- Simple script to handle mock role dropdown changes purely for visual demonstration if user clicks it -->
+<script>
+        function toggleRoleFields(role) {
+            const ustaBasi = document.getElementById('field_usta_basi');
+            const ekipBolgesi = document.getElementById('field_ekip_bolgesi');
+            const projeler = document.getElementById('field_atanan_projeler');
+
+            // Reset visibility
+            ustaBasi.classList.add('hidden');
+            ustaBasi.classList.remove('flex');
+            
+            ekipBolgesi.classList.add('hidden');
+            ekipBolgesi.classList.remove('flex');
+            
+            projeler.classList.add('hidden');
+            projeler.classList.remove('flex');
+
+            if (role === 'usta_basi') {
+                ustaBasi.classList.remove('hidden');
+                ustaBasi.classList.add('flex');
+            } else if (role === 'teknik_ofis' || role === 'saha_sefi') {
+                ekipBolgesi.classList.remove('hidden');
+                ekipBolgesi.classList.add('flex');
+            } else if (role === 'proje_muduru') {
+                projeler.classList.remove('hidden');
+                projeler.classList.add('flex');
+            }
+        }
+    </script>
+</body></html>

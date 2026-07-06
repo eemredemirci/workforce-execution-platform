@@ -1,0 +1,28 @@
+# Team overrides for bmad-create-story — merges with skill defaults (arrays append).
+# See _bmad/scripts/resolve_customization.py
+
+[workflow]
+
+activation_steps_prepend = [
+  "Windows: skill `python3 resolve_customization.py` basarisiz olursa: powershell -NoProfile -ExecutionPolicy Bypass -File \"{project-root}/src/scripts/resolve-bmad-customization.ps1\" -Skill \"{skill-root}\" -Key workflow",
+]
+
+persistent_facts = [
+  "Her story `docs/story-format.md` şablonunu izle — şişkin Dev Notes ve kod şablonu yok.",
+  "Her story dosyasında zorunlu `## Verification` bölümü; markdown tablo: Komut | Beklenen.",
+  "Verification içinde `**Test politikası:**` (yok | unit | integration | e2e) — dev-story checklist çelişkisini belgeler.",
+  "Zorunlu `## Local dev önkoşulları`: Docker Desktop, launch profile (http), portlar, dashboard login URL formatı.",
+  "AC Then ifadeleri ölçülebilir olmalı (exit code, HTTP status, URL, kaynak adları, süre).",
+  "Belirsizlikte `## Open questions` ekle; durmak yerine işaretle.",
+  "Architecture memlog: `file:{project-root}/_bmad-output/planning-artifacts/architecture/**/.memlog.md` — operasyonel kararları story References'a bağla.",
+  "Aspire/stack için create-story sırasında Context7 kullan; stack satırlarını Verification'a yansıt.",
+  "Manuel smoke tablo satırı: Beklenen sütunu `manual: kullanıcı veya agent Smoke Evidence'da kanıtlar` yaz.",
+  "DB/EF içeren story'lerde Verification'a `aspire-dev.ps1 -Action PrintConnection` referansı ekle; Local dev'de build/smoke öncesi `Preflight` belirt.",
+  "Local dev önkoşullarında `aspire-dev.ps1 -Action Preflight` ile ortam kontrolü; agent'ın ikinci Api/dotnet run başlatmamasını yaz.",
+  "file:{project-root}/docs/story-format.md",
+  "file:{project-root}/docs/project-context.md",
+  "file:{project-root}/docs/story-delivery-loop.md",
+  "file:{project-root}/docs/ai-cozum-altyapisi.md",
+]
+
+on_complete = "Story dosyası yazıldıktan sonra: powershell -NoProfile -ExecutionPolicy Bypass -File \"{project-root}/src/scripts/run-story-gates.ps1\" -StoryFile \"<story_path>\" -Gate create. Exit code sıfır değilse story'yi ready-for-dev yapma; eksikleri düzelt."

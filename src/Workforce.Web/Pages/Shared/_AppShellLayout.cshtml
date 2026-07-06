@@ -1,0 +1,24 @@
+@{
+    Layout = "_StitchLayout";
+    var useDetailBar = ViewData["UseDetailTopBar"] as bool? ?? false;
+}
+<div class="bg-bg-app text-on-surface font-body-md text-body-md min-h-screen @(useDetailBar ? "flex flex-col" : "")">
+    @if (useDetailBar)
+    {
+        <partial name="Stitch/_DetailTopBar" />
+        <div class="flex-1 overflow-y-auto w-full max-w-[800px] mx-auto p-lg pb-[100px] flex flex-col gap-xl">
+            @RenderBody()
+        </div>
+    }
+    else
+    {
+        <partial name="Stitch/_Sidebar" />
+        <partial name="Stitch/_TopBar" />
+        <main class="app-shell-canvas w-full mx-auto flex flex-col gap-lg overflow-y-auto">
+            @RenderBody()
+        </main>
+    }
+</div>
+@section Scripts {
+    @await RenderSectionAsync("Scripts", required: false)
+}

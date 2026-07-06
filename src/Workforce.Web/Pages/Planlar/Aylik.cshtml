@@ -1,0 +1,52 @@
+﻿@page "/Planlar/Aylik"
+@model Workforce.Web.Pages.Planlar.AylikModel
+@{
+    Layout = "_AppShellLayout";
+    ViewData["Title"] = "Aylık Plan";
+}
+<partial name="Stitch/_PageHeader" />
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-lg mb-xl">
+    <div class="bg-surface-container-lowest rounded-lg border border-outline-variant p-lg shadow-sm border-l-4 border-l-status-published">
+        <p class="font-label-md text-on-surface-variant uppercase text-[11px]">Planlanan Adam-Gün</p>
+        <p class="font-headline-lg text-[32px] font-bold text-on-surface mt-sm">186</p>
+    </div>
+    <div class="bg-surface-container-lowest rounded-lg border border-outline-variant p-lg shadow-sm border-l-4 border-l-kpi-manday">
+        <p class="font-label-md text-on-surface-variant uppercase text-[11px]">Gerçekleşen</p>
+        <p class="font-headline-lg text-[32px] font-bold text-on-surface mt-sm">172</p>
+    </div>
+    <div class="bg-surface-container-lowest rounded-lg border border-outline-variant p-lg shadow-sm border-l-4 border-l-secondary-container">
+        <p class="font-label-md text-on-surface-variant uppercase text-[11px]">Verimlilik</p>
+        <p class="font-headline-lg text-[32px] font-bold text-on-surface mt-sm">%92</p>
+    </div>
+</div>
+
+<div class="bg-surface-container-lowest rounded-lg border border-outline-variant shadow-sm overflow-hidden">
+    <div class="px-lg py-md border-b border-outline-variant bg-surface-container-low flex justify-between items-center">
+        <h2 class="font-headline-sm text-on-surface">Temmuz 2026 — Günlük Hedefler</h2>
+        <a class="text-primary font-label-md hover:underline" asp-page="/Planlar/Gunluk">Günlük planlara git</a>
+    </div>
+    <div class="table-container">
+        <table class="w-full text-left">
+            <thead class="sticky-header bg-surface-container-low">
+                <tr class="font-label-md text-on-surface-variant border-b border-outline-variant">
+                    <th class="py-md px-lg">Tarih</th>
+                    <th class="py-md px-lg text-right">Hedef AG</th>
+                    <th class="py-md px-lg text-right">Gerçekleşen</th>
+                    <th class="py-md px-lg">Durum</th>
+                </tr>
+            </thead>
+            <tbody class="font-body-md divide-y divide-outline-variant/30">
+                @for (var d = 1; d <= 6; d++)
+                {
+                    <tr class="hover:bg-primary-fixed/20 cursor-pointer" data-demo-row-link="/Planlar/Gunluk">
+                        <td class="py-md px-lg">@d.ToString("00")/07/2026</td>
+                        <td class="py-md px-lg text-right">@(30 + d)</td>
+                        <td class="py-md px-lg text-right">@(28 + d)</td>
+                        <td class="py-md px-lg">@{ ViewData["Status"] = d == 6 ? StitchStatus.Draft : StitchStatus.Approved; ViewData.Remove("StatusLabel"); }<partial name="Stitch/_StatusBadge" /></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

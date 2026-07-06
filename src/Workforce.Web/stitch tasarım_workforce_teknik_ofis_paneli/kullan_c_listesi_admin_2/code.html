@@ -1,0 +1,421 @@
+<!DOCTYPE html><html class="light" lang="tr"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Kullanıcı Yönetimi - Workforce Platform</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Roboto:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-container": "#fc8f34",
+                        "surface-tint": "#326286",
+                        "on-tertiary-fixed": "#291800",
+                        "on-primary-fixed-variant": "#154b6d",
+                        "status-rejected": "#C0392B",
+                        "status-draft": "#95A5A6",
+                        "tertiary": "#4a2f00",
+                        "error-container": "#ffdad6",
+                        "background": "#f9f9fc",
+                        "primary": "#003857",
+                        "on-error": "#ffffff",
+                        "error": "#ba1a1a",
+                        "surface-dim": "#d9dadd",
+                        "status-published": "#2E86C1",
+                        "on-secondary-container": "#663100",
+                        "tertiary-fixed": "#ffddb2",
+                        "offline-banner-bg": "#FEF9E7",
+                        "inverse-primary": "#9dcbf4",
+                        "on-secondary-fixed-variant": "#713700",
+                        "on-background": "#1a1c1e",
+                        "primary-fixed-dim": "#9dcbf4",
+                        "on-surface": "#1a1c1e",
+                        "surface-container-high": "#e7e8eb",
+                        "surface-container": "#edeef1",
+                        "secondary-fixed": "#ffdcc5",
+                        "on-secondary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#1b4f72",
+                        "outline-variant": "#c1c7cf",
+                        "kpi-manday": "#16A085",
+                        "on-tertiary": "#ffffff",
+                        "bg-app": "#F4F6F8",
+                        "inverse-surface": "#2e3133",
+                        "status-approved": "#27AE60",
+                        "surface": "#f9f9fc",
+                        "on-tertiary-fixed-variant": "#624000",
+                        "bg-sidebar": "#1A252F",
+                        "surface-bright": "#f9f9fc",
+                        "surface-container-low": "#f3f3f7",
+                        "inverse-on-surface": "#f0f0f4",
+                        "surface-container-highest": "#e2e2e5",
+                        "secondary": "#944a00",
+                        "outline": "#72787f",
+                        "on-tertiary-container": "#e4b36c",
+                        "text-on-dark": "#ECF0F1",
+                        "surface-variant": "#e2e2e5",
+                        "secondary-fixed-dim": "#ffb783",
+                        "on-primary-fixed": "#001e31",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface-variant": "#41474e",
+                        "on-secondary-fixed": "#301400",
+                        "primary-fixed": "#cce5ff",
+                        "tertiary-container": "#674404",
+                        "on-error-container": "#93000a",
+                        "offline-banner-text": "#B7950B",
+                        "tertiary-fixed-dim": "#f1be76",
+                        "status-in-progress": "#8E44AD",
+                        "on-primary-container": "#92c0e9"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "huge": "48px",
+                        "xs": "4px",
+                        "xxl": "32px",
+                        "xl": "24px",
+                        "md": "12px",
+                        "base": "4px",
+                        "sm": "8px",
+                        "lg": "16px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "mobile-headline": ["Roboto"],
+                        "mobile-body": ["Roboto"],
+                        "headline-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-md": ["13px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "headline-md": ["22px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-sm": ["12px", {"lineHeight": "18px", "fontWeight": "400"}],
+                        "headline-lg": ["28px", {"lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["14px", {"lineHeight": "21px", "fontWeight": "400"}],
+                        "mobile-headline": ["24px", {"lineHeight": "32px", "fontWeight": "500"}],
+                        "mobile-body": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-sm": ["18px", {"lineHeight": "24px", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background font-body-md text-on-background min-h-screen">
+<!-- SideNavBar -->
+<nav class="fixed top-0 left-0 h-full w-[240px] z-40 flex flex-col bg-bg-sidebar dark:bg-bg-sidebar">
+<!-- Logo Area -->
+<div class="h-16 flex items-center px-lg border-b border-white/10 shrink-0">
+<span class="font-headline-md text-headline-md font-bold text-text-on-dark flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary-container">construction</span>
+                Workforce
+            </span>
+</div>
+<!-- User Context Area (Simplified per original SideNavBar JSON if needed, though not strictly in original JSON struct except via text, adapting to JSON structure loosely while keeping JSON exact where specified) -->
+<div class="p-lg border-b border-white/10">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-surface-container-low flex items-center justify-center shrink-0 overflow-hidden">
+<img alt="Şirket Logosu" class="w-full h-full object-cover" data-alt="Corporate headshot of an administrative professional in a modern office setting. Sharp focus, professional lighting, industrial construction office background subtly out of focus. Serious expression, modern corporate attire." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOoPlQ8rhvYX_qHmEwl77b6f5uLPuNQ6AezYzO2e5dcT-m0lDBIeCzBBH3nIY5_brbR6P61IPmjnwO8eE6_nHbqOqAGWEgrdjF-rXC2kdYniqMl3LgzMwXvqu3eZzt1IEZxS3IblC4vEfiALerahvQYdRZnZSeWPXOCeXqyC3lhnKmKy3uO0s6OtfncS-4IW1q69SLuglGQB0_sUfhQxI8BoAjBbtPjWuE1B_rqZIU38-lFOKsZyReNA">
+</div>
+<div>
+<div class="text-text-on-dark font-label-md text-label-md truncate">Workforce Platform</div>
+<div class="text-text-on-dark/70 font-body-sm text-body-sm truncate">Kurumsal Yönetim</div>
+</div>
+</div>
+</div>
+<!-- Navigation Links -->
+<div class="flex-1 overflow-y-auto py-md flex flex-col gap-xs px-sm">
+<a class="flex items-center gap-md px-md py-sm rounded group hover:bg-primary-container/10 transition-all duration-200 text-text-on-dark/70 hover:text-text-on-dark" href="#">
+<span class="material-symbols-outlined shrink-0" style="font-variation-settings: 'FILL' 0;">database</span>
+<span class="font-label-md text-label-md">Tanım Verileri</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded group hover:bg-primary-container/10 transition-all duration-200 text-text-on-dark/70 hover:text-text-on-dark" href="#">
+<span class="material-symbols-outlined shrink-0" style="font-variation-settings: 'FILL' 0;">calendar_month</span>
+<span class="font-label-md text-label-md">Aylık Plan</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded group hover:bg-primary-container/10 transition-all duration-200 text-text-on-dark/70 hover:text-text-on-dark" href="#">
+<span class="material-symbols-outlined shrink-0" style="font-variation-settings: 'FILL' 0;">event_note</span>
+<span class="font-label-md text-label-md">Günlük Planlar</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded group text-secondary-container font-bold border-r-4 border-secondary-container bg-primary-container/20 opacity-90 scale-98 transition-all" href="#">
+<span class="material-symbols-outlined shrink-0" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="font-label-md text-label-md">Kullanıcı Yönetimi</span>
+</a>
+</div>
+<!-- Bottom Actions -->
+<div class="p-sm border-t border-white/10 shrink-0">
+<a class="flex items-center gap-md px-md py-sm rounded group hover:bg-primary-container/10 transition-all duration-200 text-text-on-dark/70 hover:text-text-on-dark" href="#">
+<span class="material-symbols-outlined shrink-0" style="font-variation-settings: 'FILL' 0;">person_check</span>
+<span class="font-label-md text-label-md">Aktif Kullanıcı</span>
+</a>
+<div class="mt-sm px-md">
+<button class="w-full h-[40px] bg-secondary-container hover:bg-secondary-container/90 text-on-tertiary-fixed font-label-md text-label-md rounded flex items-center justify-center gap-xs transition-colors">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                    Yeni Kayıt Ekle
+                </button>
+</div>
+</div>
+</nav>
+<!-- TopAppBar -->
+<header class="fixed top-0 right-0 left-[240px] z-30 flex justify-between items-center px-lg h-16 bg-surface-container-lowest dark:bg-surface-dim shadow-sm">
+<div class="flex items-center gap-md">
+<!-- Left aligned search if search_bar: on_left per JSON (adjusting intent slightly to fit structure) -->
+<div class="relative hidden sm:flex items-center">
+<span class="material-symbols-outlined absolute left-sm text-on-surface-variant pointer-events-none">search</span>
+<input class="h-[40px] pl-[36px] pr-sm rounded bg-surface-container-low border-none focus:ring-2 focus:ring-primary text-body-md text-on-surface w-[240px] placeholder:text-on-surface-variant transition-all hover:bg-surface-container transition-colors" placeholder="Kullanıcı Ara..." type="text">
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-colors scale-95 duration-100 group">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">notifications</span>
+</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-colors scale-95 duration-100 group">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">settings</span>
+</button>
+<div class="h-8 w-px bg-outline-variant mx-xs"></div>
+<div class="flex items-center gap-sm cursor-pointer hover:bg-surface-container-low p-xs rounded transition-colors group">
+<img alt="Kullanıcı Profili" class="w-8 h-8 rounded-full object-cover border border-outline-variant" data-alt="Close up profile picture of a young professional in a sharp corporate environment. Bright office lighting, neutral background. Industrial modern uniform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlq3z-XLbNErfC-wIS90Gf2GB2VAAr-vGhc6Om6wRzyaJ4o_CcuE6RDEwogkpcYukkUau_iUBdzZf4Q24EbYCPanaC1_DzdYKuE0WHiIfOmyv3UIKkRU1sTfoonMMJfiKbptajcgbV1GvMJNNo1nVcdQ70JWlpPHcaMBYU9P9Xq_zV2bFjgHm1pn9B9RuAC9oHtTlH8-PuplIQNKfpDuyMeQ9GxAOghRDIS8ydATGQIIuIuggpJVkFoQ">
+<span class="font-label-md text-label-md text-primary dark:text-primary-fixed hidden md:block">Çıkış Yap</span>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors hidden md:block text-[18px]">logout</span>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-[240px] mt-16 p-xl">
+<!-- Page Header & Actions -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-md mb-xl">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-background mb-xs">Kullanıcı Yönetimi</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Sistemdeki tüm kullanıcıları görüntüleyin ve yönetin.</p>
+</div>
+<button class="h-[40px] px-lg bg-secondary-container hover:bg-secondary-container/90 text-on-tertiary-fixed font-label-md text-label-md rounded shadow-sm flex items-center gap-xs transition-all active:scale-95">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                Yeni Kayıt Ekle
+            </button>
+</div>
+<!-- Filter & Search Bar Area -->
+<div class="bg-surface-container-lowest p-md rounded shadow-sm mb-lg flex flex-col sm:flex-row gap-md items-center justify-between border border-outline-variant/30">
+<div class="flex gap-md w-full sm:w-auto">
+<div class="relative w-full sm:w-[200px]">
+<select class="w-full h-[40px] pl-md pr-xl rounded border-outline-variant bg-surface-container-low text-body-md text-on-surface focus:ring-primary focus:border-primary appearance-none hover:bg-surface-container transition-colors cursor-pointer">
+<option>Tüm Roller</option>
+<option>Teknik Ofis</option>
+<option>Usta Başı</option>
+<option>Saha Şefi</option>
+<option>Proje Müdürü</option>
+<option>Admin</option>
+</select>
+<span class="material-symbols-outlined absolute right-sm top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none">expand_more</span>
+</div>
+<div class="relative w-full sm:w-[240px] sm:hidden"> <!-- Mobile search duplicate if needed, or hide top nav search -->
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none">search</span>
+<input class="w-full h-[40px] pl-[36px] pr-sm rounded bg-surface-container-low border-outline-variant focus:ring-2 focus:ring-primary text-body-md text-on-surface placeholder:text-on-surface-variant" placeholder="Kullanıcı Ara..." type="text">
+</div>
+</div>
+<div class="flex gap-sm items-center self-end sm:self-auto text-on-surface-variant font-label-md text-label-md">
+<span>Toplam 124 Kayıt</span>
+</div>
+</div>
+<!-- Data Table Container -->
+<div class="bg-surface-container-lowest rounded shadow-sm border border-outline-variant/30 overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse whitespace-nowrap">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant/50">
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant font-semibold sticky left-0 bg-surface-container-low z-10 w-[300px]">Kullanıcı Adı / E-posta</th>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant font-semibold">Rol</th>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant font-semibold">Durum</th>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant font-semibold">Son Giriş</th>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant font-semibold text-right pr-xl">İşlem</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/30 font-body-sm text-body-sm text-on-surface">
+<!-- Row 1 -->
+<tr class="hover:bg-primary-fixed/30 transition-colors group cursor-default">
+<td class="px-lg py-sm sticky left-0 bg-surface-container-lowest group-hover:bg-primary-fixed/10 transition-colors z-10 flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant font-label-md shrink-0">
+                                    AD
+                                </div>
+<div class="flex flex-col">
+<span class="font-label-md text-on-background">Ayşe Demir</span>
+<span class="text-on-surface-variant text-[11px]">ayse.demir</span>
+</div>
+</td>
+<td class="px-lg py-md">Teknik Ofis</td>
+<td class="px-lg py-md">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-status-approved/10 text-status-approved border border-status-approved/20">
+<span class="w-1.5 h-1.5 rounded-full bg-status-approved"></span>
+                                    Aktif
+                                </span>
+</td>
+<td class="px-lg py-md text-on-surface-variant">2 saat önce</td>
+<td class="px-lg py-md text-right pr-xl">
+<div class="flex items-center justify-end gap-sm opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 rounded hover:bg-surface-container-high text-on-surface-variant hover:text-primary transition-colors tooltip-trigger" title="Düzenle">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-1.5 rounded hover:bg-surface-container-high text-status-rejected hover:text-error transition-colors tooltip-trigger flex items-center gap-1" title="Pasifleştir">
+<span class="material-symbols-outlined text-[18px]">block</span>
+<span class="font-label-md text-[11px] uppercase tracking-wider hidden xl:block">Pasifleştir</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-primary-fixed/30 transition-colors group cursor-default">
+<td class="px-lg py-sm sticky left-0 bg-surface-container-lowest group-hover:bg-primary-fixed/10 transition-colors z-10 flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant font-label-md shrink-0">
+                                    MY
+                                </div>
+<div class="flex flex-col">
+<span class="font-label-md text-on-background">Mehmet Yılmaz</span>
+<span class="text-on-surface-variant text-[11px]">mehmet.yilmaz</span>
+</div>
+</td>
+<td class="px-lg py-md">Usta Başı</td>
+<td class="px-lg py-md">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-status-approved/10 text-status-approved border border-status-approved/20">
+<span class="w-1.5 h-1.5 rounded-full bg-status-approved"></span>
+                                    Aktif
+                                </span>
+</td>
+<td class="px-lg py-md text-on-surface-variant">Dün, 14:30</td>
+<td class="px-lg py-md text-right pr-xl">
+<div class="flex items-center justify-end gap-sm opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 rounded hover:bg-surface-container-high text-on-surface-variant hover:text-primary transition-colors tooltip-trigger" title="Düzenle">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-1.5 rounded hover:bg-surface-container-high text-status-rejected hover:text-error transition-colors tooltip-trigger flex items-center gap-1" title="Pasifleştir">
+<span class="material-symbols-outlined text-[18px]">block</span>
+<span class="font-label-md text-[11px] uppercase tracking-wider hidden xl:block">Pasifleştir</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-primary-fixed/30 transition-colors group cursor-default">
+<td class="px-lg py-sm sticky left-0 bg-surface-container-lowest group-hover:bg-primary-fixed/10 transition-colors z-10 flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant font-label-md shrink-0">
+                                    SK
+                                </div>
+<div class="flex flex-col">
+<span class="font-label-md text-on-background">Selin Kaya</span>
+<span class="text-on-surface-variant text-[11px]">selin.kaya</span>
+</div>
+</td>
+<td class="px-lg py-md">Saha Şefi</td>
+<td class="px-lg py-md">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-status-approved/10 text-status-approved border border-status-approved/20">
+<span class="w-1.5 h-1.5 rounded-full bg-status-approved"></span>
+                                    Aktif
+                                </span>
+</td>
+<td class="px-lg py-md text-on-surface-variant">3 gün önce</td>
+<td class="px-lg py-md text-right pr-xl">
+<div class="flex items-center justify-end gap-sm opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 rounded hover:bg-surface-container-high text-on-surface-variant hover:text-primary transition-colors tooltip-trigger" title="Düzenle">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-1.5 rounded hover:bg-surface-container-high text-status-rejected hover:text-error transition-colors tooltip-trigger flex items-center gap-1" title="Pasifleştir">
+<span class="material-symbols-outlined text-[18px]">block</span>
+<span class="font-label-md text-[11px] uppercase tracking-wider hidden xl:block">Pasifleştir</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-primary-fixed/30 transition-colors group cursor-default">
+<td class="px-lg py-sm sticky left-0 bg-surface-container-lowest group-hover:bg-primary-fixed/10 transition-colors z-10 flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant font-label-md shrink-0">
+                                    CÖ
+                                </div>
+<div class="flex flex-col">
+<span class="font-label-md text-on-background">Can Öztürk</span>
+<span class="text-on-surface-variant text-[11px]">can.ozturk</span>
+</div>
+</td>
+<td class="px-lg py-md">Proje Müdürü</td>
+<td class="px-lg py-md">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-status-approved/10 text-status-approved border border-status-approved/20">
+<span class="w-1.5 h-1.5 rounded-full bg-status-approved"></span>
+                                    Aktif
+                                </span>
+</td>
+<td class="px-lg py-md text-on-surface-variant">12 Eki 2023</td>
+<td class="px-lg py-md text-right pr-xl">
+<div class="flex items-center justify-end gap-sm opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 rounded hover:bg-surface-container-high text-on-surface-variant hover:text-primary transition-colors tooltip-trigger" title="Düzenle">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-1.5 rounded hover:bg-surface-container-high text-status-rejected hover:text-error transition-colors tooltip-trigger flex items-center gap-1" title="Pasifleştir">
+<span class="material-symbols-outlined text-[18px]">block</span>
+<span class="font-label-md text-[11px] uppercase tracking-wider hidden xl:block">Pasifleştir</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-primary-fixed/30 transition-colors group cursor-default">
+<td class="px-lg py-sm sticky left-0 bg-surface-container-lowest group-hover:bg-primary-fixed/10 transition-colors z-10 flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-label-md shrink-0 border border-primary-container shadow-sm">
+                                    AU
+                                </div>
+<div class="flex flex-col">
+<span class="font-label-md text-on-background font-bold">Admin User</span>
+<span class="text-on-surface-variant text-[11px]">admin</span>
+</div>
+</td>
+<td class="px-lg py-md font-medium text-primary">Admin</td>
+<td class="px-lg py-md">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-status-approved/10 text-status-approved border border-status-approved/20">
+<span class="w-1.5 h-1.5 rounded-full bg-status-approved animate-pulse"></span>
+                                    Aktif
+                                </span>
+</td>
+<td class="px-lg py-md text-status-approved font-medium text-[12px]">Şu an aktif</td>
+<td class="px-lg py-md text-right pr-xl">
+<div class="flex items-center justify-end gap-sm opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 rounded hover:bg-surface-container-high text-on-surface-variant hover:text-primary transition-colors tooltip-trigger" title="Düzenle">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<!-- Disable pasifleştir for admin -->
+<button class="p-1.5 rounded text-outline-variant cursor-not-allowed flex items-center gap-1" disabled="" title="Admin hesabı pasifleştirilemez">
+<span class="material-symbols-outlined text-[18px]">block</span>
+<span class="font-label-md text-[11px] uppercase tracking-wider hidden xl:block">Pasifleştir</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Footer / Pagination -->
+<div class="border-t border-outline-variant/30 px-lg py-sm bg-surface-container-lowest flex items-center justify-between">
+<span class="font-body-sm text-on-surface-variant">Gösterilen: 1-5 / 124</span>
+<div class="flex gap-xs">
+<button class="w-8 h-8 rounded border border-outline-variant/50 flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded border border-outline-variant/50 bg-primary-container text-on-primary flex items-center justify-center font-label-md text-[12px]">1</button>
+<button class="w-8 h-8 rounded border border-outline-variant/50 flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low font-label-md text-[12px]">2</button>
+<button class="w-8 h-8 rounded border border-outline-variant/50 flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low font-label-md text-[12px]">3</button>
+<span class="w-8 h-8 flex items-center justify-center text-on-surface-variant">...</span>
+<button class="w-8 h-8 rounded border border-outline-variant/50 flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</body></html>

@@ -1,6 +1,6 @@
 ---
 title: Workforce Execution Platform
-status: draft
+status: complete
 created: 2026-07-05
 updated: 2026-07-05
 audience: case-study reviewers, downstream architecture/UX
@@ -8,6 +8,15 @@ sources:
   - case-study/senaryo.md
   - case-study/veri-modeli/*.csv
   - mail cevapları (senaryo.md içinde)
+related:
+  - ../../../../case-study/senaryo.md
+  - ../../../../case-study/veri-modeli/veri-sozlugu.md
+  - ../../mimari-neden-belgesi.md
+  - ../../architecture/architecture-Workforce Execution Platform-2026-07-05/ARCHITECTURE-SPINE.md
+  - ../../er-diagram-workforce-execution-platform.md
+  - ../../openapi/workforce-api.yaml
+  - ../../ux/ux-design-workforce-execution-platform.md
+  - addendum.md
 ---
 
 # PRD: Workforce Execution Platform
@@ -19,7 +28,8 @@ Bu PRD, ICN case study kapsamında geliştirilecek **Workforce Execution Platfor
 **Yapı:**
 - **§4 Features** — senaryo, mail cevapları ve CSV tablo yapısından türeyen gereksinimler; kaynak dışı çıkarımlar satır içi `[ASSUMPTION]` ile işaretli.
 - **§10 Case Study Ekleri** — belgede olmayan, konuşularak netleşen geliştirmeler (zaman kalırsa genişletilir).
-- Teknik yığın ve ölçek: `addendum.md`.
+- Teknik mimari kararlar ve yığın: [`mimari-neden-belgesi.md`](../../mimari-neden-belgesi.md). Ölçek notları: `addendum.md`.
+- UX ekran ve akışlar: [`ux-design-workforce-execution-platform.md`](../../ux/ux-design-workforce-execution-platform.md).
 
 ## 1. Vision
 
@@ -71,7 +81,7 @@ Platform MVP odaklıdır; case study tesliminde çalışan demo, mimari, ER, RES
 | **Alt İş Türü (SToW)** | `Sub Type of Work`. |
 | **Alt Alt İş Türü (SSToW)** | `Sub Sub Type of Work`. |
 | **İş Kalemi Kodu** | `Type of Code` — satırın teknik anahtarı. |
-| **Detay Kodu (ZZZ)** | SSToW ile eşleşen kod; seçim sonrası salt okunur gösterilir; 0 geçerli olabilir. |
+| **Detay Kodu (ZZZ)** | SSToW ile eşleşen kod. **T-1:** SSToW seçiminden sonra master eşlemesinden varsayılan gösterilir (salt okunur). **Gün sonu:** Usta Başı SSToW'ye bağlı enum listeden seçer (0/N/A geçerli; senaryo + mail 1 + tablolar). |
 | **Planlanan Miktar** | Fiziksel iş miktarı + birim (m², t, m³…). |
 | **Planlanan Adam-Gün** | İş için planlanan iş gücü (manday). |
 | **Gerçekleşen Miktar / Adam-Gün** | Gün sonu girilen fact değerleri. |
@@ -84,6 +94,7 @@ Platform MVP odaklıdır; case study tesliminde çalışan demo, mimari, ER, RES
 | **Kaydı Oluşturan (Submitted By)** | Günlük planı sisteme kaydeden **Teknik Ofis** kullanıcısı (senaryo: submitted by; CSV kolonu `Submitted By`). Onaylayan rol değildir. |
 | **Rapor Tarihi (Report Date)** | Günlük raporun ilişkili olduğu iş günü (CSV’de örnekte boş; uygulama doldurur). |
 | **Onay İzi** | Kayıt yaşam döngüsünde kim hangi işlemi yaptı: gönderen Usta Başı, onaylayan Saha Şefi, onaylayan PM (ve FM onayında PM); kullanıcı kimliği + zaman damgası. |
+| **Engel (Obstacle)** | Gün sonu: iş hiç başlamamış veya bitmemişse **zorunlu** çoktan seçmeli alan. `senaryo.md` “comment” ifadesi = mail 2 Obstacle 1–5 enum; serbest metin değil. Onay **red gerekçesi** ile karıştırılmaz. |
 
 ### 3.1 Veri Sözlüğü — Türkçe UI Etiketleri
 
@@ -141,12 +152,13 @@ Kaynak tablolarda her iş satırında (Sütun1–24 hariç) şu alanlar bulunur 
 
 #### FR-1: Rol bazlı oturum
 
-Kullanıcı rolüne göre (Teknik Ofis, Usta Başı, Saha Şefi, PM) yalnızca yetkili ekranlara erişir.
+Kullanıcı rolüne göre senaryodaki dört role (Teknik Ofis, Usta Başı, Saha Şefi, PM) yalnızca yetkili ekranlara erişir.
 
 **Consequences:**
 - Yetkisiz API/ekran 403 döner.
 - Oturum süresi yapılandırılabilir.
 - Senaryo eşlemesi: her Lokasyon (KKK) → bir Usta Başı; her Ekip Bölgesi (Crew Region) → bir Teknik Ofis ve bir Saha Şefi; proje → bir PM.
+- `[ASSUMPTION: Admin — case study demo/seed kolaylığı; kullanıcı seed, engel CRUD, master import. Senaryo otoritesinde beşinci rol değildir; bkz. spine AD-16.]`
 
 ---
 
@@ -156,19 +168,21 @@ Kullanıcı rolüne göre (Teknik Ofis, Usta Başı, Saha Şefi, PM) yalnızca y
 
 #### FR-2: Master veri içe aktarma
 
-Teknik Ofis veya admin Excel/CSV yükleyerek iş kırılımı, birim, iş kalemi kodu, detay kodu eşlemesi ve iş tanımı görünen adlarını içe aktarır.
+Teknik Ofis Excel/CSV yükleyerek iş kırılımı, birim, iş kalemi kodu, detay kodu eşlemesi ve iş tanımı görünen adlarını içe aktarır. `[ASSUMPTION: Admin rolü demo ortamında aynı import yetkisine sahip olabilir.]`
 
 **Consequences:**
 - Hatalı satırlar raporlanır; geçerli satırlar kaydedilir.
 - Sütun1–Sütun24 gibi Excel artığı kolonlar modele alınmaz.
+- Lokasyon, işçi tipi ve iş kırılımı MVP’de **admin form CRUD ile değil**, içe aktarma ile güncellenir; UI’da W-11–W-13 salt okunur liste (UX §0.2).
 
-#### FR-3: Engel seçimi
+#### FR-3: Engel seçimi (gün sonu — senaryo “comment”)
 
-İş başlamadı veya bitmedi durumunda çoktan seçmeli engel (mail 2: Obstacle 1–5). `[ASSUMPTION: Case study’de Obstacle 1–5 yerine anlamlı Türkçe etiketler; admin CRUD isteğe bağlı.]`
+İş hiç başlamamışsa veya bitmemişse Usta Başı **engel** seçer. Kaynak: `senaryo.md` gün sonu satırı (“comment” girer) + mail cevabı 2 (Obstacle 1–5 **çoktan seçmeli**). Anlamlı Türkçe etiketler; **admin CRUD** (FR-22a, UX W-10).
 
 **Consequences:**
-- Gün sonu “iş başlamadı/bitmedi” durumunda engel zorunlu.
-- Serbest metin comment kaynakta yok.
+- Gün sonu iş başlamadı/bitmedi durumunda engel seçimi **zorunludur**; onaya gönderilemez (validasyon hatası).
+- Senaryodaki “comment” = mail 2 engel enum’u; **serbest metin comment alanı yok**.
+- Engel listesi W-10 / `GET /api/master/obstacles` kaynağından gelir.
 
 ---
 
@@ -199,7 +213,7 @@ Teknik Ofis proje, lokasyon (KKK), iş kırılımı, planlanan miktar, birim (ma
 
 **Consequences:**
 - İş Türü → Alt → Alt Alt cascade; yalnızca geçerli kombinasyonlar seçilir.
-- SSToW seçilince Detay Kodu otomatik doldurulur ve düzenlenemez (mail 1).
+- SSToW seçilince Detay Kodu master eşlemesinden varsayılan doldurulur; planda salt okunur (mail 1, T-1).
 - Aynı projede farklı iş kırılımları ayrı satırlardır (CSV: örn. aynı proje, farklı STOW/SSToW).
 - Kayıt oluşturulduğunda **Kaydı Oluşturan** alanı oturumdaki Teknik Ofis kullanıcısı ile doldurulur (`Submitted By`).
 - Satırda **Usta Başı, Ekip Bölgesi, Saha Şefi, Proje Müdürü** referansları senaryo Authentication eşlemesine göre otomatik veya seçimle set edilir (CSV kolonları).
@@ -234,7 +248,7 @@ Usta Başı havuzda toplam, allocated ve müsait adedi görür.
 - Müsait = toplam − allocated.
 - Havuzda müsait adet **0** olan işçi tipi seçimde **devre dışı (disabled)** gösterilir.
 
-`[ASSUMPTION: Havuz release: satır onaylandığında veya gün kapandığında allocated serbest bırakılır.]`
+**Allocated serbest bırakma (işçi adedi havuza dönüş):** `senaryo.md` mail 3 allocated kuralını tanımlar; serbest bırakma zamanı onay sonuçlarına bağlıdır — allocated düşülür: **(1)** Saha Şefi reddettiğinde, **(2)** Proje Müdürü reddettiğinde, **(3)** iş günü sonunda Proje Müdürü **son onay** verdiğinde. Saha Şefi onayı tek başına release tetiklemez.
 
 #### FR-8b: Usta Başı geçmiş ve filtre
 
@@ -274,11 +288,12 @@ PM talebi onaylar veya reddeder.
 
 #### FR-11: Gerçekleşen girişi
 
-Usta Başı plan satırı için gerçekleşen miktar ve gerçekleşen adam-gün girer; negatif değer kabul edilmez.
+Usta Başı plan satırı için gerçekleşen miktar, gerçekleşen adam-gün ve Detay Kodu (ZZZ) girer; negatif değer kabul edilmez.
 
 **Consequences:**
 - Plan satırı ile fact bire bir ilişkilidir (İş Kalemi Kodu); rapor satırı da 1:1 (mail 5, CSV yapısı).
-- İş başlamadı/bitmedi ise engel zorunlu; miktar 0 olabilir.
+- İş başlamadı/bitmedi ise engel **zorunlu** (`senaryo.md` gün sonu + mail 2); miktar 0 olabilir.
+- Detay Kodu gün sonu SSToW'ye bağlı enum listeden seçilir; 0/N/A geçerlidir (senaryo gün sonu, spine AD-13).
 - Gün sonu onay paketinde PM onaylı FM saatleri yer alır; FM girişi T0’dadır (mail 8), senaryo gün sonu overtime ifadesi bu paketin parçasıdır.
 
 #### FR-12: Onaya gönderme
@@ -293,7 +308,7 @@ Usta Başı tamamlanan satırları onay akışına gönderir (kendisi onaylamaz)
 
 ### 4.8 Onay Akışı
 
-**Description:** Gerçekleşen kayıt: Usta Başı gönderir → Saha Şefi → PM (`[ASSUMPTION: Senaryo satır 29 “HoM → SC → PM” yazar; mailde netleşmedi. Ön plandaki yorum — gönderen Usta Başı, onay SC→PM — uygulandı.`]). FM onayı yalnızca PM (mail 8). Realizes UJ-3, UJ-4.
+**Description:** Gerçekleşen kayıt: Usta Başı gönderir → Saha Şefi → PM (senaryo satır 29; ön plan satır 167: gönderen Usta Başı, onay SC→PM). FM onayı yalnızca PM (mail 8). Realizes UJ-3, UJ-4.
 
 #### FR-13: Saha Şefi onayı
 
@@ -411,10 +426,11 @@ REST `GET /api/daily-reports` tarih, proje, bölge filtreleriyle Günlük Rapor 
 
 #### FR-21: Olay bildirimleri
 
-Plan ataması, onay bekleme, FM onay talebi için bildirim (in-app; push tasarım düzeyinde).
+Plan ataması, onay bekleme, onay/red sonucu, FM onay talebi için bildirim (in-app; push tasarım düzeyinde).
 
 **Consequences:**
 - MVP’de in-app yeterli; push mimari notu addendum’da.
+- Bildirime tıklanınca ilgili ekran açılır: Usta Başı → M-03 (iş detayı); Saha Şefi/PM → W-06/W-07 (onay) veya W-08 (FM); plan ataması → M-02/M-03.
 
 ---
 
@@ -422,7 +438,7 @@ Plan ataması, onay bekleme, FM onay talebi için bildirim (in-app; push tasarı
 
 #### FR-22a: Engel listesi yönetimi
 
-Admin veya yetkili kullanıcı engel (obstacle) seçeneklerini oluşturur, günceller, listeler (case study: en az 5 anlamlı Türkçe etiket). Mail minimum: çoktan seçmeli 5 seçenek.
+Yetkili kullanıcı (engel CRUD ekranı; `[ASSUMPTION: Admin — demo seed rolü]`) engel seçeneklerini oluşturur, günceller, listeler. Mail minimum: çoktan seçmeli 5 seçenek; etiketler anlamlı Türkçe (literal “Obstacle 1” değil).
 
 **Consequences:**
 - Gün sonu engel seçimi bu listeden yapılır.
@@ -438,7 +454,7 @@ Sistem rol bazlı erişim, oturum yönetimi ve API yetkilendirmesi sağlar (sena
 **Consequences:**
 - Kullanıcı yalnızca kendi KKK / bölge / proje kapsamındaki kayıtları görür.
 - Onay ve gönderim işlemleri kimlik doğrulanmış oturum gerektirir.
-- Detaylı teknoloji seçimi mimari belgede.
+- Detaylı teknoloji seçimi: [`mimari-neden-belgesi.md`](../../mimari-neden-belgesi.md).
 
 ---
 
@@ -463,7 +479,7 @@ Mobil istemci bağlantı koptuğunda atanan iş listesi ve taslak gerçekleşen 
 
 ### 6.1 In Scope
 
-- 4 rol + auth (KKK / bölge / proje eşlemesi)
+- 4 senaryo rolü + auth (KKK / bölge / proje eşlemesi); `[ASSUMPTION: Admin — demo seed]`
 - Master import (iş kırılımı, işçi tipi, lokasyon, detay, engel)
 - Aylık plan upload + CRUD + günlük hedef listesi; günlük plan CRUD/yayın
 - CSV satır alanları: Submitted By, rol referansları, onay izi (FR-14b)
@@ -492,22 +508,23 @@ Mobil istemci bağlantı koptuğunda atanan iş listesi ve taslak gerçekleşen 
 
 ## 8. Open Questions
 
-1. Onay zinciri: senaryo “HoM → SC → PM” mı, yoksa ön plandaki “gönderen HoM, onay SC→PM” mi? (Mail cevap vermedi.)
+1. ~~Onay zinciri~~ — **Kapalı:** Senaryo “HoM → SC → PM”; uygulama gönderen Usta Başı, onaylayan SC → PM (ön plan satır 167). Bkz. FR-12–FR-14, spine AD-12.
 2. Standart iş günü saati (8 saat) kurumsal sabit mi?
-3. Senaryo “ZZZ gün sonu girilir” vs mail “pasif göster” — mail öncelikli uygulandı.
+3. ~~ZZZ T-1 vs gün sonu~~ — **Kapalı:** T-1 planda master varsayılanı salt okunur; gün sonu Usta Başı enum seçer (senaryo + mail 1 + spine AD-13). Bkz. FR-11, Sözlük.
 
-**Bilinçli kapsam dışı:** Onay red gerekçesi zorunluluğu — kaynakta yok; eklenmedi.
+**Bilinçli kapsam dışı:** Onay red gerekçesi zorunluluğu — `senaryo.md` onay akışında (satır 29) ve mail cevaplarında tanımlı değil; yalnızca Onayla/Reddet yeterli. `[ASSUMPTION: İsteğe bağlı kısa red nedeni alanı UX/OpenAPI'de sunulabilir.]`
 
 ## 9. Assumptions Index (kaynak dışı çıkarımlar)
 
 - Aylık plan Excel şeması — FR-4
-- Havuz release zamanı — FR-8
+- Havuz release (onay sonucu) — FR-8; senaryo mail 3 + onay zinciri
 - Çoklu işçi tipi aynı satır — FR-7 (CSV tek `Crew` string)
 - Verimlilik = üretkenlik oranı — FR-17 (Efficiency kolonu boş)
 - 8 saat / adam-gün — FR-19
-- Onay: gönderen Usta Başı, SC → PM — §4.8 (senaryo satır 29 farklı)
+- Admin rolü (demo seed) — FR-1, FR-22a; spine AD-16
 - Engel anlamlı Türkçe etiketler — FR-3, FR-22a (mail: Obstacle 1–5)
 - FM girişi T0, gün sonu pakette konsolide — FR-9, FR-11
+- UX onay red gerekçesi — §8 kapsam dışı; `senaryo.md` zorunlu kılmaz; isteğe bağlı `[ASSUMPTION]`
 
 ## 10. Case Study Ekleri (konuşulan; belge dışı veya zayıf)
 
@@ -519,8 +536,9 @@ Zaman kalırsa genişletilir; MVP’de temel FR’ler karşılanır.
 | Havuzda 0 adet → disabled | Eklendi | FR-8 |
 | Aylık planda günlük hedef listesi, tıklanınca günlük plan | Eklendi | FR-4 |
 | Engel admin CRUD | Eklendi | FR-22a |
+| Master tanım (lokasyon, işçi tipi, kırılım): import, liste salt okunur; genel parametre editörü yok | Eklendi | FR-2, UX §0.2 |
 | Çoklu işçi tipi + yan yana seçim UI | `[ASSUMPTION]` | FR-7 |
-| Anlık bildirim / WebSocket | Mimari aşama | addendum |
-| Redis, RabbitMQ, rapor kuyruğu | Mimari aşama | addendum |
+| Anlık bildirim / WebSocket | Mimari karar | [mimari-neden-belgesi.md](../../mimari-neden-belgesi.md) Karar 21–22 |
+| Redis, RabbitMQ, rapor kuyruğu | Mimari karar | [mimari-neden-belgesi.md](../../mimari-neden-belgesi.md) Karar 19–20 |
 | Tam offline senkron | Tasarım only | FR-22 |
 | Onay red gerekçesi | **Eklenmedi** | — |

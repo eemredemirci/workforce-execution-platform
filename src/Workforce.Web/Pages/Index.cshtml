@@ -1,0 +1,59 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Workforce Web";
+    Layout = "_StitchLayout";
+}
+
+<div class="min-h-screen bg-bg-app p-xl font-body-md text-on-surface">
+    <div class="max-w-3xl mx-auto">
+        <h1 class="font-headline-lg text-headline-lg text-primary mb-sm">Workforce Web</h1>
+        <p class="font-body-md text-on-surface-variant mb-xl">Stitch tasarımından aktarılan ekranlar (UI iskeleti).</p>
+
+        <div class="grid gap-lg sm:grid-cols-2">
+            <section class="bg-surface-container-lowest rounded-lg border border-outline-variant p-lg">
+                <h2 class="font-headline-sm text-headline-sm mb-md">Ortak</h2>
+                <ul class="space-y-sm font-label-md text-label-md">
+                    <li><a class="text-primary hover:underline" asp-page="/Account/Login">Giriş (W-01)</a></li>
+                    <li><a class="text-primary hover:underline" asp-page="/Shell/Index">Ana kabuk (C-05)</a></li>
+                </ul>
+            </section>
+
+            <section class="bg-surface-container-lowest rounded-lg border border-outline-variant p-lg">
+                <h2 class="font-headline-sm text-headline-sm mb-md">Tanım verileri</h2>
+                <ul class="space-y-sm font-label-md text-label-md">
+                    <li><a class="text-primary hover:underline" asp-page="/TanimVerileri/IceAktarma">Toplu içe aktarma (W-02)</a></li>
+                    <li><a class="text-primary hover:underline" asp-page="/TanimVerileri/Lokasyonlar">Lokasyon listesi (W-11)</a></li>
+                    <li><a class="text-primary hover:underline" asp-page="/TanimVerileri/IsKirilimi">İş kırılımı (W-13)</a></li>
+                </ul>
+            </section>
+
+            <section class="bg-surface-container-lowest rounded-lg border border-outline-variant p-lg">
+                <h2 class="font-headline-sm text-headline-sm mb-md">Planlama</h2>
+                <ul class="space-y-sm font-label-md text-label-md">
+                    <li><a class="text-primary hover:underline" asp-page="/Planlar/Aylik">Aylık plan (W-03)</a></li>
+                    <li><a class="text-primary hover:underline" asp-page="/Planlar/Gunluk">Günlük plan listesi (W-04)</a></li>
+                    <li><a class="text-primary hover:underline" asp-page="/Planlar/Gunluk/Duzenle">Günlük plan düzenleme (W-05)</a></li>
+                </ul>
+            </section>
+
+            <section class="bg-surface-container-lowest rounded-lg border border-outline-variant p-lg">
+                <h2 class="font-headline-sm text-headline-sm mb-md">Onay &amp; rapor</h2>
+                <ul class="space-y-sm font-label-md text-label-md">
+                    <li><a class="text-primary hover:underline" asp-page="/Onaylar/Index">Onay listesi (W-06)</a></li>
+                    <li><a class="text-primary hover:underline" asp-page="/Onaylar/Detay">Onay detayı (W-07)</a></li>
+                    <li><a class="text-primary hover:underline" asp-page="/Onaylar/FazlaMesai">Fazla mesai onayları (W-08)</a></li>
+                    <li><a class="text-primary hover:underline" asp-page="/Raporlar/Gunluk">Günlük rapor (W-09)</a></li>
+                </ul>
+            </section>
+
+            <section class="bg-surface-container-lowest rounded-lg border border-outline-variant p-lg sm:col-span-2">
+                <h2 class="font-headline-sm text-headline-sm mb-md">Yönetim</h2>
+                <ul class="space-y-sm font-label-md text-label-md">
+                    <li><a class="text-primary hover:underline" asp-page="/Admin/Kullanicilar/Index">Kullanıcı listesi (A-02)</a></li>
+                    <li><a class="text-primary hover:underline" asp-page="/Admin/Kullanicilar/Olustur">Kullanıcı oluştur (A-03)</a></li>
+                </ul>
+            </section>
+        </div>
+    </div>
+</div>

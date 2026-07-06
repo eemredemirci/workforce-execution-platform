@@ -1,0 +1,112 @@
+﻿@page "/Onaylar/Detay"
+@model Workforce.Web.Pages.Onaylar.DetayModel
+@using Workforce.Web.Demo
+@{
+    Layout = "_AppShellLayout";
+    ViewData["Title"] = "Onay Detayı";
+}
+<div class="flex items-center gap-md mb-lg -mt-md">
+    <a class="text-on-surface-variant hover:bg-surface-container p-sm rounded transition-colors" asp-page="/Onaylar" aria-label="Geri">
+        <span class="material-symbols-outlined text-[24px]">arrow_back</span>
+    </a>
+    <h1 class="font-headline-md text-headline-md text-primary">Onay Detayı <span class="text-outline-variant font-normal">#W-07</span></h1>
+</div>
+<div class="max-w-[800px] mx-auto flex flex-col gap-xl pb-24 w-full">
+<section class="bg-surface-container-low rounded-lg p-md border border-surface-variant">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-md">
+        <div>
+            <p class="font-label-md text-on-surface-variant mb-xs">Kaydı Oluşturan</p>
+            <p class="font-body-md font-medium">@DemoData.Ayse.Name</p>
+        </div>
+        <div>
+            <p class="font-label-md text-on-surface-variant mb-xs">Gönderen</p>
+            <p class="font-body-md font-medium">@DemoData.Mehmet.Name</p>
+        </div>
+        <div>
+            <p class="font-label-md text-on-surface-variant mb-xs">Usta Başı</p>
+            <p class="font-body-md font-medium">@DemoData.Mehmet.Name</p>
+        </div>
+        <div>
+            <p class="font-label-md text-on-surface-variant mb-xs">Ekip Bölgesi</p>
+            <div class="flex items-center gap-xs">
+                <span class="material-symbols-outlined text-[16px] text-primary">location_on</span>
+                <p class="font-body-md font-medium">@DemoData.RegionCode</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="bg-surface-container-lowest rounded-lg border border-surface-variant shadow-sm overflow-hidden">
+    <div class="p-md bg-surface border-b border-surface-variant flex items-center gap-sm">
+        <span class="material-symbols-outlined text-primary">analytics</span>
+        <h2 class="font-headline-sm text-headline-sm text-primary">Plan vs Gerçekleşen</h2>
+    </div>
+    <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+            <thead>
+                <tr class="bg-surface-container-low font-label-md text-on-surface-variant border-b border-surface-variant">
+                    <th class="p-md">Metrik</th>
+                    <th class="p-md text-right">Plan</th>
+                    <th class="p-md text-right">Gerçekleşen</th>
+                    <th class="p-md text-right">Fark</th>
+                </tr>
+            </thead>
+            <tbody class="font-body-md">
+                <tr class="border-b border-surface-variant hover:bg-surface-bright">
+                    <td class="p-md font-medium">Miktar</td>
+                    <td class="p-md text-right text-on-surface-variant">50 m²</td>
+                    <td class="p-md text-right font-medium text-status-rejected">48 m²</td>
+                    <td class="p-md text-right text-status-rejected font-medium">-2 m²</td>
+                </tr>
+                <tr class="border-b border-surface-variant hover:bg-surface-bright">
+                    <td class="p-md font-medium">Adam-Gün</td>
+                    <td class="p-md text-right text-on-surface-variant">3</td>
+                    <td class="p-md text-right font-medium text-status-rejected">3.5</td>
+                    <td class="p-md text-right text-status-rejected font-medium">+0.5</td>
+                </tr>
+                <tr class="hover:bg-surface-bright">
+                    <td class="p-md font-medium">Fazla Mesai</td>
+                    <td class="p-md text-right text-on-surface-variant">—</td>
+                    <td class="p-md text-right font-medium text-status-rejected">2 saat</td>
+                    <td class="p-md text-right text-status-rejected font-medium">+2 saat</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="bg-offline-banner-bg border-l-4 border-[#F1C40F] rounded-r-lg p-md shadow-sm flex items-start gap-md">
+    <span class="material-symbols-outlined text-offline-banner-text icon-fill mt-[2px]">warning</span>
+    <div>
+        <h3 class="font-headline-sm text-offline-banner-text mb-xs">Engel Bildirimi</h3>
+        <p class="font-body-md text-[#7D6608] font-medium">Malzeme gecikmesi nedeniyle iş kaleminde sarkma yaşanmıştır.</p>
+    </div>
+</section>
+
+<section class="bg-surface-container-lowest rounded-lg border border-surface-variant shadow-sm p-md">
+    <h2 class="font-headline-sm text-primary mb-md border-b border-surface-variant pb-sm">Onay İzi</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+        <div class="border border-dashed border-outline-variant rounded-lg p-md flex flex-col items-center justify-center text-center bg-surface-container-low min-h-[120px]">
+            <span class="material-symbols-outlined text-outline-variant mb-xs text-[32px]">signature</span>
+            <p class="font-label-md text-on-surface-variant uppercase tracking-wider">Saha Şefi Onayı</p>
+            <p class="font-body-sm text-outline mt-xs italic">Bekleniyor</p>
+        </div>
+        <div class="border border-dashed border-outline-variant rounded-lg p-md flex flex-col items-center justify-center text-center bg-surface-container-low min-h-[120px]">
+            <span class="material-symbols-outlined text-outline-variant mb-xs text-[32px]">signature</span>
+            <p class="font-label-md text-on-surface-variant uppercase tracking-wider">Proje Müdürü Onayı</p>
+            <p class="font-body-sm text-outline mt-xs italic">Saha şefi onayı sonrası açılacak</p>
+        </div>
+    </div>
+</section>
+</div>
+
+<div class="fixed bottom-0 left-[240px] right-0 bg-surface-container-lowest border-t border-surface-variant p-md shadow-md z-20 flex justify-center">
+    <div class="w-full max-w-[800px] flex gap-md">
+        <a class="flex-1 bg-surface-container-highest text-status-rejected border border-status-rejected hover:bg-status-rejected hover:text-on-error font-label-md h-12 rounded flex items-center justify-center gap-sm transition-colors" asp-page="/Onaylar">
+            <span class="material-symbols-outlined">close</span> Reddet
+        </a>
+        <button type="button" class="flex-1 bg-status-approved text-on-secondary font-label-md h-12 rounded flex items-center justify-center gap-sm shadow-sm">
+            <span class="material-symbols-outlined icon-fill">check_circle</span> Onayla
+        </button>
+    </div>
+</div>

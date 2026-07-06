@@ -1,0 +1,28 @@
+﻿@page "/TanimVerileri/Lokasyonlar"
+@model Workforce.Web.Pages.TanimVerileri.LokasyonlarModel
+@{
+    Layout = "_AppShellLayout";
+    ViewData["Title"] = "Lokasyon Listesi";
+}
+<partial name="Stitch/_PageHeader" />
+
+<div class="bg-surface-container-lowest rounded-lg shadow-sm border border-outline-variant overflow-hidden">
+    <div class="table-container">
+        <table class="w-full text-left border-collapse">
+            <thead class="sticky-header bg-surface-container-low border-b border-outline-variant">
+                <tr class="font-label-md text-on-surface-variant">
+                    <th class="py-md px-lg">KKK Kodu</th>
+                    <th class="py-md px-lg">Lokasyon Adı</th>
+                    <th class="py-md px-lg">Bölge</th>
+                    <th class="py-md px-lg">Durum</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant/50 font-body-md">
+                <tr class="hover:bg-primary-fixed/20"><td class="py-md px-lg text-primary font-medium">KKK-001</td><td class="py-md px-lg">Kuzey Bölge Ana Şantiye</td><td class="py-md px-lg text-on-surface-variant">REG-NORTH</td><td class="py-md px-lg">@{ ViewData["Status"] = StitchStatus.Active; }<partial name="Stitch/_StatusBadge" /></td></tr>
+                <tr class="hover:bg-primary-fixed/20"><td class="py-md px-lg text-primary font-medium">KKK-002</td><td class="py-md px-lg">Güney Bölge Sahası</td><td class="py-md px-lg text-on-surface-variant">REG-SOUTH</td><td class="py-md px-lg">@{ ViewData["Status"] = StitchStatus.Active; }<partial name="Stitch/_StatusBadge" /></td></tr>
+                <tr class="hover:bg-primary-fixed/20"><td class="py-md px-lg text-primary font-medium">KKK-003</td><td class="py-md px-lg">Merkez Depo</td><td class="py-md px-lg text-on-surface-variant">REG-CENTRAL</td><td class="py-md px-lg">@{ ViewData["Status"] = StitchStatus.Active; }<partial name="Stitch/_StatusBadge" /></td></tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="p-md border-t border-outline-variant text-body-sm text-on-surface-variant">Toplam 3 kayıt — salt okunur</div>
+</div>

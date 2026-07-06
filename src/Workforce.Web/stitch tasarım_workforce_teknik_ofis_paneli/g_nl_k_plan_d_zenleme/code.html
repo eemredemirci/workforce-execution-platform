@@ -1,0 +1,423 @@
+<!DOCTYPE html><html class="light" lang="tr"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Günlük Plan Düzenleme (W-05)</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "status-in-progress": "#8E44AD",
+                    "offline-banner-bg": "#FEF9E7",
+                    "primary": "#003857",
+                    "surface-bright": "#f9f9fc",
+                    "status-approved": "#27AE60",
+                    "on-secondary-fixed-variant": "#713700",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-surface": "#2e3133",
+                    "secondary-container": "#fc8f34",
+                    "on-surface-variant": "#41474e",
+                    "surface-tint": "#326286",
+                    "secondary": "#944a00",
+                    "surface-dim": "#d9dadd",
+                    "on-background": "#1a1c1e",
+                    "primary-container": "#1b4f72",
+                    "status-published": "#2E86C1",
+                    "inverse-on-surface": "#f0f0f4",
+                    "text-on-dark": "#ECF0F1",
+                    "surface-variant": "#e2e2e5",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed-dim": "#ffb783",
+                    "on-tertiary-fixed": "#291800",
+                    "secondary-fixed": "#ffdcc5",
+                    "primary-fixed-dim": "#9dcbf4",
+                    "tertiary-fixed": "#ffddb2",
+                    "on-primary-container": "#92c0e9",
+                    "bg-sidebar": "#1A252F",
+                    "on-primary": "#ffffff",
+                    "inverse-primary": "#9dcbf4",
+                    "status-draft": "#95A5A6",
+                    "on-secondary-container": "#663100",
+                    "background": "#f9f9fc",
+                    "on-primary-fixed-variant": "#154b6d",
+                    "primary-fixed": "#cce5ff",
+                    "on-error": "#ffffff",
+                    "kpi-manday": "#16A085",
+                    "offline-banner-text": "#B7950B",
+                    "tertiary-container": "#674404",
+                    "on-surface": "#1a1c1e",
+                    "error": "#ba1a1a",
+                    "tertiary-fixed-dim": "#f1be76",
+                    "surface-container-low": "#f3f3f7",
+                    "surface-container-high": "#e7e8eb",
+                    "on-primary-fixed": "#001e31",
+                    "surface-container-highest": "#e2e2e5",
+                    "on-secondary-fixed": "#301400",
+                    "surface": "#f9f9fc",
+                    "outline": "#72787f",
+                    "on-tertiary": "#ffffff",
+                    "bg-app": "#F4F6F8",
+                    "tertiary": "#4a2f00",
+                    "on-tertiary-container": "#e4b36c",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-fixed-variant": "#624000",
+                    "outline-variant": "#c1c7cf",
+                    "on-secondary": "#ffffff",
+                    "status-rejected": "#C0392B",
+                    "surface-container": "#edeef1"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xl": "24px",
+                    "sm": "8px",
+                    "lg": "16px",
+                    "md": "12px",
+                    "base": "4px",
+                    "xxl": "32px",
+                    "xs": "4px",
+                    "huge": "48px"
+            },
+            "fontFamily": {
+                    "mobile-body": [
+                            "Roboto"
+                    ],
+                    "body-md": [
+                            "Inter"
+                    ],
+                    "mobile-headline": [
+                            "Roboto"
+                    ],
+                    "body-sm": [
+                            "Inter"
+                    ],
+                    "headline-lg": [
+                            "Inter"
+                    ],
+                    "label-md": [
+                            "Inter"
+                    ],
+                    "headline-sm": [
+                            "Inter"
+                    ],
+                    "headline-md": [
+                            "Inter"
+                    ]
+            },
+            "fontSize": {
+                    "mobile-body": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "body-md": [
+                            "14px",
+                            {
+                                    "lineHeight": "21px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "mobile-headline": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "body-sm": [
+                            "12px",
+                            {
+                                    "lineHeight": "18px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-lg": [
+                            "28px",
+                            {
+                                    "lineHeight": "34px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "label-md": [
+                            "13px",
+                            {
+                                    "lineHeight": "16px",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "headline-sm": [
+                            "18px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-md": [
+                            "22px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "600"
+                            }
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+<style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Roboto:wght@400;500&display=swap');
+    </style>
+</head>
+<body class="bg-bg-app font-body-md text-on-background h-screen overflow-hidden flex">
+<!-- Modal Overlay (Active state requested in prompt) -->
+<div class="fixed inset-0 z-50 flex items-center justify-center bg-inverse-surface/50 backdrop-blur-sm">
+<div class="bg-surface-container-lowest rounded-lg shadow-lg w-full max-w-md p-xl flex flex-col gap-lg">
+<div class="flex items-center gap-md text-primary">
+<span class="material-symbols-outlined text-[32px]">warning</span>
+<h3 class="font-headline-sm text-headline-sm">Yayınlama Onayı</h3>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">2 satır Usta Başı'na atanacak. Emin misiniz?</p>
+<div class="flex justify-end gap-md pt-lg mt-auto">
+<button class="px-lg h-[40px] rounded border border-outline text-on-surface-variant font-label-md text-label-md hover:bg-surface-variant transition-colors">İptal</button>
+<button class="px-lg h-[40px] rounded bg-secondary-container text-on-primary font-label-md text-label-md hover:opacity-90 transition-opacity">Yayınla</button>
+</div>
+</div>
+</div>
+<!-- SideNavBar (Semantic Shell: Active Tab -> Günlük Planlar based on Intent) -->
+<nav class="fixed left-0 top-0 h-full w-[240px] bg-bg-sidebar flex flex-col h-full py-lg z-40 hidden md:flex shadow-sm">
+<div class="px-xl mb-xl">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center overflow-hidden shrink-0">
+<img alt="İnşaat İkonu" class="w-full h-full object-cover" data-alt="A rugged, stylized isometric 3D icon of a construction crane and hard hat in bright orange and deep navy, set against a pristine white background. Studio lighting, professional corporate SaaS aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC44y__9sWM1cjoTKsfMhCJ0o5I8CDD2wCENy7gezm85RdCf4FjY_yTuBI_qrhp_XeSpD20Kdk2lTScUwyg1B3T2OK-IcaJtk3PIG44kL2woGDW90UQUAfbcrgvwf8_Y3bHDNPkXdVEGIv5IocoeKEd5a_Mvp_G97KKcVdfrj693Q5um2s0BVHV_H72P6dFEpUhZpwT58UoCv59mnYD_8PJ5ksHNbJqmnO4VeFQfo3Icj6cuJVAizTdtw">
+</div>
+<div class="flex flex-col">
+<span class="font-headline-lg text-headline-lg text-on-primary font-black leading-tight">Workforce</span>
+<span class="font-label-md text-label-md text-primary-fixed-dim">Teknik Ofis</span>
+</div>
+</div>
+</div>
+<ul class="flex flex-col gap-sm flex-1 mt-md">
+<!-- Tanım Verileri -->
+<li>
+<a class="flex items-center gap-md px-xl py-md text-text-on-dark opacity-80 hover:bg-primary-container/10 hover:text-on-primary-fixed-variant transition-colors duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">settings_input_component</span>
+<span class="font-body-md text-body-md">Tanım Verileri</span>
+</a>
+</li>
+<!-- Aylık Plan -->
+<li>
+<a class="flex items-center gap-md px-xl py-md text-text-on-dark opacity-80 hover:bg-primary-container/10 hover:text-on-primary-fixed-variant transition-colors duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="font-body-md text-body-md">Aylık Plan</span>
+</a>
+</li>
+<!-- Günlük Planlar (ACTIVE based on screen intent "Günlük Plan Düzenleme") -->
+<li>
+<a class="flex items-center gap-md px-xl py-md text-secondary-container font-bold border-r-4 border-secondary-container bg-primary-container/20 transition-colors duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">event_note</span>
+<span class="font-body-md text-body-md">Günlük Planlar</span>
+</a>
+</li>
+</ul>
+<div class="mt-auto px-xl pt-lg border-t border-outline/20">
+<a class="flex items-center gap-md text-text-on-dark opacity-80 hover:bg-primary-container/10 hover:text-on-primary-fixed-variant transition-colors duration-200 ease-in-out py-md" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md truncate">Ayşe Demir — Teknik Ofis</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col md:ml-[240px] h-full relative">
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 h-[56px] w-full md:w-[calc(100%-240px)] bg-surface-container-lowest border-b border-outline-variant shadow-sm z-30 flex justify-end items-center px-xl gap-md">
+<button class="text-on-surface-variant hover:bg-surface-container p-sm rounded-full transition-all active:opacity-80">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:bg-surface-container p-sm rounded-full transition-all active:opacity-80">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+<button class="font-label-md text-label-md text-primary ml-md hover:bg-surface-container px-md py-sm rounded transition-all active:opacity-80">Çıkış</button>
+</header>
+<!-- Canvas -->
+<main class="flex-1 mt-[56px] p-xl overflow-y-auto">
+<div class="max-w-[1280px] mx-auto flex flex-col gap-xl">
+<!-- Header / Breadcrumb area -->
+<div class="flex items-center justify-between">
+<div>
+<h1 class="font-headline-md text-headline-md text-primary font-bold">Günlük Plan Düzenleme (W-05)</h1>
+</div>
+</div>
+<!-- Üst Bilgi Kartı (Bento Style Info Card) -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant p-lg flex flex-wrap gap-xl items-center justify-between">
+<div class="flex flex-col gap-base">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider text-xs">Plan Tarihi</span>
+<span class="font-headline-sm text-headline-sm text-primary flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary-container">calendar_today</span>
+                            07.07.2026
+                        </span>
+</div>
+<div class="w-px h-12 bg-outline-variant hidden md:block"></div>
+<div class="flex flex-col gap-base">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider text-xs">Proje</span>
+<span class="font-headline-sm text-headline-sm text-primary flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary-container">domain</span>
+                            PRJ-2401 Merkez Tesis
+                        </span>
+</div>
+<div class="w-px h-12 bg-outline-variant hidden md:block"></div>
+<div class="flex flex-col gap-base relative pl-md">
+<div class="absolute left-0 top-0 bottom-0 w-[4px] bg-status-published rounded-full"></div>
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider text-xs">Referans Aylık Hedef</span>
+<span class="font-headline-sm text-headline-sm text-primary">120 <span class="font-body-sm text-body-sm text-on-surface-variant">m³</span></span>
+</div>
+</div>
+<!-- Düzenleme Tablosu Area -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant overflow-hidden flex flex-col">
+<div class="p-lg border-b border-outline-variant bg-surface-container-low flex justify-between items-center">
+<h2 class="font-label-md text-label-md text-primary font-semibold">Plan Detayları</h2>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse min-w-[1000px]">
+<thead class="bg-surface-container-lowest border-b border-outline-variant">
+<tr>
+<th class="p-md font-label-md text-label-md text-on-surface-variant font-semibold">İş Türü</th>
+<th class="p-md font-label-md text-label-md text-on-surface-variant font-semibold">Alt İş Türü</th>
+<th class="p-md font-label-md text-label-md text-on-surface-variant font-semibold">Alt Alt</th>
+<th class="p-md font-label-md text-label-md text-on-surface-variant font-semibold w-[140px]">Detay Kodu</th>
+<th class="p-md font-label-md text-label-md text-on-surface-variant font-semibold w-[120px] text-right">Plan. Miktar</th>
+<th class="p-md font-label-md text-label-md text-on-surface-variant font-semibold w-[80px]">Birim</th>
+<th class="p-md font-label-md text-label-md text-on-surface-variant font-semibold w-[120px] text-right">Plan. Adam-Gün</th>
+<th class="p-md font-label-md text-label-md text-on-surface-variant font-semibold">Usta Başı</th>
+<th class="p-md font-label-md text-label-md text-on-surface-variant font-semibold w-[60px] text-center">İşlem</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<!-- Row 1 -->
+<tr class="hover:bg-primary-fixed/20 transition-colors group">
+<td class="p-md align-top">
+<select class="w-full h-[40px] rounded border-outline-variant text-body-md font-body-md focus:border-secondary-container focus:ring-secondary-container">
+<option>Kalıp</option>
+</select>
+</td>
+<td class="p-md align-top">
+<select class="w-full h-[40px] rounded border-outline-variant text-body-md font-body-md focus:border-secondary-container focus:ring-secondary-container">
+<option>Kolon Kalıbı</option>
+</select>
+</td>
+<td class="p-md align-top">
+<select class="w-full h-[40px] rounded border-outline-variant text-body-md font-body-md focus:border-secondary-container focus:ring-secondary-container">
+<option>Ahşap</option>
+</select>
+</td>
+<td class="p-md align-top">
+<div class="w-full h-[40px] rounded border border-outline-variant bg-surface-dim flex items-center px-md gap-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">lock</span>
+<span class="font-body-md text-body-md">KLP-K-AH-01</span>
+</div>
+</td>
+<td class="p-md align-top">
+<input class="w-full h-[40px] rounded border-outline-variant text-body-md font-body-md text-right focus:border-secondary-container focus:ring-secondary-container" type="number" value="45">
+</td>
+<td class="p-md align-top">
+<div class="h-[40px] flex items-center px-sm text-on-surface-variant font-body-md text-body-md">
+                                            m²
+                                        </div>
+</td>
+<td class="p-md align-top">
+<input class="w-full h-[40px] rounded border-outline-variant text-body-md font-body-md text-right focus:border-secondary-container focus:ring-secondary-container" type="number" value="12.5">
+</td>
+<td class="p-md align-top">
+<select class="w-full h-[40px] rounded border-outline-variant text-body-md font-body-md focus:border-secondary-container focus:ring-secondary-container">
+<option>Ahmet Yılmaz</option>
+</select>
+</td>
+<td class="p-md align-top text-center">
+<button class="h-[40px] w-[40px] flex items-center justify-center text-on-surface-variant hover:text-error transition-colors rounded hover:bg-error-container/50">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-primary-fixed/20 transition-colors group">
+<td class="p-md align-top">
+<select class="w-full h-[40px] rounded border-outline-variant text-body-md font-body-md focus:border-secondary-container focus:ring-secondary-container">
+<option>Demir</option>
+</select>
+</td>
+<td class="p-md align-top">
+<select class="w-full h-[40px] rounded border-outline-variant text-body-md font-body-md focus:border-secondary-container focus:ring-secondary-container">
+<option>Döşeme Donatısı</option>
+</select>
+</td>
+<td class="p-md align-top">
+<select class="w-full h-[40px] rounded border-outline-variant text-body-md font-body-md focus:border-secondary-container focus:ring-secondary-container">
+<option>Kaba</option>
+</select>
+</td>
+<td class="p-md align-top">
+<div class="w-full h-[40px] rounded border border-outline-variant bg-surface-dim flex items-center px-md gap-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">lock</span>
+<span class="font-body-md text-body-md">DMR-D-KB-02</span>
+</div>
+</td>
+<td class="p-md align-top">
+<input class="w-full h-[40px] rounded border-outline-variant text-body-md font-body-md text-right focus:border-secondary-container focus:ring-secondary-container" type="number" value="2000">
+</td>
+<td class="p-md align-top">
+<div class="h-[40px] flex items-center px-sm text-on-surface-variant font-body-md text-body-md">
+                                            kg
+                                        </div>
+</td>
+<td class="p-md align-top">
+<input class="w-full h-[40px] rounded border-outline-variant text-body-md font-body-md text-right focus:border-secondary-container focus:ring-secondary-container" type="number" value="8">
+</td>
+<td class="p-md align-top">
+<select class="w-full h-[40px] rounded border-outline-variant text-body-md font-body-md focus:border-secondary-container focus:ring-secondary-container">
+<option>Mehmet Kaya</option>
+</select>
+</td>
+<td class="p-md align-top text-center">
+<button class="h-[40px] w-[40px] flex items-center justify-center text-on-surface-variant hover:text-error transition-colors rounded hover:bg-error-container/50">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-md border-t border-outline-variant bg-surface-container-lowest">
+<button class="flex items-center gap-sm px-lg h-[40px] text-primary font-label-md text-label-md hover:bg-primary-fixed/30 rounded transition-colors">
+<span class="material-symbols-outlined">add</span>
+                            Satır Ekle
+                        </button>
+</div>
+</div>
+<!-- Footer Actions -->
+<div class="flex justify-end gap-md pt-lg">
+<button class="px-xl h-[40px] rounded border border-outline text-on-surface-variant font-label-md text-label-md hover:bg-surface-variant transition-colors flex items-center gap-sm">
+<span class="material-symbols-outlined text-[18px]">save</span>
+                        Kaydet (Taslak)
+                    </button>
+<button class="px-xl h-[40px] rounded bg-secondary-container text-on-primary font-label-md text-label-md hover:opacity-90 transition-opacity flex items-center gap-sm shadow-sm">
+<span class="material-symbols-outlined text-[18px]">publish</span>
+                        Yayınla
+                    </button>
+</div>
+</div>
+</main>
+</div>
+</body></html>

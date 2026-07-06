@@ -1,0 +1,38 @@
+---
+description: Workforce projesi — agent önce project-context okur
+alwaysApply: true
+---
+
+# Workforce
+
+Kod ve story işinde önce `docs/project-context.md` ve `docs/story-delivery-loop.md` oku.
+
+## Yerel ortam — build, smoke, migration
+
+`dotnet build`, HTTP smoke veya `dotnet ef` öncesi **tek giriş noktası**:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File src/scripts/aspire-dev.ps1 -Action Preflight
+```
+
+Çıktıdaki **Oneri** satırına uy. Genel mantık:
+
+| Preflight | Agent davranışı |
+|-----------|-----------------|
+| API **UP** (5115) | Smoke/testleri o URL ile yap; **ikinci** `dotnet run` (AppHost/Api) başlatma |
+| API UP + build gerekiyor | Önce `-Action Stop`, sonra build, sonra `Start` veya kullanıcının AppHost'u |
+| API **DOWN**, container OK | `-Action Start` (AppHost http profili) |
+| MSB3027 / DLL kilit | Çalışan `Workforce.Api`/`Workforce.Web` süreçleri bin'i kilitler — Stop → build |
+
+Connection string ve process URL'leri **elle yazma**; Preflight, `PrintConnection` veya `PrintUrls` çıktısını kullan (postgres host portu her zaman 5433 olmayabilir).
+
+AppHost container adı, port, şifre, volume — kullanıcı onayı olmadan değiştirme. `docker-compose` veya AppHost dışı orchestration ekleme.
+
+## Mimari ve teslim
+
+- İş mantığı `src/Modules/`; Api/Worker/Web ince host.
+- `dotnet build` story bitişi değil; `validate-story` + `verify-story` + Smoke Evidence + ayrı `bmad-code-review` gerekir.
+- Review'ı implementasyon sohbetinde çalıştırma; mümkünse farklı model, yeni chat.
+- Multitask Mode ile kanıtsız story kapatma.
+
+Case study kaynakları: `case-study/senaryo.md`, `case-study/veri-modeli/`.

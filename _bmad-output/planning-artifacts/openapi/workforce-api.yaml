@@ -1,0 +1,1024 @@
+openapi: 3.0.3
+info:
+  title: Workforce Execution Platform API
+  description: |
+    ICN case study REST sözleşmesi. İstemciler: Workforce.Web (Razor), Workforce.Mobile (Compose).
+    Kimlik: JWT Bearer (mobil) veya HttpOnly cookie (web).
+    Canlı bildirim: SignalR hub `/hubs/workforce` (PoolUpdated, InboxItemAdded, ApprovalStatusChanged).
+    REST ile birlikte havuz ve onay ekranlarında ~1 sn poll yedek kanalı kullanılır.
+  version: 1.0.0-mvp
+
+servers:
+  - url: https://localhost:5001
+    description: Local Aspire / dev
+
+tags:
+  - name: Auth
+  - name: Master
+  - name: Planning
+  - name: Field
+  - name: Fact
+  - name: Overtime
+  - name: Approval
+  - name: Reporting
+  - name: Admin
+  - name: Notification
+    description: SignalR hub `/hubs/workforce` — REST dışı; gruplar crewRegion ve user bazlı
+
+security:
+  - bearerAuth: []
+  - cookieAuth: []
+
+paths:
+  /api/auth/login:
+    post:
+      tags: [Auth]
+      security: []
+      summary: Oturum aç; JWT üret
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: Başarılı giriş
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /api/auth/me:
+    get:
+      tags: [Auth]
+      summary: Oturumdaki kullanıcı ve kapsam
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CurrentUser'
+
+  /api/auth/logout:
+    post:
+      tags: [Auth]
+      summary: Oturumu sonlandır (web cookie temizleme)
+      responses:
+        '204':
+          description: Oturum kapatıldı
+
+  /api/master/import:
+    post:
+      tags: [Master]
+      summary: Excel/CSV master içe aktarma
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+                importType:
+                  type: string
+                  enum: [workTypes, locations, workerTypes, monthlyPlan, detailCodes]
+      responses:
+        '200':
+          description: Import özeti
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ImportResult'
+
+  /api/master/work-types:
+    get:
+      tags: [Master]
+      summary: İş kırılımı cascade (ToW → SToW → SSToW)
+      parameters:
+        - name: typeOfWork
+          in: query
+          schema: { type: string }
+        - name: subTypeOfWork
+          in: query
+          schema: { type: string }
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/WorkTypeNode'
+
+  /api/master/projects:
+    get:
+      tags: [Master]
+      summary: Proje listesi (aylık/günlük plan formları için)
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Project'
+
+  /api/master/locations:
+    get:
+      tags: [Master]
+      summary: Lokasyon listesi
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Location'
+
+  /api/master/worker-types:
+    get:
+      tags: [Master]
+      summary: İşçi tipi listesi
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/WorkerType'
+
+  /api/master/detail-codes:
+    get:
+      tags: [Master]
+      summary: SSToW için izinli detay kodları (ZZZ)
+      parameters:
+        - name: subSubTypeOfWork
+          in: query
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/DetailCode'
+
+  /api/master/obstacles:
+    get:
+      tags: [Master, Admin]
+      summary: Engel listesi
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Obstacle'
+    post:
+      tags: [Admin]
+      summary: Engel oluştur
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ObstacleCreate'
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Obstacle'
+
+  /api/master/obstacles/{id}:
+    put:
+      tags: [Admin]
+      summary: Engel güncelle
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ObstacleCreate'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Obstacle'
+    delete:
+      tags: [Admin]
+      summary: Engel sil (veya active=false ile pasifleştir)
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      responses:
+        '204':
+          description: Engel kaldırıldı
+
+  /api/admin/users:
+    get:
+      tags: [Admin]
+      summary: Kullanıcı listesi
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/User'
+    post:
+      tags: [Admin]
+      summary: Kullanıcı oluştur
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserCreate'
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+
+  /api/admin/users/{id}:
+    put:
+      tags: [Admin]
+      summary: Kullanıcı güncelle
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserCreate'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+
+  /api/monthly-plans:
+    get:
+      tags: [Planning]
+      summary: Aylık plan günlük hedefleri
+      parameters:
+        - name: project
+          in: query
+          schema: { type: string }
+        - name: month
+          in: query
+          schema: { type: string, format: date }
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/MonthlyPlanTarget'
+    post:
+      tags: [Planning]
+      summary: Aylık plan günlük hedefi oluştur
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MonthlyPlanTargetCreate'
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MonthlyPlanTarget'
+
+  /api/monthly-plans/{id}:
+    put:
+      tags: [Planning]
+      summary: Aylık plan günlük hedefi güncelle
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MonthlyPlanTargetCreate'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MonthlyPlanTarget'
+    delete:
+      tags: [Planning]
+      summary: Aylık plan günlük hedefi sil
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      responses:
+        '204':
+          description: Hedef silindi
+
+  /api/daily-plans:
+    get:
+      tags: [Planning]
+      summary: Günlük plan listesi
+      parameters:
+        - name: workDate
+          in: query
+          schema: { type: string, format: date }
+        - name: workDateFrom
+          in: query
+          schema: { type: string, format: date }
+        - name: workDateTo
+          in: query
+          schema: { type: string, format: date }
+        - name: crewRegion
+          in: query
+          schema: { type: string }
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/DailyPlanLine'
+    post:
+      tags: [Planning]
+      summary: Günlük plan satırı oluştur
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DailyPlanLineCreate'
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DailyPlanLine'
+
+  /api/daily-plans/{planLineId}:
+    get:
+      tags: [Planning]
+      summary: Günlük plan satırı detayı
+      parameters:
+        - $ref: '#/components/parameters/PlanLineIdPath'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DailyPlanLine'
+        '404':
+          description: Plan satırı bulunamadı
+    put:
+      tags: [Planning]
+      summary: Günlük plan satırı güncelle (yalnızca Draft)
+      description: Yayınlanmış (Published+) satırlar salt okunur; güncelleme 409 döner.
+      parameters:
+        - $ref: '#/components/parameters/PlanLineIdPath'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DailyPlanLineUpdate'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DailyPlanLine'
+        '409':
+          description: Yayınlanmış plan düzenlenemez
+
+  /api/daily-plans/{planLineId}/publish:
+    post:
+      tags: [Planning]
+      summary: Plan satırını yayınla
+      parameters:
+        - $ref: '#/components/parameters/PlanLineIdPath'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DailyPlanLine'
+
+  /api/field/pool:
+    get:
+      tags: [Field]
+      summary: İşçi tipi havuzu (bölge/gün)
+      parameters:
+        - name: crewRegion
+          in: query
+          required: true
+          schema: { type: string }
+        - name: workDate
+          in: query
+          required: true
+          schema: { type: string, format: date }
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PoolEntry'
+
+  /api/field/assignments:
+    get:
+      tags: [Field]
+      summary: Plan satırı işçi tipi atamaları
+      parameters:
+        - name: planLineId
+          in: query
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/WorkerAssignment'
+    post:
+      tags: [Field]
+      summary: Plan satırına işçi tipi ata
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WorkerAssignmentCreate'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkerAssignment'
+
+  /api/facts/{planLineId}:
+    get:
+      tags: [Fact]
+      summary: Gerçekleşen kaydı oku
+      parameters:
+        - $ref: '#/components/parameters/PlanLineIdPath'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DailyFact'
+        '404':
+          description: Henüz gerçekleşen kaydı yok
+    put:
+      tags: [Fact]
+      summary: Gerçekleşen kaydı güncelle (miktar, manday, zzz, engel)
+      parameters:
+        - $ref: '#/components/parameters/PlanLineIdPath'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FactUpdate'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DailyFact'
+
+  /api/facts/{planLineId}/submit:
+    post:
+      tags: [Fact]
+      summary: Onaya gönder
+      parameters:
+        - $ref: '#/components/parameters/PlanLineIdPath'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DailyPlanLine'
+
+  /api/overtime-requests:
+    get:
+      tags: [Overtime]
+      summary: Fazla mesai talepleri (PM onay kuyruğu)
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [Pending, Approved, Rejected]
+        - name: planLineId
+          in: query
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/OvertimeRequest'
+    post:
+      tags: [Overtime]
+      summary: Fazla mesai talebi
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OvertimeCreate'
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OvertimeRequest'
+
+  /api/overtime-requests/{id}/approve:
+    post:
+      tags: [Overtime]
+      summary: PM fazla mesai onayı
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OvertimeRequest'
+
+  /api/overtime-requests/{id}/reject:
+    post:
+      tags: [Overtime]
+      summary: PM fazla mesai reddi
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RejectRequest'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OvertimeRequest'
+
+  /api/approvals/pending:
+    get:
+      tags: [Approval]
+      summary: Bekleyen onaylar (rol kapsamına göre)
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ApprovalItem'
+
+  /api/approvals/{planLineId}/approve:
+    post:
+      tags: [Approval]
+      summary: Onayla (Saha Şefi veya PM)
+      parameters:
+        - $ref: '#/components/parameters/PlanLineIdPath'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DailyPlanLine'
+
+  /api/approvals/{planLineId}/reject:
+    post:
+      tags: [Approval]
+      summary: Reddet
+      parameters:
+        - $ref: '#/components/parameters/PlanLineIdPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RejectRequest'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DailyPlanLine'
+
+  /api/daily-reports:
+    get:
+      tags: [Reporting]
+      summary: Günlük rapor + KPI
+      parameters:
+        - name: workDate
+          in: query
+          schema: { type: string, format: date }
+        - name: project
+          in: query
+          schema: { type: string }
+        - name: crewRegion
+          in: query
+          schema: { type: string }
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/DailyReportLine'
+
+  /api/notifications:
+    get:
+      tags: [Notification]
+      summary: In-app bildirim listesi (son N kayıt)
+      parameters:
+        - name: limit
+          in: query
+          schema: { type: integer, default: 50, maximum: 100 }
+        - name: unreadOnly
+          in: query
+          schema: { type: boolean, default: false }
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/NotificationItem'
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: workforce_auth
+
+  parameters:
+    IdPath:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+    PlanLineIdPath:
+      name: planLineId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+
+  responses:
+    Unauthorized:
+      description: Kimlik doğrulama başarısız
+
+  schemas:
+    LoginRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email: { type: string, format: email }
+        password: { type: string, format: password }
+
+    LoginResponse:
+      type: object
+      properties:
+        token: { type: string }
+        expiresAt: { type: string, format: date-time }
+
+    CurrentUser:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        email: { type: string }
+        role:
+          type: string
+          enum: [TeknikOfis, UstaBasi, SahaSefi, ProjeMuduru, Admin]
+        scopes:
+          type: object
+          properties:
+            kkk: { type: array, items: { type: string } }
+            crewRegion: { type: array, items: { type: string } }
+            project: { type: array, items: { type: string } }
+
+    ImportResult:
+      type: object
+      properties:
+        imported: { type: integer }
+        errors:
+          type: array
+          items:
+            type: object
+            properties:
+              row: { type: integer }
+              message: { type: string }
+
+    Location:
+      type: object
+      properties:
+        code: { type: string }
+        name: { type: string }
+
+    Project:
+      type: object
+      properties:
+        code: { type: string }
+        name: { type: string }
+
+    UserTimestamp:
+      type: object
+      description: Onay izi — kullanıcı kimliği + zaman damgası (FR-14b)
+      properties:
+        userId: { type: string, format: uuid }
+        displayName: { type: string }
+        at: { type: string, format: date-time }
+
+    WorkerType:
+      type: object
+      properties:
+        name: { type: string }
+
+    DetailCode:
+      type: object
+      properties:
+        code: { type: string }
+        label: { type: string }
+
+    WorkTypeNode:
+      type: object
+      properties:
+        code: { type: string }
+        label: { type: string }
+        unit: { type: string }
+        defaultDetailCode: { type: string }
+        children:
+          type: array
+          items:
+            $ref: '#/components/schemas/WorkTypeNode'
+
+    Obstacle:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        labelTr: { type: string }
+        active: { type: boolean }
+
+    ObstacleCreate:
+      type: object
+      required: [labelTr]
+      properties:
+        labelTr: { type: string }
+        active: { type: boolean, default: true }
+
+    User:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        email: { type: string }
+        displayName: { type: string }
+        role: { type: string }
+        active: { type: boolean }
+
+    UserCreate:
+      type: object
+      required: [email, password, role]
+      properties:
+        email: { type: string }
+        displayName: { type: string }
+        password: { type: string }
+        role: { type: string }
+        active: { type: boolean, default: true }
+        scopes:
+          type: object
+
+    MonthlyPlanTarget:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        project: { type: string }
+        targetDate: { type: string, format: date }
+        dailyTargetQuantity: { type: number }
+        dailyTargetManday: { type: number }
+
+    MonthlyPlanTargetCreate:
+      type: object
+      required: [project, targetDate]
+      properties:
+        project: { type: string }
+        targetDate: { type: string, format: date }
+        dailyTargetQuantity: { type: number }
+        dailyTargetManday: { type: number }
+
+    RejectRequest:
+      type: object
+      properties:
+        rejectReason:
+          type: string
+          description: İsteğe bağlı; senaryo zorunlu kılmaz, UX tasarım tercihi
+
+    DailyPlanLine:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        workDate: { type: string, format: date }
+        kkk: { type: string }
+        project: { type: string }
+        typeOfWork: { type: string }
+        subTypeOfWork: { type: string }
+        subSubTypeOfWork: { type: string }
+        typeOfCode: { type: string }
+        unit: { type: string }
+        plannedQuantity: { type: number }
+        plannedManday: { type: number }
+        detailCode: { type: string }
+        headOfMasterId: { type: string, format: uuid }
+        crewRegion: { type: string }
+        planCreatedBy:
+          $ref: '#/components/schemas/UserTimestamp'
+          description: Kaydı Oluşturan — Teknik Ofis (Submitted By)
+        sentBy:
+          $ref: '#/components/schemas/UserTimestamp'
+          description: Gönderen — Usta Başı (onaya gönderim)
+        siteChiefApproval:
+          $ref: '#/components/schemas/UserTimestamp'
+          description: Saha Şefi Onayı
+        pmApproval:
+          $ref: '#/components/schemas/UserTimestamp'
+          description: PM Onayı
+        approvalStatus:
+          type: string
+          enum: [Draft, Published, Submitted, SiteChiefApproved, PmApproved, Rejected]
+        rejectReason: { type: string, nullable: true }
+        rowVersion: { type: string }
+
+    DailyPlanLineUpdate:
+      type: object
+      properties:
+        workDate: { type: string, format: date }
+        kkk: { type: string }
+        project: { type: string }
+        typeOfWork: { type: string }
+        subTypeOfWork: { type: string }
+        subSubTypeOfWork: { type: string }
+        typeOfCode: { type: string }
+        plannedQuantity: { type: number }
+        plannedManday: { type: number }
+        headOfMasterId: { type: string, format: uuid }
+        rowVersion: { type: string }
+
+    DailyPlanLineCreate:
+      type: object
+      required: [workDate, kkk, project, typeOfCode, plannedQuantity, plannedManday, headOfMasterId]
+      properties:
+        workDate: { type: string, format: date }
+        kkk: { type: string }
+        project: { type: string }
+        typeOfWork: { type: string }
+        subTypeOfWork: { type: string }
+        subSubTypeOfWork: { type: string }
+        typeOfCode: { type: string }
+        plannedQuantity: { type: number }
+        plannedManday: { type: number }
+        headOfMasterId: { type: string, format: uuid }
+
+    PoolEntry:
+      type: object
+      properties:
+        workerType: { type: string }
+        total: { type: integer }
+        allocated: { type: integer }
+        available: { type: integer }
+
+    WorkerAssignmentCreate:
+      type: object
+      required: [planLineId, workerType, quantity]
+      properties:
+        planLineId: { type: string, format: uuid }
+        workerType: { type: string }
+        quantity: { type: integer, minimum: 1 }
+
+    WorkerAssignment:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        planLineId: { type: string, format: uuid }
+        workerType: { type: string }
+        quantity: { type: integer }
+
+    FactUpdate:
+      type: object
+      properties:
+        factQuantity: { type: number }
+        factManday: { type: number }
+        detailCode: { type: string }
+        obstacleId: { type: string, format: uuid, nullable: true }
+
+    DailyFact:
+      type: object
+      properties:
+        planLineId: { type: string, format: uuid }
+        factQuantity: { type: number }
+        factManday: { type: number }
+        detailCode: { type: string }
+        obstacleId: { type: string, format: uuid }
+        sentBy:
+          $ref: '#/components/schemas/UserTimestamp'
+          description: Gönderen — Usta Başı
+        siteChiefApproval:
+          $ref: '#/components/schemas/UserTimestamp'
+        pmApproval:
+          $ref: '#/components/schemas/UserTimestamp'
+
+    OvertimeCreate:
+      type: object
+      required: [planLineId, workerType, hours]
+      properties:
+        planLineId: { type: string, format: uuid }
+        workerType: { type: string }
+        hours: { type: number, minimum: 0 }
+
+    OvertimeRequest:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        planLineId: { type: string, format: uuid }
+        workerType: { type: string }
+        hours: { type: number }
+        status: { type: string, enum: [Pending, Approved, Rejected] }
+        rejectReason: { type: string, nullable: true }
+
+    ApprovalItem:
+      allOf:
+        - $ref: '#/components/schemas/DailyPlanLine'
+        - type: object
+          properties:
+            factQuantity: { type: number }
+            factManday: { type: number }
+            planCreatedByDisplayName: { type: string, description: Kaydı Oluşturan görünen ad }
+            sentByDisplayName: { type: string, description: Gönderen görünen ad }
+
+    DailyReportLine:
+      type: object
+      properties:
+        planLineId: { type: string, format: uuid }
+        workDate: { type: string, format: date }
+        reportDate: { type: string, format: date }
+        project: { type: string }
+        plannedQuantity: { type: number }
+        factQuantity: { type: number }
+        plannedManday: { type: number }
+        factManday: { type: number }
+        efficiency: { type: number, nullable: true }
+        overtimeManHours: { type: number }
+        detailCode: { type: string }
+        crewRegion: { type: string }
+        planCreatedBy:
+          $ref: '#/components/schemas/UserTimestamp'
+        sentBy:
+          $ref: '#/components/schemas/UserTimestamp'
+        siteChiefApproval:
+          $ref: '#/components/schemas/UserTimestamp'
+        pmApproval:
+          $ref: '#/components/schemas/UserTimestamp'
+
+    NotificationItem:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        type:
+          type: string
+          enum: [PlanAssigned, ApprovalPending, OvertimePending]
+        title: { type: string }
+        body: { type: string }
+        createdAt: { type: string, format: date-time }
+        read: { type: boolean }
+        relatedPlanLineId: { type: string, format: uuid, nullable: true }

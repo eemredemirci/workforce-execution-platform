@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk.Worker">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>dotnet-Workforce.Worker-a57727df-3d9e-4de2-8d64-91a36cb8e181</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="9.0.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Workforce.Composition\Workforce.Composition.csproj" />
+    <ProjectReference Include="..\Workforce.ServiceDefaults\Workforce.ServiceDefaults.csproj" />
+  </ItemGroup>
+</Project>

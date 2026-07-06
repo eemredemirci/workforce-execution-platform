@@ -1,0 +1,19 @@
+@{
+    var modalId = ViewData["ModalId"]?.ToString() ?? "demo-confirm-modal";
+    var title = ViewData["ModalTitle"]?.ToString() ?? "Onay";
+    var message = ViewData["ModalMessage"]?.ToString() ?? "";
+    var confirmLabel = ViewData["ModalConfirmLabel"]?.ToString() ?? "Onayla";
+}
+<div id="@modalId" data-demo-modal-overlay class="hidden fixed inset-0 z-50 flex items-center justify-center bg-inverse-surface/50 backdrop-blur-sm">
+    <div class="bg-surface-container-lowest rounded-lg shadow-lg w-full max-w-md p-xl flex flex-col gap-lg mx-md" role="dialog" aria-modal="true">
+        <div class="flex items-center gap-md text-primary">
+            <span class="material-symbols-outlined text-[32px]">warning</span>
+            <h3 class="font-headline-sm text-headline-sm">@title</h3>
+        </div>
+        <p class="font-body-md text-body-md text-on-surface-variant">@message</p>
+        <div class="flex justify-end gap-md pt-lg mt-auto">
+            <button type="button" class="px-lg h-10 rounded border border-outline text-on-surface-variant font-label-md hover:bg-surface-variant transition-colors" data-demo-modal-close>İptal</button>
+            <button type="button" class="px-lg h-10 rounded bg-secondary-container text-on-primary font-label-md hover:opacity-90 transition-opacity" data-demo-modal-confirm>@confirmLabel</button>
+        </div>
+    </div>
+</div>

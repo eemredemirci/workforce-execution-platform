@@ -1,0 +1,322 @@
+<!DOCTYPE html><html class="light" lang="tr"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Yeni Kullanıcı Oluştur - Workforce Platform</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Roboto:wght@400;500&amp;display=swap" rel="stylesheet">
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<!-- Tailwind CSS Config -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-container": "#fc8f34",
+                        "surface-tint": "#326286",
+                        "on-tertiary-fixed": "#291800",
+                        "on-primary-fixed-variant": "#154b6d",
+                        "status-rejected": "#C0392B",
+                        "status-draft": "#95A5A6",
+                        "tertiary": "#4a2f00",
+                        "error-container": "#ffdad6",
+                        "background": "#f9f9fc",
+                        "primary": "#003857",
+                        "on-error": "#ffffff",
+                        "error": "#ba1a1a",
+                        "surface-dim": "#d9dadd",
+                        "status-published": "#2E86C1",
+                        "on-secondary-container": "#663100",
+                        "tertiary-fixed": "#ffddb2",
+                        "offline-banner-bg": "#FEF9E7",
+                        "inverse-primary": "#9dcbf4",
+                        "on-secondary-fixed-variant": "#713700",
+                        "on-background": "#1a1c1e",
+                        "primary-fixed-dim": "#9dcbf4",
+                        "on-surface": "#1a1c1e",
+                        "surface-container-high": "#e7e8eb",
+                        "surface-container": "#edeef1",
+                        "secondary-fixed": "#ffdcc5",
+                        "on-secondary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#1b4f72",
+                        "outline-variant": "#c1c7cf",
+                        "kpi-manday": "#16A085",
+                        "on-tertiary": "#ffffff",
+                        "bg-app": "#F4F6F8",
+                        "inverse-surface": "#2e3133",
+                        "status-approved": "#27AE60",
+                        "surface": "#f9f9fc",
+                        "on-tertiary-fixed-variant": "#624000",
+                        "bg-sidebar": "#1A252F",
+                        "surface-bright": "#f9f9fc",
+                        "surface-container-low": "#f3f3f7",
+                        "inverse-on-surface": "#f0f0f4",
+                        "surface-container-highest": "#e2e2e5",
+                        "secondary": "#944a00",
+                        "outline": "#72787f",
+                        "on-tertiary-container": "#e4b36c",
+                        "text-on-dark": "#ECF0F1",
+                        "surface-variant": "#e2e2e5",
+                        "secondary-fixed-dim": "#ffb783",
+                        "on-primary-fixed": "#001e31",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface-variant": "#41474e",
+                        "on-secondary-fixed": "#301400",
+                        "primary-fixed": "#cce5ff",
+                        "tertiary-container": "#674404",
+                        "on-error-container": "#93000a",
+                        "offline-banner-text": "#B7950B",
+                        "tertiary-fixed-dim": "#f1be76",
+                        "status-in-progress": "#8E44AD",
+                        "on-primary-container": "#92c0e9"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "huge": "48px",
+                        "xs": "4px",
+                        "xxl": "32px",
+                        "xl": "24px",
+                        "md": "12px",
+                        "base": "4px",
+                        "sm": "8px",
+                        "lg": "16px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "mobile-headline": ["Roboto"],
+                        "mobile-body": ["Roboto"],
+                        "headline-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-md": ["13px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "headline-md": ["22px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-sm": ["12px", {"lineHeight": "18px", "fontWeight": "400"}],
+                        "headline-lg": ["28px", {"lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["14px", {"lineHeight": "21px", "fontWeight": "400"}],
+                        "mobile-headline": ["24px", {"lineHeight": "32px", "fontWeight": "500"}],
+                        "mobile-body": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-sm": ["18px", {"lineHeight": "24px", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-bg-app min-h-screen text-on-surface antialiased font-sans">
+<!-- SideNavBar -->
+<aside class="fixed top-0 left-0 h-full w-[240px] z-40 flex flex-col bg-bg-sidebar dark:bg-bg-sidebar docked left-0 h-full w-[240px] flex-col flat no shadows">
+<!-- Brand Header -->
+<div class="h-16 flex items-center px-lg border-b border-outline/20">
+<div class="w-8 h-8 rounded-full bg-surface-container-lowest flex items-center justify-center mr-sm overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A clean, minimalist, vector-style corporate logo icon representing building structures or data nodes, set against a pristine white background. High contrast, sharp edges, professional enterprise software aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1I51692vXG9-NZgOfZ8AjGmTNaYEWZEPQnZvu-uK2-pr1dxCEyHYLs_hawwebFeD6btBXhstSLF4Bf6P3PDWbh7GTvtcGGC4nN0slVFnlL_nj18aSJfU9l-4imamazT4GJhcdbcmtSqEEapMyrmVa9giyqd-Ak4_UkYKBrf3ZvAncyBZ8sLWSsWadQ_eFPQ_XZK6TRgGO6VkGaDHKn-ofiAAyGkOyVXNOVuQkUsC_TusryO1sVl7DVg">
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm font-bold text-text-on-dark truncate">Workforce Platform</h2>
+<p class="font-body-sm text-body-sm text-text-on-dark/70">Kurumsal Yönetim</p>
+</div>
+</div>
+<!-- Main Navigation -->
+<nav class="flex-1 py-md flex flex-col gap-xs overflow-y-auto">
+<!-- Inactive Item -->
+<a class="flex items-center px-lg py-sm text-text-on-dark/70 hover:text-text-on-dark transition-colors hover:bg-primary-container/10 transition-all duration-200" href="#">
+<span class="material-symbols-outlined mr-sm text-[20px]">database</span>
+<span class="font-label-md text-label-md">Tanım Verileri</span>
+</a>
+<!-- Inactive Item -->
+<a class="flex items-center px-lg py-sm text-text-on-dark/70 hover:text-text-on-dark transition-colors hover:bg-primary-container/10 transition-all duration-200" href="#">
+<span class="material-symbols-outlined mr-sm text-[20px]">calendar_month</span>
+<span class="font-label-md text-label-md">Aylık Plan</span>
+</a>
+<!-- Inactive Item -->
+<a class="flex items-center px-lg py-sm text-text-on-dark/70 hover:text-text-on-dark transition-colors hover:bg-primary-container/10 transition-all duration-200" href="#">
+<span class="material-symbols-outlined mr-sm text-[20px]">event_note</span>
+<span class="font-label-md text-label-md">Günlük Planlar</span>
+</a>
+<!-- Active Item (Kullanıcı Yönetimi matches context) -->
+<a class="flex items-center px-lg py-sm text-secondary-container font-bold border-r-4 border-secondary-container bg-primary-container/20 opacity-90 scale-98 transition-all" href="#">
+<span class="material-symbols-outlined mr-sm text-[20px] text-secondary-container">group</span>
+<span class="font-label-md text-label-md text-secondary-container">Kullanıcı Yönetimi</span>
+</a>
+</nav>
+<!-- CTA Action (Optional based on JSON, fits sidebar footer logic generally) -->
+<div class="px-lg pb-md pt-sm">
+<button class="w-full h-[40px] flex items-center justify-center bg-secondary-container text-[#ffffff] font-label-md text-label-md rounded hover:brightness-110 transition-all">
+<span class="material-symbols-outlined mr-xs text-[18px]">add</span>
+                Yeni Kayıt Ekle
+            </button>
+</div>
+<!-- Footer Navigation -->
+<div class="border-t border-outline/20 py-sm">
+<a class="flex items-center px-lg py-sm text-text-on-dark/70 hover:text-text-on-dark transition-colors hover:bg-primary-container/10 transition-all duration-200" href="#">
+<span class="material-symbols-outlined mr-sm text-[20px]">person_check</span>
+<span class="font-label-md text-label-md">Aktif Kullanıcı</span>
+</a>
+</div>
+</aside>
+<!-- TopAppBar -->
+<header class="fixed top-0 right-0 left-[240px] z-30 flex justify-between items-center px-lg h-16 bg-surface-container-lowest dark:bg-surface-dim shadow-sm docked top-0 right-0 w-[calc(100%-240px)] h-16">
+<!-- Search Bar (on_left) -->
+<div class="flex-1 flex items-center">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full h-[40px] pl-huge pr-md rounded border border-outline-variant bg-surface-container-lowest text-body-md font-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all placeholder:text-on-surface-variant/60" placeholder="Platformda ara..." type="text">
+</div>
+</div>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-md">
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-colors Click: scale-95 duration-100">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-colors Click: scale-95 duration-100">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="w-px h-8 bg-outline-variant mx-xs"></div>
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-surface-container-high overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a corporate executive against a neutral studio background. Soft, diffused lighting highlights clear features, conveying trust and authority in a modern B2B environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4XCQoMF90OZ0BF_HZ0OF_knQDDft35VNAnm8SlKhTz8TG-riFoi3EyOCLkFF0jwSp1T-olOPYmYmsi3E6gZTyb4Vj5pKPrYjFgXfXipmnKEua3RM3-jPSd3BnVI4w4iZ3bbLXw-cQOJknQXukDJ-hiSxbJNIV9fBPTvGmxNykJf0vXjBMPUv1JwyIim04MA-44X9Df1fdcuzhzir20ZpX-cJOj5RYyf9jbOBLN1a3Ru9gFm8mne4Nmg">
+</div>
+<button class="font-label-md text-label-md text-primary dark:text-primary-fixed hover:text-primary-container transition-colors Click: scale-95 duration-100">
+                    Çıkış Yap
+                </button>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-[240px] pt-16 min-h-screen p-xl flex justify-center items-start">
+<!-- Form Container / Card -->
+<div class="w-full max-w-4xl bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/30 overflow-hidden flex flex-col">
+<!-- Header Section -->
+<div class="px-xl py-lg border-b border-outline-variant/30 bg-surface-bright flex flex-col gap-xs">
+<h1 class="font-headline-lg text-headline-lg text-primary">Yeni Kullanıcı Oluştur</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Sisteme yeni bir kullanıcı ekleyin ve rol/lokasyon atamalarını gerçekleştirin.</p>
+</div>
+<!-- Form Content -->
+<div class="p-xl grid grid-cols-1 md:grid-cols-2 gap-xxl">
+<!-- Left Column: Core Info & Password -->
+<div class="flex flex-col gap-xl">
+<!-- Section 1: Temel Bilgiler -->
+<section class="flex flex-col gap-md">
+<h3 class="font-headline-sm text-headline-sm text-on-surface border-b border-outline-variant/20 pb-xs mb-xs">Temel Bilgiler</h3>
+<!-- Input Group -->
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface-variant">Kullanıcı Adı <span class="text-error">*</span></label>
+<input class="h-[40px] rounded border border-outline-variant px-md font-body-md text-body-md w-full focus:border-primary focus:ring-1 focus:ring-primary outline-none bg-surface-container-lowest transition-all" placeholder="Örn: ahmet.yilmaz" type="text">
+</div>
+<!-- Input Group -->
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface-variant">Ad Soyad <span class="text-error">*</span></label>
+<input class="h-[40px] rounded border border-outline-variant px-md font-body-md text-body-md w-full focus:border-primary focus:ring-1 focus:ring-primary outline-none bg-surface-container-lowest transition-all" placeholder="Örn: Ahmet Yılmaz" type="text">
+</div>
+<!-- Input Group -->
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface-variant flex justify-between">
+                                E-posta 
+                                <span class="text-on-surface-variant/60 font-body-sm text-body-sm">(Opsiyonel)</span>
+</label>
+<input class="h-[40px] rounded border border-outline-variant px-md font-body-md text-body-md w-full focus:border-primary focus:ring-1 focus:ring-primary outline-none bg-surface-container-lowest transition-all" placeholder="ornek@sirket.com" type="email">
+</div>
+</section>
+<!-- Section 2: Şifre İşlemleri -->
+<section class="flex flex-col gap-md">
+<h3 class="font-headline-sm text-headline-sm text-on-surface border-b border-outline-variant/20 pb-xs mb-xs mt-sm">Şifre İşlemleri</h3>
+<!-- Input Group -->
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface-variant">Şifre <span class="text-error">*</span></label>
+<div class="relative">
+<input class="h-[40px] rounded border border-outline-variant px-md pr-10 font-body-md text-body-md w-full focus:border-primary focus:ring-1 focus:ring-primary outline-none bg-surface-container-lowest transition-all" type="password" value="********">
+<span class="material-symbols-outlined absolute right-sm top-1/2 -translate-y-1/2 text-on-surface-variant cursor-pointer hover:text-primary">visibility_off</span>
+</div>
+</div>
+<!-- Input Group -->
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface-variant">Şifre Tekrar <span class="text-error">*</span></label>
+<div class="relative">
+<input class="h-[40px] rounded border border-outline-variant px-md pr-10 font-body-md text-body-md w-full focus:border-primary focus:ring-1 focus:ring-primary outline-none bg-surface-container-lowest transition-all" type="password" value="********">
+<span class="material-symbols-outlined absolute right-sm top-1/2 -translate-y-1/2 text-on-surface-variant cursor-pointer hover:text-primary">visibility_off</span>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Authorization -->
+<div class="flex flex-col gap-xl">
+<!-- Section 3: Yetkilendirme -->
+<section class="flex flex-col gap-md">
+<h3 class="font-headline-sm text-headline-sm text-on-surface border-b border-outline-variant/20 pb-xs mb-xs">Yetkilendirme</h3>
+<!-- Select Group -->
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface-variant">Sistem Rolü <span class="text-error">*</span></label>
+<div class="relative">
+<select class="h-[40px] rounded border border-outline-variant px-md pr-10 font-body-md text-body-md w-full focus:border-primary focus:ring-1 focus:ring-primary outline-none bg-surface-container-lowest appearance-none cursor-pointer">
+<option value="teknik_ofis">Teknik Ofis</option>
+<option selected="" value="usta_basi">Usta Başı</option>
+<option value="saha_sefi">Saha Şefi</option>
+<option value="proje_muduru">Proje Müdürü</option>
+<option value="admin">Admin</option>
+</select>
+<span class="material-symbols-outlined absolute right-sm top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none">expand_more</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Kullanıcının sistemdeki temel yetki seviyesini belirler.</p>
+</div>
+<!-- Dynamic Multi-Select (Visible because Usta Başı is selected) -->
+<div class="flex flex-col gap-xs mt-sm bg-surface-container-low p-md rounded-lg border border-outline-variant/50">
+<label class="font-label-md text-label-md text-on-surface flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px] text-primary">location_on</span>
+                                Sorumlu Lokasyonlar <span class="text-error">*</span>
+</label>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-xs">Usta Başı rolü için spesifik lokasyon ataması zorunludur.</p>
+<!-- Custom Multi-select UI -->
+<div class="min-h-[40px] rounded border border-outline-variant bg-surface-container-lowest p-xs flex flex-wrap gap-xs focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-all">
+<!-- Selected Pill -->
+<div class="bg-primary/10 border border-primary/20 text-primary font-label-md text-label-md px-sm py-[2px] rounded flex items-center gap-xs">
+                                    KKK-A01
+                                    <span class="material-symbols-outlined text-[14px] cursor-pointer hover:text-error">close</span>
+</div>
+<!-- Selected Pill -->
+<div class="bg-primary/10 border border-primary/20 text-primary font-label-md text-label-md px-sm py-[2px] rounded flex items-center gap-xs">
+                                    KKK-A02
+                                    <span class="material-symbols-outlined text-[14px] cursor-pointer hover:text-error">close</span>
+</div>
+<!-- Input area -->
+<input class="flex-1 min-w-[120px] bg-transparent outline-none font-body-md text-body-md px-xs" placeholder="Lokasyon ekle..." type="text">
+</div>
+<!-- Dropdown Hint -->
+<div class="flex justify-end mt-1">
+<span class="font-body-sm text-body-sm text-on-surface-variant cursor-pointer hover:text-primary transition-colors">Listeden Seç</span>
+</div>
+</div>
+</section>
+</div>
+</div>
+<!-- Footer Actions -->
+<div class="px-xl py-lg border-t border-outline-variant/30 bg-surface-container flex items-center justify-end gap-md">
+<button class="h-[40px] px-xl rounded border border-outline-variant font-label-md text-label-md text-on-surface hover:bg-surface-container-low transition-colors flex items-center justify-center">
+                    İptal
+                </button>
+<button class="h-[40px] px-xl rounded bg-secondary-container text-[#ffffff] font-label-md text-label-md hover:brightness-110 shadow-sm transition-all flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">save</span>
+                    Kaydet
+                </button>
+</div>
+</div>
+</main>
+</body></html>

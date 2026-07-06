@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Workforce.Composition</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="9.0.4" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" Version="9.0.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Modules\Identity\Workforce.Modules.Identity.Application\Workforce.Modules.Identity.Application.csproj" />
+    <ProjectReference Include="..\Modules\Identity\Workforce.Modules.Identity.Infrastructure\Workforce.Modules.Identity.Infrastructure.csproj" />
+    <ProjectReference Include="..\Modules\MasterData\Workforce.Modules.MasterData.Application\Workforce.Modules.MasterData.Application.csproj" />
+    <ProjectReference Include="..\Modules\MasterData\Workforce.Modules.MasterData.Infrastructure\Workforce.Modules.MasterData.Infrastructure.csproj" />
+    <ProjectReference Include="..\Modules\Planning\Workforce.Modules.Planning.Application\Workforce.Modules.Planning.Application.csproj" />
+    <ProjectReference Include="..\Modules\Planning\Workforce.Modules.Planning.Infrastructure\Workforce.Modules.Planning.Infrastructure.csproj" />
+    <ProjectReference Include="..\Modules\Field\Workforce.Modules.Field.Application\Workforce.Modules.Field.Application.csproj" />
+    <ProjectReference Include="..\Modules\Field\Workforce.Modules.Field.Infrastructure\Workforce.Modules.Field.Infrastructure.csproj" />
+    <ProjectReference Include="..\Modules\Fact\Workforce.Modules.Fact.Application\Workforce.Modules.Fact.Application.csproj" />
+    <ProjectReference Include="..\Modules\Fact\Workforce.Modules.Fact.Infrastructure\Workforce.Modules.Fact.Infrastructure.csproj" />
+    <ProjectReference Include="..\Modules\Overtime\Workforce.Modules.Overtime.Application\Workforce.Modules.Overtime.Application.csproj" />
+    <ProjectReference Include="..\Modules\Overtime\Workforce.Modules.Overtime.Infrastructure\Workforce.Modules.Overtime.Infrastructure.csproj" />
+    <ProjectReference Include="..\Modules\Approval\Workforce.Modules.Approval.Application\Workforce.Modules.Approval.Application.csproj" />
+    <ProjectReference Include="..\Modules\Approval\Workforce.Modules.Approval.Infrastructure\Workforce.Modules.Approval.Infrastructure.csproj" />
+    <ProjectReference Include="..\Modules\Reporting\Workforce.Modules.Reporting.Application\Workforce.Modules.Reporting.Application.csproj" />
+    <ProjectReference Include="..\Modules\Reporting\Workforce.Modules.Reporting.Infrastructure\Workforce.Modules.Reporting.Infrastructure.csproj" />
+    <ProjectReference Include="..\Modules\Notification\Workforce.Modules.Notification.Application\Workforce.Modules.Notification.Application.csproj" />
+    <ProjectReference Include="..\Modules\Notification\Workforce.Modules.Notification.Infrastructure\Workforce.Modules.Notification.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

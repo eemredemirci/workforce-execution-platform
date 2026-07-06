@@ -1,6 +1,6 @@
 # Addendum — Workforce Execution Platform
 
-PRD dışında kalan teknik ve bağlam notları.
+PRD dışında kalan teknik ve bağlam notları. Mimari kararlar ve teknoloji yığını: [`mimari-neden-belgesi.md`](../../mimari-neden-belgesi.md).
 
 ## Ölçek ve mimari bağlam (case study)
 
@@ -11,7 +11,7 @@ PRD dışında kalan teknik ve bağlam notları.
 
 ## Teknoloji kararları
 
-PRD kapsamı dışı; `bmad-architecture` aşamasında tech stack tablosu doldurulacak.
+Tamamlandı — bkz. [`mimari-neden-belgesi.md`](../../mimari-neden-belgesi.md) (28 karar, tech stack özeti Bölüm I ve Karar 23–28).
 
 ## Demo veri stratejisi
 

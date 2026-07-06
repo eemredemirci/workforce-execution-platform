@@ -1,0 +1,43 @@
+@using Workforce.Web.Demo
+@{
+    var role = ViewData["DemoRole"] as DemoRole? ?? DemoRole.TeknikOfis;
+    var activeNav = ViewData["ActiveNav"]?.ToString() ?? "";
+    var navItems = ViewData["NavItems"] as IReadOnlyList<NavItem> ?? DemoNavConfig.GetNavItems(role);
+    var user = ViewData["CurrentUser"] as DemoUser ?? DemoData.GetUserForRole(role);
+    var groups = navItems.GroupBy(i => i.Group).ToList();
+}
+<aside class="fixed left-0 top-0 h-full w-[240px] bg-bg-sidebar flex flex-col py-lg z-20">
+    <div class="px-xl mb-lg flex flex-col gap-xs">
+        <div class="flex items-center gap-sm">
+            <span class="material-symbols-outlined text-secondary-container">construction</span>
+            <span class="font-headline-lg text-headline-lg text-on-primary font-black tracking-tight">Workforce</span>
+        </div>
+        <span class="font-label-md text-label-md text-secondary-container opacity-80 uppercase tracking-wider pl-xl">@DemoNavConfig.GetRoleLabel(role)</span>
+    </div>
+    <nav class="flex flex-col flex-1 gap-xs px-sm overflow-y-auto">
+        @foreach (var group in groups)
+        {
+            @if (!string.IsNullOrEmpty(group.Key))
+            {
+                <p class="px-lg pt-md pb-xs font-body-sm text-body-sm text-text-on-dark/50 uppercase tracking-wide">@group.Key</p>
+            }
+            @foreach (var item in group)
+            {
+                var isActive = string.Equals(activeNav, item.Id, StringComparison.OrdinalIgnoreCase);
+                var activeClass = isActive
+                    ? "text-secondary-container font-bold border-r-4 border-secondary-container bg-primary-container/20"
+                    : "text-text-on-dark opacity-80 hover:bg-primary-container/10 hover:text-on-primary-fixed-variant border-r-4 border-transparent";
+                <a class="flex items-center gap-md px-lg py-md rounded-DEFAULT @activeClass transition-colors duration-200" asp-page="@item.Page">
+                    <span class="material-symbols-outlined @(isActive ? "icon-fill" : "")">@item.Icon</span>
+                    <span class="font-label-md text-label-md">@item.Label</span>
+                </a>
+            }
+        }
+    </nav>
+    <div class="mt-auto px-lg pt-lg border-t border-outline/20">
+        <div class="flex items-center gap-md px-md py-sm text-text-on-dark opacity-80">
+            <partial name="Stitch/_Avatar" model="@user.Initials" view-data='new ViewDataDictionary(ViewData) { { "AvatarSize", "sm" } }' />
+            <span class="font-body-sm text-body-sm truncate">@user.Name — @user.Role</span>
+        </div>
+    </div>
+</aside>

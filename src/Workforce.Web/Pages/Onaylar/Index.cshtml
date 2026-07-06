@@ -1,0 +1,56 @@
+﻿@page "/Onaylar"
+@model Workforce.Web.Pages.Onaylar.IndexModel
+@using Workforce.Web.Demo
+@{
+    Layout = "_AppShellLayout";
+    ViewData["Title"] = "Onay Listesi";
+}
+<partial name="Stitch/_PageHeader" />
+
+<div class="bg-surface-container-lowest rounded-lg shadow-sm border border-outline-variant overflow-hidden">
+    <div class="table-container">
+        <table class="w-full text-left border-collapse">
+            <thead class="sticky-header bg-surface-container-low border-b border-outline-variant">
+                <tr class="font-label-md text-label-md text-on-surface-variant">
+                    <th class="py-md px-md">Tarih</th>
+                    <th class="py-md px-md">Proje</th>
+                    <th class="py-md px-md">Lokasyon</th>
+                    <th class="py-md px-md">Usta Başı</th>
+                    <th class="py-md px-md">Durum</th>
+                    <th class="py-md px-md w-12"></th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant/50">
+                @foreach (var row in Model.Rows)
+                {
+                    <tr class="hover:bg-primary-fixed/20 transition-colors group" data-demo-row-link="/Onaylar/Detay">
+                        <td class="py-md px-md font-body-md text-on-surface">@row.Date</td>
+                        <td class="py-md px-md text-primary font-medium">@row.Project</td>
+                        <td class="py-md px-md text-on-surface-variant">@row.Location</td>
+                        <td class="py-md px-md">
+                            <div class="flex items-center gap-sm">
+                                <partial name="Stitch/_Avatar" model="@DemoData.Mehmet.Initials" view-data='new ViewDataDictionary(ViewData) { { "AvatarSize", "sm" } }' />
+                                <span class="font-body-md">@row.Foreman</span>
+                            </div>
+                        </td>
+                        <td class="py-md px-md">
+                            @{ ViewData["Status"] = row.Status; ViewData["ShowDot"] = true; ViewData.Remove("StatusLabel"); }
+                            <partial name="Stitch/_StatusBadge" />
+                        </td>
+                        <td class="py-md px-md text-right text-on-surface-variant group-hover:text-primary">
+                            <span class="material-symbols-outlined text-[20px]">chevron_right</span>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <div class="bg-surface-container-lowest border-t border-outline-variant p-md flex items-center justify-between text-body-sm text-on-surface-variant">
+        <div>Toplam @Model.Rows.Count kayıt gösteriliyor.</div>
+        <div class="flex items-center gap-sm">
+            <button class="p-xs rounded opacity-50" disabled type="button"><span class="material-symbols-outlined text-[18px]">chevron_left</span></button>
+            <span class="font-medium text-on-surface">1</span>
+            <button class="p-xs rounded opacity-50" disabled type="button"><span class="material-symbols-outlined text-[18px]">chevron_right</span></button>
+        </div>
+    </div>
+</div>

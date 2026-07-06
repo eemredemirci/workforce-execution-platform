@@ -1,0 +1,14 @@
+@using Workforce.Web.Demo
+@{
+    var initials = Model?.ToString() ?? "?";
+    var size = ViewData["AvatarSize"]?.ToString() ?? "md";
+    var sizeClass = size switch
+    {
+        "sm" => "w-6 h-6 text-[10px]",
+        "lg" => "w-10 h-10 text-sm",
+        _ => "w-8 h-8 text-xs"
+    };
+}
+<div class="@sizeClass rounded-full bg-primary-fixed text-primary-container flex items-center justify-center font-label-md font-bold shrink-0" title="@initials">
+    @initials
+</div>

@@ -1,0 +1,25 @@
+@using Workforce.Web.Demo
+@{
+    var status = ViewData["Status"] as StitchStatus? ?? StitchStatus.Draft;
+    var showDot = ViewData["ShowDot"] as bool? ?? status == StitchStatus.Pending;
+    var (fg, bg, border, label) = status switch
+    {
+        StitchStatus.Draft => ("text-status-draft", "bg-status-draft/10", "border-status-draft/30", "Taslak"),
+        StitchStatus.Published => ("text-status-published", "bg-status-published/10", "border-status-published/30", "Yayınlandı"),
+        StitchStatus.InProgress => ("text-status-in-progress", "bg-status-in-progress/10", "border-status-in-progress/30", "Devam ediyor"),
+        StitchStatus.Pending => ("text-secondary-container", "bg-secondary-container/20", "border-secondary-container/30", "Onay bekliyor"),
+        StitchStatus.Approved => ("text-status-approved", "bg-status-approved/10", "border-status-approved/30", "Onaylandı"),
+        StitchStatus.Rejected => ("text-status-rejected", "bg-status-rejected/10", "border-status-rejected/30", "Reddedildi"),
+        StitchStatus.Active => ("text-status-approved", "bg-status-approved/10", "border-status-approved/30", "Aktif"),
+        StitchStatus.Inactive => ("text-status-draft", "bg-status-draft/10", "border-status-draft/30", "Pasif"),
+        _ => ("text-on-surface-variant", "bg-surface-container", "border-outline-variant", status.ToString())
+    };
+    var text = ViewData["StatusLabel"]?.ToString() ?? label;
+}
+<span class="inline-flex items-center gap-xs px-sm py-xs rounded-full @bg @fg border @border font-label-md text-label-md whitespace-nowrap">
+    @if (showDot)
+    {
+        <span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>
+    }
+    @text
+</span>

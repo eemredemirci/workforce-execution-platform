@@ -1,0 +1,117 @@
+# generated: 2026-07-05
+# last_updated: 2026-07-06T21:25
+# project: Workforce Execution Platform
+# project_key: NOKEY
+# tracking_system: file-system
+# story_location: _bmad-output/implementation-artifacts
+
+# STATUS DEFINITIONS:
+# ==================
+# Epic Status:
+#   - backlog: Epic not yet started
+#   - in-progress: Epic actively being worked on
+#   - done: All stories in epic completed
+#
+# Epic Status Transitions:
+#   - backlog → in-progress: Automatically when first story is created (via create-story)
+#   - in-progress → done: Manually when all stories reach 'done' status
+#
+# Story Status:
+#   - backlog: Story only exists in epic file
+#   - ready-for-dev: Story file created in stories folder
+#   - in-progress: Developer actively working on implementation
+#   - review: Ready for code review (via Dev's code-review workflow)
+#   - done: Story completed
+#
+# Retrospective Status:
+#   - optional: Can be completed but not required
+#   - done: Retrospective has been completed
+#
+# Action Item Status:
+#   - open: Committed during a retrospective, not yet addressed
+#   - in-progress: Actively being worked on
+#   - done: Completed
+#
+# WORKFLOW NOTES:
+# ===============
+# - Epic transitions to 'in-progress' automatically when first story is created
+# - Stories can be worked in parallel if team capacity allows
+# - Developer typically creates next story after previous one is 'done' to incorporate learnings
+# - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
+# - Retrospective appends its action items to action_items; sprint-status surfaces open ones
+
+generated: 2026-07-05
+last_updated: 2026-07-06T21:25
+project: Workforce Execution Platform
+project_key: NOKEY
+tracking_system: file-system
+story_location: _bmad-output/implementation-artifacts
+
+development_status:
+  epic-1: in-progress
+  1-1-aspire-solution-ve-modul-iskeleti: done
+  1-2-kimlik-varliklari-ve-kapsam-modeli: done
+  1-3-oturum-acma-api-ve-jwt-politikalari: review
+  1-4-rol-ve-kapsam-yetkilendirme: done
+  1-5-admin-kullanici-ve-kapsam-yonetimi: backlog
+  1-6-web-giris-ve-uygulama-kabugu: backlog
+  1-7-mobil-giris-ve-profil-kabugu: backlog
+  1-8-case-study-demo-seed-verisi: backlog
+  epic-1-retrospective: optional
+
+  epic-2: backlog
+  2-1-master-veri-ice-aktarma-api: backlog
+  2-2-master-ice-aktarma-web-arayuzu: backlog
+  2-3-salt-okunur-tanim-listeleri: backlog
+  2-4-engel-crud: backlog
+  2-5-is-kirilimi-cascade-api: backlog
+  epic-2-retrospective: optional
+
+  epic-3: backlog
+  3-1-aylik-plan-api-ve-varliklar: backlog
+  3-2-aylik-plan-web-ekrani: backlog
+  3-3-gunluk-plan-satiri-olusturma: backlog
+  3-4-gunluk-plan-web-arayuzu: backlog
+  3-5-plan-yayinlama-ve-fact-olusturma: backlog
+  epic-3-retrospective: optional
+
+  epic-4: backlog
+  4-1-redis-havuz-ve-atama-api: backlog
+  4-2-islerim-listesi-ve-tarih-filtreleri: backlog
+  4-3-is-detayi-ve-isci-atama-ui: backlog
+  4-4-havuz-ekrani-ve-canli-guncelleme: backlog
+  4-5-gun-sonu-gerceklesen-girisi: backlog
+  4-6-fazla-mesai-talebi: backlog
+  4-7-onaya-gonderme: backlog
+  epic-4-retrospective: optional
+
+  epic-5: backlog
+  5-1-onay-durum-makinesi: backlog
+  5-2-saha-sefi-onay-ekranlari: backlog
+  5-3-pm-son-onay-ve-kimlik-alanlari: backlog
+  5-4-pm-fazla-mesai-onayi: backlog
+  epic-5-retrospective: optional
+
+  epic-6: backlog
+  6-1-rapor-uretimi-worker-ve-outbox: backlog
+  6-2-kpi-hesaplama: backlog
+  6-3-gunluk-rapor-rest-api: backlog
+  6-4-gunluk-rapor-web-ekrani: backlog
+  6-5-bildirimler-ve-onay-badge: backlog
+  epic-6-retrospective: optional
+
+  epic-7: backlog
+  7-1-offline-senkron-tasarim-belgesi: backlog
+  epic-7-retrospective: optional
+
+# Epic 1 öğrenimleri (Story 1.1–1.2 sonrası, 2026-07-06)
+action_items:
+  - id: epic1-aspire-contract
+    status: done
+    summary: AppHost sabit container adı/port/şifre + aspire-dev.ps1
+  - id: epic1-verify-ef-connection
+    status: done
+    summary: verify-story.ps1 EF icin otomatik connection string
+  - id: epic1-integration-tests
+    status: open
+    summary: Testcontainers tabanli EF integration testleri (Epic 2 veya Story 1.3+ sonrasi)

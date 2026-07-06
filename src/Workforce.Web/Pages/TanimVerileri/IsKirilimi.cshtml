@@ -1,0 +1,32 @@
+﻿@page "/TanimVerileri/IsKirilimi"
+@model Workforce.Web.Pages.TanimVerileri.IsKirilimiModel
+@{
+    Layout = "_AppShellLayout";
+    ViewData["Title"] = "İş Kırılımı";
+}
+<partial name="Stitch/_PageHeader" />
+
+<div class="bg-surface-container-lowest rounded-lg shadow-sm border border-outline-variant overflow-hidden">
+    <div class="table-container">
+        <table class="w-full text-left border-collapse">
+            <thead class="sticky-header bg-surface-container-low border-b border-outline-variant">
+                <tr class="font-label-md text-on-surface-variant">
+                    <th class="py-md px-lg">İş Türü</th>
+                    <th class="py-md px-lg">Alt İş Türü</th>
+                    <th class="py-md px-lg">Alt Alt İş Türü</th>
+                    <th class="py-md px-lg">Detay Kodu</th>
+                    <th class="py-md px-lg">Birim</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant/50 font-body-md">
+                <tr class="hover:bg-primary-fixed/20"><td class="py-md px-lg">İmalat</td><td class="py-md px-lg">Temel</td><td class="py-md px-lg">Demir Donatı</td><td class="py-md px-lg font-mono text-primary">IML-TEM-DMR-001</td><td class="py-md px-lg">ton</td></tr>
+                <tr class="hover:bg-primary-fixed/20"><td class="py-md px-lg">İmalat</td><td class="py-md px-lg">Kolon/Perde</td><td class="py-md px-lg">Kalıp</td><td class="py-md px-lg font-mono text-primary">IML-KLP-001</td><td class="py-md px-lg">m²</td></tr>
+                <tr class="hover:bg-primary-fixed/20"><td class="py-md px-lg">Kaba İş</td><td class="py-md px-lg">Hafriyat</td><td class="py-md px-lg">Kazı</td><td class="py-md px-lg font-mono text-primary">KBA-HAF-KAZ-001</td><td class="py-md px-lg">m³</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="p-md border-t border-outline-variant text-body-sm text-on-surface-variant flex items-center gap-sm">
+        <span class="material-symbols-outlined text-outline text-[18px]">lock</span>
+        Güncelleme yalnızca toplu içe aktarma (W-02) ile yapılır.
+    </div>
+</div>

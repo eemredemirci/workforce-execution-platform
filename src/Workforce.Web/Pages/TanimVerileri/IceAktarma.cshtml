@@ -1,0 +1,40 @@
+﻿@page "/TanimVerileri/IceAktarma"
+@model Workforce.Web.Pages.TanimVerileri.IceAktarmaModel
+@{
+    Layout = "_AppShellLayout";
+    ViewData["Title"] = "Toplu İçe Aktarma";
+}
+<partial name="Stitch/_PageHeader" />
+
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-xl">
+    <div class="lg:col-span-2 bg-surface-container-lowest rounded-lg border border-outline-variant shadow-sm p-xl">
+        <div id="dropzone" data-demo-dropzone class="border-2 border-dashed border-outline-variant rounded-lg p-xxl flex flex-col items-center justify-center text-center gap-md min-h-[280px] hover:border-primary hover:bg-primary-fixed/10 transition-colors">
+            <span class="material-symbols-outlined text-[48px] text-outline-variant">upload_file</span>
+            <div>
+                <p class="font-headline-sm text-on-surface">Dosyayı sürükleyip bırakın</p>
+                <p class="font-body-sm text-on-surface-variant mt-xs">veya bilgisayarınızdan seçin (.xlsx)</p>
+            </div>
+            <button type="button" class="mt-md px-lg h-10 bg-secondary-container text-on-secondary-container font-label-md rounded hover:opacity-90 flex items-center gap-xs">
+                <span class="material-symbols-outlined text-[18px]">folder_open</span>
+                Dosya Seç
+            </button>
+        </div>
+    </div>
+    <div class="bg-surface-container-lowest rounded-lg border border-outline-variant shadow-sm p-lg flex flex-col gap-lg">
+        <h3 class="font-headline-sm text-on-surface">Şablonlar</h3>
+        <a class="flex items-center gap-md p-md rounded border border-outline-variant hover:bg-surface-container-low transition-colors" href="#">
+            <span class="material-symbols-outlined text-status-approved">description</span>
+            <div class="text-left">
+                <p class="font-label-md text-on-surface">Master Veri Şablonu</p>
+                <p class="font-body-sm text-on-surface-variant">Lokasyon, iş kırılımı, birim</p>
+            </div>
+        </a>
+        <div class="mt-auto pt-lg border-t border-outline-variant">
+            <p class="font-body-sm text-on-surface-variant mb-md">Son yükleme: 05.07.2026 — 142 satır</p>
+            <button type="button" class="w-full h-10 bg-secondary-container text-on-secondary-container font-label-md rounded hover:opacity-90 flex items-center justify-center gap-xs">
+                <span class="material-symbols-outlined text-[18px]">upload</span>
+                Yükle
+            </button>
+        </div>
+    </div>
+</div>

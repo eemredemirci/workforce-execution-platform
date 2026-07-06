@@ -1,0 +1,17 @@
+# Team overrides for bmad-dev-auto — merges with skill defaults (arrays append).
+
+[workflow]
+
+activation_steps_prepend = [
+  "Windows: `python3` yoksa customization icin su komutu kullan: powershell -NoProfile -ExecutionPolicy Bypass -File \"{project-root}/src/scripts/resolve-bmad-customization.ps1\" -Skill \"{skill-root}\" -Key workflow",
+]
+
+persistent_facts = [
+  "Unattended run: subagent'lar senkron (background yasak). Review icin ayri oturum oner.",
+  "Build/smoke oncesi aspire-dev.ps1 -Action Preflight; Oneri satirina uy.",
+  "Spec/story Verification ve Smoke Evidence zorunlu; bitiste run-story-gates.ps1 -Gate dev-complete.",
+  "file:{project-root}/docs/project-context.md",
+  "file:{project-root}/docs/ai-cozum-altyapisi.md",
+]
+
+on_complete = "powershell -NoProfile -ExecutionPolicy Bypass -File \"{project-root}/src/scripts/run-story-gates.ps1\" -StoryFile \"<spec_or_story_path>\" -Gate dev-complete. Basarisizsa blocked."

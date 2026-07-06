@@ -1,0 +1,17 @@
+@{
+    var backPage = ViewData["DetailBackPage"]?.ToString() ?? "/Onaylar";
+    var title = ViewData["DetailTitle"]?.ToString() ?? ViewData["Title"]?.ToString() ?? "";
+    var badge = ViewData["DetailBadge"]?.ToString();
+}
+<header class="bg-surface-container-lowest shadow-sm h-[56px] flex items-center px-lg shrink-0 w-full z-10 sticky top-0 border-b border-outline-variant">
+    <a class="mr-md text-on-surface-variant hover:bg-surface-container p-sm rounded transition-colors" asp-page="@backPage" aria-label="Geri">
+        <span class="material-symbols-outlined text-[24px]">arrow_back</span>
+    </a>
+    <h1 class="font-headline-md text-headline-md text-primary truncate flex-1">
+        @title
+        @if (!string.IsNullOrEmpty(badge))
+        {
+            <span class="text-outline-variant font-normal">@badge</span>
+        }
+    </h1>
+</header>
